@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Agents in Our Daily Work — Where Do We Still Take Over? — саммари митапа</title>
+<style>
+  :root { --bg:#0d1117; --card:#161b22; --border:#30363d; --fg:#e6edf3; --dim:#8b949e; --acc:#58a6ff; --acc2:#f2cc60; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.65 "Segoe UI", system-ui, sans-serif; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 32px 20px 80px; }
+  header.hero { text-align:center; padding: 48px 0 24px; }
+  header.hero img { width:100%; max-width:720px; border-radius:12px; border:1px solid var(--border); }
+  h1 { font-size:1.8em; margin:24px 0 8px; }
+  .meta { color:var(--dim); font-size:.95em; }
+  nav.toc { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:20px 28px; margin:32px 0; }
+  nav.toc h2 { margin:0 0 12px; font-size:1.1em; color:var(--acc2); }
+  nav.toc ol { margin:0; padding-left:22px; }
+  nav.toc li { margin:6px 0; }
+  nav.toc a { color:var(--acc); text-decoration:none; }
+  nav.toc a:hover { text-decoration:underline; }
+  nav.toc .t { color:var(--dim); font-size:.85em; margin-left:8px; }
+  section.talk { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:28px 32px; margin:28px 0; }
+  section.talk h2 { margin-top:0; font-size:1.4em; }
+  .range { color:var(--dim); font-size:.9em; }
+  .frame { margin:18px 0; }
+  .frame img { width:100%; border-radius:8px; border:1px solid var(--border); display:block; }
+  .frame figcaption { color:var(--dim); font-size:.82em; margin-top:6px; text-align:center; }
+  h3 { color:var(--acc); margin:22px 0 8px; font-size:1.08em; }
+  ul { padding-left:22px; }
+  li { margin:5px 0; }
+  .qa { border-left:3px solid var(--acc2); padding:4px 0 4px 16px; margin:16px 0; color:#c9d1d9; font-size:.95em; }
+  .qa b { color:var(--acc2); }
+  .tag { display:inline-block; background:#21262d; border:1px solid var(--border); border-radius:20px; padding:2px 12px; font-size:.8em; color:var(--dim); margin:2px 4px 2px 0; }
+  table.tl { width:100%; border-collapse:collapse; margin:20px 0; font-size:.92em; }
+  table.tl th, table.tl td { border:1px solid var(--border); padding:8px 12px; text-align:left; }
+  table.tl th { background:#21262d; color:var(--acc2); }
+  table.tl td:first-child { white-space:nowrap; color:var(--dim); font-variant-numeric:tabular-nums; }
+  footer { color:var(--dim); font-size:.85em; margin-top:48px; border-top:1px solid var(--border); padding-top:20px; }
+  code { background:#21262d; padding:1px 6px; border-radius:4px; font-size:.9em; }
+  .note { background:#1c2128; border:1px solid var(--border); border-left:3px solid var(--acc); border-radius:8px; padding:12px 18px; margin:16px 0; font-size:.94em; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <img src="frames/t01583.jpg" alt="Первый слайд доклада">
+  <h1>AI Agents in Our Daily Work — Where Do We Still Take Over?</h1>
+  <div class="meta">Twitch · <b>.NET Meetup Vienna</b> (DotNetDevsAT, площадка Lutz XE digital) · <b>Андреас Вилих</b> (team lead, TechTalk) и <b>Оливер</b> (architect, TechTalk) · 05.11.2026 · запись 1&nbsp;ч&nbsp;42&nbsp;мин</div>
+  <div class="meta" style="margin-top:8px">
+    <span class="tag">agentic engineering</span><span class="tag">spec-driven dev</span><span class="tag">.NET</span><span class="tag">guardrails</span><span class="tag">brownfield</span>
+  </div>
+</header>
+
+<div class="note"><b>Контекст доклада:</b> команда TechTalk ведёт разработку для Lutz — <b>5 .NET-команд, ~22 человека</b>, смешанные составы на одном общем brownfield-приложении. Спикеры делятся практическим опытом внедрения агентной разработки — не рецептом «копируй один в один», а тем, что реально заработало у них за последние месяцы.</div>
+
+<nav class="toc">
+  <h2>Содержание</h2>
+  <ol>
+    <li><a href="#s1">Вступление и контекст</a> <span class="t">00:20 – 00:27</span></li>
+    <li><a href="#s2">Эволюция: Copilot → инструкции → гардрейлы</a> <span class="t">00:27 – 00:31</span></li>
+    <li><a href="#s3">Хаос скиллов → центральный репозиторий</a> <span class="t">00:31 – 00:36</span></li>
+    <li><a href="#s4">Демо: workstart и spec-driven development</a> <span class="t">00:36 – 00:52</span></li>
+    <li><a href="#s5">Habitat: агент поверх нескольких репозиториев</a> <span class="t">00:52 – 01:00</span></li>
+    <li><a href="#s6">Свой harness: гардрейлы как исполняемый код</a> <span class="t">01:00 – 01:08</span></li>
+    <li><a href="#s7">Цикл «маркдаун → код», slow loop и worktrees</a> <span class="t">01:08 – 01:12</span></li>
+    <li><a href="#s8">Q&amp;A: фабрики, adoption, спеки, токены</a> <span class="t">01:12 – 01:41</span></li>
+  </ol>
+</nav>
+
+<table class="tl">
+  <tr><th>Таймкод</th><th>Что происходит</th></tr>
+  <tr><td>00:20</td><td>Открытие митапа DotNet ST в офисе Lutz; следующий митап 1 декабря — «Testing in .NET»</td></tr>
+  <tr><td>00:23</td><td>Спикеры: Andreas Wielich (team lead) + Oliver (architect), TechTalk → клиент Lutz; третий — Bojan — заболел</td></tr>
+  <tr><td>00:25</td><td>Контекст: 5 .NET-команд, ~22 человека, смешанный опыт, «много brownfield»</td></tr>
+  <tr><td>00:27</td><td>История: у всех Copilot в IDE, свой сетап у каждого → единый copilot-instructions.md на репо</td></tr>
+  <tr><td>00:28</td><td>Гардрейлы: автотесты, CI, форматирование, варнинги; 1,5 года в локальные dev-окружения (RabbitMQ, Kafka, MSSQL, MongoDB, Aspire)</td></tr>
+  <tr><td>00:31</td><td>Скиллы расползлись по машинам и репозиториям без версионирования → центральный skill-репозиторий/«маркетплейс»</td></tr>
+  <tr><td>00:35</td><td>Раскладка скиллов по фазам SDLC, заполнение дырок новыми</td></tr>
+  <tr><td>00:37</td><td>Демо: терминал, агентный harness pi; Jira ID → скилл <code>workstart</code> (ветка + worktree, проверки)</td></tr>
+  <tr><td>00:40</td><td>Скилл <code>std create</code> — spec-driven development: spec.md → design.md → tasks.md, пофазный человеческий апрув</td></tr>
+  <tr><td>00:42</td><td>Скилл <code>grill me</code> стресс-тестирует спеку уточняющими вопросами; вопросы и ответы логируются в спек</td></tr>
+  <tr><td>00:45</td><td>Baseline: перед дизайном агент прогоняет тесты, чтобы знать, что сломал именно он</td></tr>
+  <tr><td>00:46</td><td>В design.md пинятся точные версии пакетов — иначе модель галлюцинирует API</td></tr>
+  <tr><td>00:50</td><td>Тиринг моделей: сильная на spec/design, дешёвая на tasks; IDE открывается только ради диффов</td></tr>
+  <tr><td>00:53</td><td>Habitat — git-модуль с сабмодулями нужных репозиториев; agents.md-правила на каждый репо</td></tr>
+  <tr><td>00:55</td><td>Кейс: дедлок в stored procedure — агент по OTel-трейсу в Dynatrace нашёл причину, поправил процедуру, миграции и вызов в 3 репо, собрал NuGet через CI и прогнал тесты — за день</td></tr>
+  <tr><td>01:02</td><td>Почему свой harness: markdown-инструкции игнорируются и теряются при компакции контекста → гардрейлы как исполняемый код</td></tr>
+  <tr><td>01:04</td><td>TypeScript-хуки pi перехватывают каждый вызов LLM и каждый tool call: блок, правка, принудительный запрос подтверждения</td></tr>
+  <tr><td>01:05</td><td>SQL-гардрейл: localhost/dev — свободно, тестовая среда — подтверждение на запись, прод — даже чтение запрещено; ~5 уровней проверок</td></tr>
+  <tr><td>01:08</td><td>Наблюдаемый цикл: markdown → детерминированный код → следующая проблема; эксперимент «slow loop» — ежедневный PR на 5–6 варнингов</td></tr>
+  <tr><td>01:10</td><td>Worktrees: переключение между параллельными ветками-задачами без ожидания</td></tr>
+  <tr><td>01:12</td><td>Q&amp;A: dark factory vs lights-on factory — где человеческие гейты</td></tr>
+  <tr><td>01:16</td><td>Adoption: ~50% команды (~5–6 из 10–11) используют ежедневно; план-мод как «лайт-версия»</td></tr>
+  <tr><td>01:20</td><td>Спеки как артефакты в репо: эксперимент «feature descriptions» — спека дополняется, а не пересоздаётся</td></tr>
+  <tr><td>01:24</td><td>Ожидаемое сопротивление хукам («почему ты блокируешь мою работу»); детерминированные проверки → pre-commit</td></tr>
+  <tr><td>01:28</td><td>Проблема раздутых markdown-файлов → переход на JSON-представление спек + рендер в HTML/SVG/диаграммы</td></tr>
+  <tr><td>01:31</td><td>Токены и стоимость: централизованные model roles в harness + бюджеты «за доказанную продуктивность»</td></tr>
+  <tr><td>01:34</td><td>Habitat vs монорепо: миграция Azure DevOps → GitHub, shared-репо БД между командами</td></tr>
+  <tr><td>01:38</td><td>«Дофаминовая петля» параллельной агентной работы; EDR/ADR хранятся в Confluence и попадают в скиллы</td></tr>
+  <tr><td>01:40</td><td>Финал: пицца, следующий митап 1 декабря</td></tr>
+</table>
+
+<section class="talk" id="s1">
+  <h2>1. Вступление и контекст <span class="range">00:20 – 00:27</span></h2>
+  <figure class="frame"><img src="frames/t01250.jpg" alt="Открытие митапа"><figcaption>20:50 — открытие ноябрьского .NET-митапа DotNet ST в Вене; площадка — офис Lutz XE digital.</figcaption></figure>
+  <ul>
+    <li>Организатор — DotNet ST, некоммерческое сообщество в Вене; записи выкладываются на YouTube/Twitch/LinkedIn/Bluesky. Следующий митап — <b>1 декабря</b>, тема «Testing in .NET» (локация уточняется).</li>
+    <li>Спикеры — <b>Андреас Вилих</b> (team lead) и <b>Оливер</b> (architect), оба из TechTalk, работают на клиента <b>Lutz</b>; третий участник — Bojan — заболел.</li>
+    <li>Контекст: <b>5 .NET-команд, ~22 человека</b>, смешанные составы Lutz + TechTalk, день за днём работают над одним и тем же приложением. Опыт агентной разработки в командах — от «почти не пользовался» до «почти software factory». Систем в проде много и «не самые новые» — много brownfield.</li>
+    <li>Дисклеймер: «мы показываем, что работает у нас — это не то, что можно скопировать один в один; берите идеи и адаптируйте под свою предметную область».</li>
+  </ul>
+  <figure class="frame"><img src="frames/t01420.jpg" alt="Спикеры представляются"><figcaption>23:40 — спикеры представляются залу и стриму.</figcaption></figure>
+</section>
+
+<section class="talk" id="s2">
+  <h2>2. Эволюция: Copilot → инструкции → гардрейлы <span class="range">00:27 – 00:31</span></h2>
+  <ul>
+    <li><b>Этап 1.</b> Как у всех: Copilot в IDE, у каждого свой сетап, никакого шеринга — максимум «классный промпт» перекидывался между людьми.</li>
+    <li><b>Этап 2.</b> <code>copilot-instructions.md</code> — один файл на репозиторий с конвенциями: как билдить, как тестировать, независимо от агента и модели.</li>
+    <li><b>Этап 3 — гардрейлы.</b> Автотесты, CI-пайплайны на каждый PR, форматирование (<code>dotnet format</code> проверяется агентом перед пушем — пропали споры о стиле на ревью), варнинги: в новых проектах warnings-as-errors, в старых — правило «агент не добавляет новых варнингов».</li>
+    <li><b>Ключевая инвестиция:</b> ~1,5 года ушло на локальные dev-окружения. Система сильно распределённая — RabbitMQ, Kafka, MSSQL, MongoDB, внешние и внутренние сервисы; через Aspire весь стек поднимается на машине разработчика, и агент сразу гоняет интеграционные тесты против реальной системы.</li>
+    <li>Агент читает результаты пайплайнов, чинит их сам или ждёт сборку NuGet-пакета, чтобы продолжить работу.</li>
+  </ul>
+  <figure class="frame"><img src="frames/t01687.jpg" alt="Гардрейлы и тестовая инфраструктура"><figcaption>28:07 — про тестовую инфраструктуру: локальный стек и интеграционные тесты как база для агентной работы.</figcaption></figure>
+</section>
+
+<section class="talk" id="s3">
+  <h2>3. Хаос скиллов → центральный репозиторий <span class="range">00:31 – 00:36</span></h2>
+  <ul>
+    <li>Скиллы разрабатывались на локальных машинах, шарились через разные репозитории — получилась «разноверсионная каша»: непонятно, что где живёт и что изменит чужое обновление.</li>
+    <li>Решение — <b>центральный репозиторий скиллов</b> («маркетплейс»): около сотни скиллов в одном месте с версионированием. Пример — <code>workstart</code>: переключает ветку, подтягивает main, готовит worktree.</li>
+    <li>Скиллы писали как обычный софт: с ревью и тестированием — «не надо, чтобы каждый наступал на одни грабли».</li>
+    <li>Дальше скиллы разложили по фазам своего SDLC и закрыли дырки новыми — так появился <code>std create</code> (spec-driven development) и справочные скиллы вроде <code>sql-develop</code>: агент сам подтягивает «как у нас принято писать SQL».</li>
+  </ul>
+  <figure class="frame"><img src="frames/t01979.jpg" alt="Скиллы и SDLC"><figcaption>32:59 — унификация скиллов: один версионируемый репозиторий вместо локальных копий.</figcaption></figure>
+  <figure class="frame"><img src="frames/t02164.jpg" alt="Карта SDLC со скиллами"><figcaption>36:04 — high-level карта SDLC: скиллы разложены по фазам процесса, дырки закрыты новыми.</figcaption></figure>
+</section>
+
+<section class="talk" id="s4">
+  <h2>4. Демо: workstart и spec-driven development <span class="range">00:36 – 00:52</span></h2>
+  <ul>
+    <li>Рабочее место — <b>терминал + harness pi</b>, задача — сторя из Jira. <code>workstart</code> получает только Jira-ID: читает тикет, решает fix это или нет, обновляет main, создаёт ветку с правильным именем и worktree (по пути проверяя нарушения — в демо споткнулся об отсутствующий upstream, «агент уговорил продолжить»).</li>
+    <li><b>SDD по-ихнему:</b> OpenSpec генерирует spec.md/design.md/tasks.md разом — у них фазы последовательные, каждая с человеческим апрувом: <b>spec.md</b> (что и зачем меняем) → <b>design.md</b> (как) → <b>tasks.md</b> (пошаговый чек-лист для агента или человека).</li>
+    <li>Скилл <code>grill me</code> стресс-тестирует спеку уточняющими вопросами («это только для двух компонентов или для всех приложений?»); вопросы и ответы логируются в сам спек — контекст не теряется.</li>
+    <li><b>Baseline:</b> перед фазой design агент прогоняет тесты системы — фиксирует, что зелёное/красное, чтобы после реализации понимать, что сломал именно он.</li>
+    <li>В design.md пинятся <b>точные версии пакетов</b> — без этого модель «галлюцинирует API налево и направо». Плюс baseline-тайминги сборки и тестов, целевые версии, список файлов.</li>
+    <li>Файлы спеков <b>коммитятся в репозиторий</b> — не выбрасываются.</li>
+    <li><b>Тиринг моделей:</b> spec/design — на сильной модели, исполнение tasks — на дешёвой (после смены тарифов спикер гоняет всё на одной). Сам процесс = CLI + markdown-редактор: за всю демонстрацию ни один C#-файл не был открыт, IDE нужна только чтобы смотреть диффы.</li>
+  </ul>
+  <figure class="frame"><img src="frames/t02432.jpg" alt="Терминал с агентом"><figcaption>40:32 — демо в терминале: <code>workstart</code> по Jira-ID готовит ветку и worktree.</figcaption></figure>
+  <figure class="frame"><img src="frames/t02553.jpg" alt="spec.md в редакторе"><figcaption>42:33 — сгенерированный spec.md: скоуп изменений по двум компонентам логирования.</figcaption></figure>
+  <figure class="frame"><img src="frames/t02817.jpg" alt="design.md с baseline"><figcaption>46:57 — design.md: baseline сборки/тестов и запиненные версии пакетов.</figcaption></figure>
+</section>
+
+<section class="talk" id="s5">
+  <h2>5. Habitat: агент поверх нескольких репозиториев <span class="range">00:52 – 01:00</span></h2>
+  <ul>
+    <li>Монорепо нет: типичное требование трогает минимум два репозитория — а с двумя терминалами и двумя IDE агентская работа превращалась в «скучную ручную синхронизацию».</li>
+    <li><b>Habitat</b> — git-модуль, собирающий нужные репозитории как сабмодули: внутри agents.md-правила для каждого репо, спеки живут на уровне habitat, а агент после реализации <b>открывает отдельный PR в каждый репозиторий</b>.</li>
+    <li><b>Кейс с дедлоком:</b> в проде дедлок в stored procedure. Спикер нашёл спан в Dynatrace (телеметрия по OpenTelemetry), попросил агента найти причину — тот через habitat понял, что процедуру зовёт одно приложение, схема БД и миграции — в другом репо, а вызов — в третьем. Дальше «две страшные вещи» агент сделал сам: создал PR, дождался сборки NuGet-пакета в GitHub Actions, обновил версию в зависимом репо и пересобрал; либо в другом проходе — вручную накатил миграцию и прогнал тесты. Итог — фикс за день вместо «бегать по трём репо».</li>
+    <li>Бонус: агент заметил похожий запрос в другом код-пути и спросил «поправить и там?» — сэкономил целый цикл PR-ревью-деплой-тест.</li>
+  </ul>
+  <figure class="frame"><img src="frames/t03128.jpg" alt="Структура habitat"><figcaption>52:08 — habitat в IDE: репозитории-сабмодули и спеки на верхнем уровне.</figcaption></figure>
+  <figure class="frame"><img src="frames/t03508.jpg" alt="Разбор инцидента"><figcaption>58:28 — про поиск дедлока по OpenTelemetry-спанам в Dynatrace.</figcaption></figure>
+</section>
+
+<section class="talk" id="s6">
+  <h2>6. Свой harness: гардрейлы как исполняемый код <span class="range">01:00 – 01:08</span></h2>
+  <ul>
+    <li>Проблема markdown-гардрейлов: «напиши достаточно раз PLEASE — агент всё равно проигнорирует», плюс компакция контекста стирает ранние инструкции. Вывод — гардрейлы должны быть <b>исполняемым кодом</b>, проверяющим реальные действия агента.</li>
+    <li>Реализуют хуками, а плагинные системы у разных агентов (Claude Code, opencode и др.) несовместимы → команда <b>стандартизируется на одном harness — pi</b>: TypeScript-хуки врезаются в каждый вызов LLM и каждый tool call, могут блокировать, изменять или требовать подтверждение пользователя.</li>
+    <li>Через harness же раздают всем <b>model roles</b> — готовые конфиги выбора моделей под задачи, чтобы не каждый сам разбирался «какая модель для чего».</li>
+    <li><b>SQL-гардрейл (пока на dev-ветке):</b> локальная Aspire-среда полагается на то, что агент гоняет SQL — запрещать нельзя, но «не круто», когда он лезет в прод или гоняет деструктивные команды на тесте. Плагин pi перехватывает любую команду с SQL (sqlcmd, скрипт-файл, файл-в-файле): localhost/dev — свободно, test — подтверждение на INSERT/UPDATE, prod — запрещено даже чтение. Всего ~5 уровней проверок; отказ пользователя агент обойти не может — блок на уровне harness, а не промпта.</li>
+  </ul>
+  <figure class="frame"><img src="frames/t03847.jpg" alt="Гардрейлы в harness"><figcaption>64:07 — model roles и конфигурация harness, раздаваемая всей команде.</figcaption></figure>
+  <figure class="frame"><img src="frames/t03905.jpg" alt="Диалог подтверждения"><figcaption>65:05 — диалог подтверждения: harness спрашивает пользователя перед опасной командой.</figcaption></figure>
+</section>
+
+<section class="talk" id="s7">
+  <h2>7. Цикл «маркдаун → код», slow loop и worktrees <span class="range">01:08 – 01:12</span></h2>
+  <ul>
+    <li>За пару недель до доклада команда осознала, что циклится: <b>новая практика начинается как «LLM + markdown»</b> (просим не трогать прод-базу в инструкциях), потом превращается в детерминированный код (тот же запрет SQL — уже плагином), потом — следующая проблема. «Очень интересно, что выйдет из этого цикла дальше».</li>
+    <li><b>Slow loop</b> — эксперимент: автоматический ежедневный PR, чинящий максимум 5–6 варнингов. Мелкими ревьюабельными порциями — потому что «починить все варнинги разом» это PR на тысячи файлов, который никто не будет смотреть.</li>
+    <li><b>Worktrees + терминальный мультиплексор:</b> параллельные задачи в отдельных worktree, переключение без ожидания; пока агент работает в одной ветке — спикер ревьюит другую.</li>
+  </ul>
+  <figure class="frame"><img src="frames/t04051.jpg" alt="Slow loop и worktrees"><figcaption>67:31 — про slow loop и параллельную работу по worktrees.</figcaption></figure>
+</section>
+
+<section class="talk" id="s8">
+  <h2>8. Q&amp;A: фабрики, adoption, спеки, токены <span class="range">01:12 – 01:41</span></h2>
+
+  <div class="qa"><b>Насколько вы далеки от полностью автономной разработки?</b><br>
+  Спикеры разделяют «dark factory» (всё автономно, человек не смотрит) и «lights-on factory». К dark factory они не готовы: человеческие гейты сейчас два — <b>апрув спеки</b> и <b>ревью</b> (код или evidence: отчёты тестов/Playwright). Но по сути их текущая схема от lights-on-factory отличается только тем, что агент крутится на твоей машине: фаза реализации уже автономна — «смотришь на результат, а не на процесс». Горизонт — «месяцы, а не годы».</div>
+
+  <div class="qa"><b>Сколько людей реально используют это ежедневно?</b><br>
+  Спикер за три часа до митапа спросил команду: ~50% — то есть 5–6 из 10–11. Остальные — «пока не было случая попробовать», многие сидят на plan mode как на «лайт-версии». Никакого правила «обязаны использовать» нет. Спикер о себе: «никогда не был так продуктивен, как за последние три недели» — агент работает фоном, а он переключается на другое.</div>
+
+  <div class="qa"><b>Спеки хранятся в репо как артефакты? Обязательны ли?</b><br>
+  Да, коммитятся — и это осознанный эксперимент: спеки называются по фичам и <b>дополняются при изменениях</b> (amendment, а не новый файл), со временем превращаясь в «feature description» — описание того, как система ведёт себя сейчас. Проблема user stories: чтобы понять фичу после 6–7 изменений, надо перечитать все истории — а feature description никто не ведёт. Спеки призваны закрыть именно это.</div>
+
+  <div class="qa"><b>Не было ли сопротивления в команде?</b><br>
+  Пока нет — но спикеры ждут «почему ты блокируешь мою работу», когда хуки-гардрейлы докатятся до всех. Встречная рекомендация из зала: детерминированные проверки часть людей кладёт в git pre-commit hooks — тогда они срабатывают независимо от агента.</div>
+
+  <div class="qa"><b>Как бороться с раздутыми markdown-файлами?</b><br>
+  Признают: файлы «слишком большие». Направление — перейти от чистого markdown к <b>JSON-представлению спеков</b> со ссылками между spec/design/tasks, а для людей рендерить из него HTML/SVG/диаграммы (включая обзор «какие артефакты затрагивает фича» на разных уровнях детализации). Из зала посоветовали Obsidian-графы поверх тех же markdown-файлов.</div>
+
+  <div class="qa"><b>Как управляете токенами и стоимостью?</b><br>
+  Две меры: централизованные model roles в harness — команда не выбирает модель сама, получает рекомендацию «под фазу процесса»; и <b>токен-бюджеты</b> — «получишь больше, если докажешь, что используешь продуктивно». Новичкам меньше, доказавшим результат — больше.</div>
+
+  <div class="qa"><b>Почему habitat, а не миграция в монорепо?</b><br>
+  Миграция Azure DevOps → GitHub и так большая; монорепо — вне скоупа. Плюс shared-репозиторий схемы БД используется двумя командами — в монорепо пришлось бы решать владение. Habitat — промежуточный шаг; «монорепо — правильное будущее».</div>
+
+  <div class="qa"><b>Ещё из зала:</b><br>
+  Риск «дофаминовой петли» — параллельная агентная работа затягивает, нужна самодисциплина. ADR/EDR лежат в Confluence и попадают в скиллы через «skill update»; repo-уровневые EDR живут в репозиториях.</div>
+
+  <figure class="frame"><img src="frames/t04500.jpg" alt="Q&amp;A"><figcaption>75:00 — блок вопросов из зала и стрима.</figcaption></figure>
+  <figure class="frame"><img src="frames/t05065.jpg" alt="Финал"><figcaption>84:25 — конец дискуссии, дальше пицца и нетворкинг.</figcaption></figure>
+</section>
+
+<footer>
+  <p><b>Итог в двух абзацах.</b> Команда TechTalk→Lutz дошла от «у каждого свой Copilot» до управляемого агентного пайплайна за несколько месяцев: централизованные скиллы вместо локальных копий, spec-driven development с человеческими апрувами и базлайн-тестами, habitat поверх нескольких репозиториев и собственный harness, где гардрейлы — исполняемый код, а не пожелания в маркдауне. Самые цитируемые практики: сильные модели на spec/design и дешёвые на исполнение, запиненные версии пакетов в design.md, ежедневный «slow loop» мелких PR вместо больших зачисток.</p>
+  <p>При этом они сознательно остаются в режиме «lights-on factory»: гейты на спеке и ревью — за человеком, adoption ~50% без принуждения, а открытые проблемы честные — раздутые markdown-файлы, стоимость токенов, дрейф спеков и ожидаемое сопротивление хукам-блокировщикам.</p>
+  <p>Источник: <a href="https://www.twitch.tv/videos/2920346418" style="color:var(--acc)">twitch.tv/videos/2920346418</a> (DotNetDevsAT, 05.11.2026) · ASR: whisper large-v3 (EN) · саммари: SWE-2 + ручная редакция · <a href="./twitch_v2920346418_transcript.txt" style="color:var(--acc)">полный транскрипт (EN)</a></p>
+</footer>
+
+</div>
+<a onclick="navigator.clipboard.writeText('https://isannn.github.io/summaries/twitch_agents/');this.textContent='&#10003; Ссылка скопирована';setTimeout(()=>this.textContent='&#128279; Поделиться',2000)" style="position:fixed;top:14px;right:14px;background:#161b22;border:1px solid #30363d;border-radius:20px;padding:7px 16px;font-size:13px;color:#58a6ff;cursor:pointer;user-select:none;z-index:99">&#128279; Поделиться</a>
+</body>
+</html>

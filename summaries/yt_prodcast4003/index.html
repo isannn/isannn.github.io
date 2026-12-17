@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Калифорнийский парадокс: ML-инженер с дипломом Berkeley — саммари</title>
+<style>
+  :root { --bg:#0d1117; --card:#161b22; --border:#30363d; --text:#e6edf3; --muted:#8b949e; --accent:#58a6ff; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:15px/1.65 -apple-system,'Segoe UI',Roboto,sans-serif; }
+  .wrap { max-width:860px; margin:0 auto; padding:40px 20px 80px; }
+  h1 { font-size:24px; line-height:1.35; margin:0 0 8px; }
+  h2 { font-size:19px; margin:36px 0 12px; border-bottom:1px solid var(--border); padding-bottom:6px; }
+  .meta { color:var(--muted); font-size:13.5px; margin-bottom:24px; }
+  .meta a { color:var(--accent); text-decoration:none; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px 22px; margin-bottom:14px; }
+  ul { margin:8px 0; padding-left:22px; }
+  li { margin-bottom:7px; }
+  img { max-width:100%; border:1px solid var(--border); border-radius:10px; display:block; margin:14px 0 6px; }
+  .cap { color:var(--muted); font-size:12.5px; margin-bottom:16px; }
+  .tldr { border-left:3px solid var(--accent); }
+  code { background:#1f6feb33; border-radius:5px; padding:1px 6px; font-size:13px; }
+  .quote { color:var(--muted); font-style:italic; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Калифорнийский парадокс: почему местные AI-таланты с дипломом Berkeley не нужны</h1>
+  <div class="meta">Prodcast · Анна Наумова · гость: Савва Вяткин (ML Engineer / Data Scientist, UC Berkeley) · 1:06:42 · <a href="https://www.youtube.com/watch?v=PAJ_R2hBie8">источник</a> · <a href="./yt_PAJ_R2hBie8_transcript.txt">транскрипт</a></div>
+
+  <img src="interview.jpg" alt="Анна Наумова и Савва Вяткин">
+  <div class="cap">Формат: разговор один на один, Анна слева, Савва справа.</div>
+
+  <div class="card tldr"><b>TL;DR.</b> Гражданство США, родной английский и диплом Berkeley не спасают от тяжёлого рынка: после двух layoff'ов подряд Савва 5 месяцев искал работу в 2024-м, прошёл 50–100 интервью и в итоге вернулся в прежнюю компанию. Главные уроки: нетворкинг и реферралы важнее холодных откликов; в резюме нужны измеримые результаты и ключевые слова для ATS; рынок сместился в LLM — не загоняй себя в узкую специализацию и постоянно переучивайся.</div>
+
+  <h2>О чём эпизод</h2>
+  <ul>
+    <li>Кто: Савва Вяткин, Machine Learning Engineer и Data Scientist, выпускник UC Berkeley (2020, за 3 года). В США с 3 лет, английский фактически родной.</li>
+    <li>Сейчас работает в computer vision: спектральный анализ свежести продуктов (клиенты Driscoll's — ягоды, Lay's — чипсы) и поиск мин дронами по отражениям от почвы.</li>
+    <li>Первую работу нашёл за 2 месяца в пандемию, разослав ~900 резюме (~30 в день) — Diamond Foundry: оптимизация лазерной резки бриллиантов (ускорение в 5–10×) и anomaly detection для ~100 реакторов.</li>
+    <li>2024: два layoff'а подряд (Diamond Foundry → furlough в сестринской TruTag), 5 месяцев поиска: 10–20 откликов в день, конверсия 3–6%, 3–6 интервью в неделю, суммарно 50–100 собеседований.</li>
+    <li>Причины отказов: конкуренция с более опытными после массовых layoff'ов («хотим 6 лет опыта в технологии, которой 3 года»), фейковые вакансии для инвесторов, просьбы сделать многонедельный прототип бесплатно.</li>
+    <li>Финал: старая компания нашла деньги и вернула его через 5 месяцев на тех же условиях (~$120k как «Data Scientist», хотя по рынку ML Engineer — ~$160k) плюс опционы.</li>
+  </ul>
+
+  <h2>Блок про резюме (29:58–38:30) — как выглядит резюме американского ML-инженера</h2>
+
+  <img src="resume_top.jpg" alt="Резюме Саввы — Summary of Qualifications и Work Experience">
+  <div class="cap">30:00 — Савва показывает своё резюме на экране: одностраничный PDF, «Resume DS-1.pdf».</div>
+
+  <div class="card"><b>Анатомия его резюме (по кадру):</b>
+  <ul>
+    <li><b>Summary of Qualifications — первая секция.</b> Одна плотная строка технических ключевых слов: <code>Python, PyTorch, CUDA/Keras/TensorFlow, C++, Java/J2EE, Ruby on Rails, Android SDK, Docker, MySQL, Apache Spark, Apache Flink, SpringBoot, REST API</code>. Никакой «воды» — чистый блок под ATS-ботов и ским-чтение.</li>
+    <li><b>Work Experience — компания + тайтл + даты правым краем.</b> Bullets по шаблону: <b>глагол прошедшего времени + технология + измеримый результат</b>:
+      <ul>
+        <li>«Quantized Tensorflow model with TFLite to <b>reduce size by four times</b>»</li>
+        <li>«Designed, developed, and implemented Laser-Cutting Algorithm which optimized the shape of the diamond cut and <b>reduced the cut time by a factor of ten</b>»</li>
+        <li>«Achieved <b>92% test coverage</b>»</li>
+        <li>«Built production IOT Pipeline, fed data from multiple locations into Google Cloud Storage in a scalable process using MQTT, Kafka, and Apache Flink»</li>
+      </ul>
+    </li>
+    <li><b>Позиции:</b> Trutag Technologies (Machine Learning Engineer, Apr 2022–now) → Diamond Foundry (Software Engineer, Aug 2020–Mar 2022) → Berkeley Student Food Collective (Full Stack Developer).</li>
+    <li><b>Итерации под роль:</b> в папке Documents несколько версий резюме (Resume DS-1.pdf, Resume ML Eng.pdf и др.) — отдельный вариант под каждый тип вакансии.</li>
+  </ul></div>
+
+  <img src="resume_versions.jpg" alt="Две версии резюме рядом">
+  <div class="cap">29:20 — итерации: слева одна версия резюме, справа вторая. Резюме тюнится под тип позиции (DS / ML Eng).</div>
+
+  <img src="resume_files.jpg" alt="Папка с версиями резюме">
+  <div class="cap">29:50 — папка с версиями резюме; виден нижний блок Work Experience (Berkeley Student Food Collective).</div>
+
+  <div class="card"><b>Выводы из обсуждения резюме:</b>
+  <ul>
+    <li><b>Конверсия 3–6%.</b> На 50 откликов — 2–3 ответа рекрутеров. Анна: по текущему рынку это хорошо (норма 3–5%), и это с меньшим опытом, чем у конкурентов.</li>
+    <li><b>Цифры обязательны.</b> Анна прижала: «в резюме нет ни одной бизнес-метрики». Савва признал ошибку — раньше просто делал модель и отдавал менеджменту. Теперь записывает метрики модели против конкурентов (RMSE и т.п.). Урок: фиксируй результаты в момент работы, а не задним числом.</li>
+    <li><b>Не завышать стаж.</b> «Перерисовывание» опыта читается мгновенно: выпускник трёхлетней давности с «6 годами опыта» — красный флаг.</li>
+    <li><b>Вуз помогает с первой работой и коннекшнами</b> (алюмни пушат своих), но дальше смотрят, что ты построил и можешь ли объяснить, как твой опыт решает задачу компании.</li>
+    <li><b>Откликаться на свежие вакансии</b> с малым числом откликов (&lt;10 в LinkedIn/Glassdoor) — конверсия заметно выше.</li>
+    <li><b>Реферралы &gt; холодные отклики.</b> Савва жалеет, что не выстроил связи в Berkeley — «непотизм» в США считается нормой нетворкинга.</li>
+  </ul></div>
+
+  <h2>Контекст рынка (из эпизода)</h2>
+  <ul>
+    <li>Рынок ушёл в LLM/чат-боты; Computer Vision остаётся перспективным, но менее престижным. Савва переучивается сам: DeepLearning.AI, HuggingFace, домашний ПК с GPU за $2000 — в Berkeley этого не учили.</li>
+    <li>Фейковые вакансии вычисляются вопросами про первые рабочие задачи; тестовые задания-многонедельные прототипы бесплатно — красный флаг.</li>
+    <li>Совет: не переспециализироваться, честно объяснять переносимость навыков (transferable skills) под задачу компании.</li>
+  </ul>
+
+  <img src="interview2.jpg" alt="Интервью">
+  <div class="cap">31:30 — обсуждение конверсии резюме и Berkeley-бонуса.</div>
+
+  <div class="meta" style="margin-top:30px">Саммари: SmartTranscriber (GigaAM-v3) + ручной рекап · кадры из видео · 01.12.2026</div>
+</div>
+<a onclick="navigator.clipboard.writeText('https://isannn.github.io/summaries/yt_prodcast4003/');this.textContent='&#10003; Ссылка скопирована';setTimeout(()=>this.textContent='&#128279; Поделиться',2000)" style="position:fixed;top:14px;right:14px;background:#161b22;border:1px solid #30363d;border-radius:20px;padding:7px 16px;font-size:13px;color:#58a6ff;cursor:pointer;user-select:none;z-index:99">&#128279; Поделиться</a>
+</body>
+</html>

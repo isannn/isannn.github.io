@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Что нового в Hiddify 5 — все новые функции на всех устройствах — саммари</title>
+<style>
+  :root { --bg:#0d1117; --card:#161b22; --border:#30363d; --fg:#e6edf3; --dim:#8b949e; --acc:#58a6ff; --acc2:#f2cc60; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.65 "Segoe UI", system-ui, sans-serif; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 32px 20px 80px; }
+  header.hero { text-align:center; padding: 48px 0 24px; }
+  header.hero img { width:100%; max-width:720px; border-radius:12px; border:1px solid var(--border); }
+  h1 { font-size:2.0em; margin:24px 0 8px; }
+  .meta { color:var(--dim); font-size:.95em; }
+  nav.toc { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:20px 28px; margin:32px 0; }
+  nav.toc h2 { margin:0 0 12px; font-size:1.1em; color:var(--acc2); }
+  nav.toc ol { margin:0; padding-left:22px; }
+  nav.toc li { margin:6px 0; }
+  nav.toc a { color:var(--acc); text-decoration:none; }
+  nav.toc a:hover { text-decoration:underline; }
+  nav.toc .t { color:var(--dim); font-size:.85em; margin-left:8px; }
+  section.talk { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:28px 32px; margin:28px 0; }
+  section.talk h2 { margin-top:0; font-size:1.4em; }
+  .range { color:var(--dim); font-size:.9em; }
+  .frame { margin:18px 0; }
+  .frame img { width:100%; max-width:560px; border-radius:8px; border:1px solid var(--border); display:block; margin:0 auto; }
+  .frame figcaption { color:var(--dim); font-size:.82em; margin-top:6px; text-align:center; }
+  h3 { color:var(--acc); margin:22px 0 8px; font-size:1.08em; }
+  ul { padding-left:22px; }
+  li { margin:5px 0; }
+  .tag { display:inline-block; background:#21262d; border:1px solid var(--border); border-radius:20px; padding:2px 12px; font-size:.8em; color:var(--dim); margin:2px 4px 2px 0; }
+  table.tl { width:100%; border-collapse:collapse; margin:20px 0; font-size:.92em; }
+  table.tl th, table.tl td { border:1px solid var(--border); padding:8px 12px; text-align:left; }
+  table.tl th { background:#21262d; color:var(--acc2); }
+  code { background:#21262d; padding:1px 6px; border-radius:4px; font-size:.9em; }
+  .backlink { color:var(--acc); text-decoration:none; font-size:.9em; }
+  .backlink:hover { text-decoration:underline; }
+  .note { border-left:3px solid var(--acc2); padding:4px 0 4px 16px; margin:16px 0; color:#c9d1d9; font-size:.95em; }
+  .sharechip { position:fixed; top:14px; right:14px; background:var(--card); border:1px solid var(--border); border-radius:20px; padding:7px 16px; font-size:.85em; color:var(--acc); cursor:pointer; user-select:none; }
+  .sharechip:hover { border-color:var(--acc); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <img src="frames/maxresdefault.jpg" alt="Hiddify 5 — обзор новых функций">
+  <h1>Что нового в Hiddify 5 — все новые функции на всех устройствах</h1>
+  <div class="meta">YouTube · официальный канал Hiddify (на английском) · 9 мин · саммари 17.12.2026 · <a class="backlink" href="QGTfAsosVeo_transcript.txt">транскрипт</a> · <a class="backlink" href="https://youtu.be/QGTfAsosVeo">оригинал</a></div>
+  <div class="meta" style="margin-top:8px">
+    <span class="tag">VPN</span><span class="tag">Hiddify</span><span class="tag">обзор</span><span class="tag">proxy</span><span class="tag">обход блокировок</span>
+  </div>
+</header>
+
+<nav class="toc">
+  <h2>Содержание</h2>
+  <ol>
+    <li><a href="#s1">Новый домашний экран</a> <span class="t">00:40 – 02:15</span></li>
+    <li><a href="#s2">Большие подписки</a> <span class="t">02:15 – 03:24</span></li>
+    <li><a href="#s3">Speed test</a> <span class="t">03:24 – 03:59</span></li>
+    <li><a href="#s4">Список прокси</a> <span class="t">03:59 – 05:22</span></li>
+    <li><a href="#s5">Connection Sharing</a> <span class="t">05:22 – 05:55</span></li>
+    <li><a href="#s6">Профили</a> <span class="t">05:55 – 06:43</span></li>
+    <li><a href="#s7">Обновления из приложения</a> <span class="t">06:43 – 07:00</span></li>
+    <li><a href="#s8">Новое ядро</a> <span class="t">07:00 – 07:42</span></li>
+    <li><a href="#s9">Разное</a> <span class="t">07:42 – 08:44</span></li>
+  </ol>
+</nav>
+
+<section class="talk" id="s1">
+  <h2>1. Новый домашний экран <span class="range">00:40 – 02:15</span></h2>
+<ul>
+    <li>Кнопка подключения перерисована: кольцо крутится при соединении; после — трафик светится вокруг неё: жёлтый — download, синий — upload.</li>
+    <li><b>Честный фейл</b>: если выбранный прокси не отвечает, кнопка становится оранжевой с «selected proxy isn't responding» (раньше писало «connected», но ничего не открывалось).</li>
+    <li>При включённых Extra Security / Proxy Unblocker на кнопке появляется бейдж; тап → пошаговая проверка соединения — видно, на каком шаге застряло.</li>
+    <li>Кнопка «Switch to fastest» прямо в состоянии ошибки — один тап на самый быстрый отвечающий прокси.</li>
+    <li>Карточка внизу показывает полный путь соединения: каждый шаг со своим флагом, IP и пингом; финальный IP — зелёным.</li>
+    <li>Большинство настроек применяются <b>без переподключения</b> — кнопка лишь кратко пишет «applying changes».</li>
+</ul>
+</section>
+<section class="talk" id="s2">
+  <h2>2. Большие подписки (auto-sleep лишних прокси) <span class="range">02:15 – 03:24</span></h2>
+  <figure class="frame"><img src="frames/hq1.jpg" alt="~02:20 — список прокси со счётчиками running/working/failing."><figcaption>~02:20 — список прокси со счётчиками running/working/failing.</figcaption></figure>
+<ul>
+    <li>Проблема: подписки на сотни серверов жрут батарею/трафик и тормозят соединение, если все активны.</li>
+    <li>Если в подписке <b>больше 20 прокси</b>, Hiddify тестирует все и оставляет активными только 5 fastest; остальные засыпают (количество настраивается).</li>
+    <li>Внизу списка счётчики: сколько running / working / failing.</li>
+    <li>Можно держать запущенными только рабочие или только прокси одного региона; спящий прокси будится одним тапом.</li>
+    <li>Ручной режим «Choose the proxies yourself»: пинг и скорость на каждый прокси, фильтр по стране или протоколу, отметка нужных.</li>
+</ul>
+</section>
+<section class="talk" id="s3">
+  <h2>3. Speed test <span class="range">03:24 – 03:59</span></h2>
+<ul>
+    <li>Раньше показывался только пинг — а хороший пинг ≠ хорошая скорость.</li>
+    <li>Новая кнопка speed test меряет <b>download и upload каждого прокси отдельно</b>.</li>
+    <li>Перед стартом предупреждает, сколько трафика съест тест.</li>
+    <li>Результаты сортируются по download или upload и сохраняются на будущее.</li>
+</ul>
+</section>
+<section class="talk" id="s4">
+  <h2>4. Список прокси <span class="range">03:59 – 05:22</span></h2>
+  <figure class="frame"><img src="frames/hq2.jpg" alt="~04:30 — live-статусы и детали прокси."><figcaption>~04:30 — live-статусы и детали прокси.</figcaption></figure>
+<ul>
+    <li>У каждого прокси свой живой статус; опциональный «signal style» — пинг полосками вместо цифр.</li>
+    <li>Тап по пингу прокси → перетест только его. Long-press → детали: страна, IP, пинг, скорость; у падающих — секция «Why it failed» с причиной.</li>
+    <li>Тумблер <b>Pin Proxy</b> держит прокси всегда бодрым, даже если он не в fastest.</li>
+    <li>Шаринг одиночного прокси; copy-and-edit прокси без трогания оригинала.</li>
+    <li>Два новых ряда в Quick Settings: <b>Extra Security</b> (когда не доверяешь владельцу прокси) и <b>Proxy Unblocker</b> (когда сам прокси заблокирован) — оба работают с Warp или Siphon; отдельное видео в описании.</li>
+</ul>
+</section>
+<section class="talk" id="s5">
+  <h2>5. Connection Sharing <span class="range">05:22 – 05:55</span></h2>
+<ul>
+    <li>Quick Settings → Connection Sharing → кнопка QR: другой телефон или ноутбук в той же Wi-Fi сети сканирует код и пользуется твоим соединением.</li>
+    <li>Режим только-Telegram: копируешь ссылку, шлёшь — один тап, и Telegram на том устройстве идёт через твоё соединение.</li>
+</ul>
+</section>
+<section class="talk" id="s6">
+  <h2>6. Профили <span class="range">05:55 – 06:43</span></h2>
+<ul>
+    <li>Добавление профиля из файла — включая zip-файл.</li>
+    <li>Чтение QR-кода из картинки в галерее.</li>
+    <li>Шаринг профиля экспортирует QR-код + полный конфиг вместе.</li>
+    <li>Закреплённые профили всегда сверху списка.</li>
+    <li>На планшетах/компьютерах — новая кнопка <b>Remove Inactive Subscriptions</b>: массово сносит подписки, которые протухли, кончились по трафику или давно не обновлялись.</li>
+</ul>
+</section>
+<section class="talk" id="s7">
+  <h2>7. Обновления из приложения <span class="range">06:43 – 07:00</span></h2>
+  <figure class="frame"><img src="frames/hq3.jpg" alt="~06:50 — in-app update с версиями."><figcaption>~06:50 — in-app update с версиями.</figcaption></figure>
+<ul>
+    <li>Hiddify сам уведомляет о новых версиях, показывая текущую и новую.</li>
+    <li>«Update now» скачивает и ставит автоматически — больше не надо искать установщик.</li>
+    <li>Установки из Google Play / App Store обновляются по-прежнему через магазин.</li>
+</ul>
+</section>
+<section class="talk" id="s8">
+  <h2>8. Новое ядро <span class="range">07:00 – 07:42</span></h2>
+<ul>
+    <li>Ядро переписано: много багфиксов и новые протоколы — <b>DNS tunnel</b> (прячет трафик внутри DNS-запросов), <b>XHTTP</b>, <b>Amnesia WireGuard</b>.</li>
+    <li>Warp улучшен: ищет рабочий адрес в твоей сети и запоминает его на следующий раз.</li>
+</ul>
+</section>
+<section class="talk" id="s9">
+  <h2>9. Разное <span class="range">07:42 – 08:44</span></h2>
+<ul>
+    <li>Routing полностью переработан; на Android TV ссылку-подписку теперь можно отправить с самого телефона (видео про routing и TV — в описании).</li>
+    <li>«Report a Problem» в About: собирает логи, вырезает из них IP и ключи, отправляет команде Hiddify (например через Telegram).</li>
+    <li>Настройка «Reduce animations» — если телефон медленный или важна батарея.</li>
+    <li>19 новых языков (пушту, таджикский, урду, немецкий, итальянский…) — у каждого свой флаг.</li>
+    <li>На компьютерах <b>VPN-режим теперь дефолт</b> — больше не нужен запуск от администратора.</li>
+    <li>На Linux — новый <b>router mode</b>: гонит через Hiddify всю сеть.</li>
+</ul>
+</section>
+
+<p style="margin-top:36px"><a class="backlink" href="/summaries/">&#8592; все саммари</a></p>
+
+<a class="sharechip" onclick="navigator.clipboard.writeText('https://isannn.github.io/summaries/yt_hiddify5/');this.textContent='&#10003; Ссылка скопирована';setTimeout(()=>this.textContent='&#128279; Поделиться',2000)">&#128279; Поделиться</a>
+
+</div>
+</body>
+</html>

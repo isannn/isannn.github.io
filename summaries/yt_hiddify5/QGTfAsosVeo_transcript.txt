@@ -1,0 +1,126 @@
+[00:00:00.360 --> 00:00:04.140] If you're still on Hitify 4, you're missing a lot.
+[00:00:04.140 --> 00:00:09.640] In version 5, the app tells you why your internet isn't working, keeps only the fastest of
+[00:00:09.640 --> 00:00:23.330] hundreds of servers, and you no longer have to hunt for an installer to update it.
+[00:00:23.330 --> 00:00:26.810] In this video, we'll go through 8 big changes.
+[00:00:26.810 --> 00:00:33.210] The home screen, big subscriptions, the speed test, the proxy list, connection sharing,
+[00:00:33.210 --> 00:00:39.360] new files, updates from inside the app, and finally, the new core.
+[00:00:39.360 --> 00:00:45.000] We've recorded this video on Android, but Hitify works the same way on iPhone, Windows,
+[00:00:45.000 --> 00:00:49.150] Mac, and Linux.
+[00:00:49.150 --> 00:00:59.360] First, the home screen.
+[00:00:59.360 --> 00:01:01.880] The connect button is completely new.
+[00:01:01.880 --> 00:01:04.940] While it connects, a ring spins around it.
+[00:01:04.940 --> 00:01:08.340] Once you're connected, your traffic glows around the button.
+[00:01:08.340 --> 00:01:13.440] Yellow for download, blue for upload.
+[00:01:13.440 --> 00:01:15.060] You've probably seen this.
+[00:01:15.060 --> 00:01:18.460] The app says you're connected, but no website opens.
+[00:01:18.460 --> 00:01:21.340] Now, Hitify shows it honestly.
+[00:01:21.340 --> 00:01:26.080] If the proxy you picked doesn't answer, the button turns orange, and it says, selected
+[00:01:26.080 --> 00:01:29.400] proxy isn't responding.
+[00:01:29.400 --> 00:01:35.420] When extra security or proxy unblocker is on, a small badge appears on the button.
+[00:01:35.420 --> 00:01:38.040] Tap it, and the connection check opens.
+[00:01:38.040 --> 00:01:44.360] It checks the path step by step and tells you exactly where it's stuck.
+[00:01:44.360 --> 00:01:46.560] If your proxy has stopped working, there's a button right there.
+[00:01:46.560 --> 00:01:47.840] Switch to fastest.
+[00:01:47.840 --> 00:01:52.840] One tap, and you're on the fastest proxy that answers.
+[00:01:52.840 --> 00:01:57.140] The card at the bottom now shows your connection path.
+[00:01:57.140 --> 00:02:01.580] Each step has its own flag, IP, and ping.
+[00:02:01.580 --> 00:02:05.450] Your final IP is shown in green.
+[00:02:05.450 --> 00:02:06.710] One more thing.
+[00:02:06.710 --> 00:02:09.930] Most settings now apply without disconnecting.
+[00:02:09.930 --> 00:02:15.320] For a moment, the button just says, applying changes.
+[00:02:15.320 --> 00:02:17.400] Second, big subscriptions.
+[00:02:17.400 --> 00:02:25.430] Many subscriptions are free of charge.
+[00:02:25.430 --> 00:02:28.110] Many subscriptions have hundreds of servers.
+[00:02:28.110 --> 00:02:34.980] If they all stay on, they use up your battery and data, and the connection gets slower.
+[00:02:34.980 --> 00:02:41.280] Now, if a subscription has more than 20 proxies, Hittify tests them all, and only the five
+[00:02:41.280 --> 00:02:43.200] fastest stay active.
+[00:02:43.200 --> 00:02:47.980] The rest go to sleep, so your memory, battery, and data aren't wasted.
+[00:02:47.980 --> 00:02:51.320] You can change how many, too.
+[00:02:51.320 --> 00:02:56.400] At the bottom of the proxy list, you can see how many are running, how many are working,
+[00:02:56.400 --> 00:02:58.220] and how many are failing.
+[00:02:58.220 --> 00:03:03.500] You can keep only the working ones running, or only the proxies of one region, and any
+[00:03:03.500 --> 00:03:08.360] sleeping proxy wakes up with a single tap.
+[00:03:08.360 --> 00:03:12.840] If you'd rather choose yourself, tap Choose the proxies yourself.
+[00:03:12.840 --> 00:03:17.860] You see each one's ping and speed, filter by country or protocol, and tick the ones
+[00:03:17.860 --> 00:03:20.350] you want.
+[00:03:20.350 --> 00:03:24.690] If this has helped so far, subscribe so you don't miss the next ones.
+[00:03:24.690 --> 00:03:30.330] Third, the speed test.
+[00:03:30.330 --> 00:03:30.890] Until now, I've been Hittify.
+[00:03:31.070 --> 00:03:33.330] You only saw the ping.
+[00:03:33.330 --> 00:03:36.270] But does a good ping always mean good speed?
+[00:03:36.270 --> 00:03:37.270] No.
+[00:03:37.270 --> 00:03:42.470] Now, with the speed test button, you measure the download and upload speed of each proxy
+[00:03:42.470 --> 00:03:43.550] separately.
+[00:03:43.550 --> 00:03:49.010] And before it starts, it tells you how much of your data it will use.
+[00:03:49.010 --> 00:03:53.830] Then, sort the list by download speed, or by upload speed.
+[00:03:53.830 --> 00:03:59.300] The results are kept for next time, too.
+[00:03:59.300 --> 00:04:09.490] Fourth, the proxy list.
+[00:04:09.490 --> 00:04:11.950] Every proxy now shows its own live status.
+[00:04:11.950 --> 00:04:17.090] If the ping number doesn't matter to you, turn on signal style, and the ping is shown
+[00:04:17.090 --> 00:04:20.460] like the signal bars on your phone.
+[00:04:20.460 --> 00:04:30.320] Tap the ping of any proxy, and only that one is tested again.
+[00:04:30.320 --> 00:04:33.760] Press and hold a proxy, and its details open.
+[00:04:33.760 --> 00:04:37.280] Country, IP, Ping and Speed.
+[00:04:37.280 --> 00:04:43.340] If it doesn't work, the Why It Failed section tells you the reason.
+[00:04:43.340 --> 00:04:46.700] In the same window, turn on Pin Proxy.
+[00:04:46.700 --> 00:04:48.420] That way, the proxy always stays awake.
+[00:04:48.420 --> 00:04:53.420] Even if it's not one of the fastest.
+[00:04:53.420 --> 00:04:57.320] From here, you can send just that one proxy to someone.
+[00:04:57.320 --> 00:05:03.350] Or make a copy of it and edit that, without touching the original.
+[00:05:03.350 --> 00:05:06.570] In Quick Settings, there are two new rows.
+[00:05:06.570 --> 00:05:10.670] Extra Security, for when you don't trust the owner of the proxy.
+[00:05:10.670 --> 00:05:14.870] And Proxy Unblocker, for when the proxy itself is blocked.
+[00:05:14.870 --> 00:05:17.350] Each one works with Warp or Siphon.
+[00:05:17.350 --> 00:05:21.970] We made a full video about them, and the link is in the description.
+[00:05:22.130 --> 00:05:32.340] Fifth, Connection Sharing.
+[00:05:32.340 --> 00:05:37.820] In Quick Settings, turn on Connection Sharing, and tap the QR button next to it.
+[00:05:37.820 --> 00:05:44.340] Another phone or laptop on the same Wi-Fi scans this code and uses your connection.
+[00:05:44.340 --> 00:05:50.460] If you only want Telegram on that device, tap Copy Link and send it the Telegram link.
+[00:05:50.460 --> 00:05:55.380] One tap on the link, and Telegram goes through your connection, too.
+[00:05:55.380 --> 00:06:05.220] Sixth, Profiles.
+[00:06:05.220 --> 00:06:07.220] Now you can add a profile from a file.
+[00:06:07.220 --> 00:06:07.980] Even if you don't have a profile.
+[00:06:08.100 --> 00:06:09.980] You can add a profile from a zip file.
+[00:06:09.980 --> 00:06:15.350] And it can read a QR code from a picture in your gallery.
+[00:06:15.350 --> 00:06:17.950] To send a profile, tap Share.
+[00:06:17.950 --> 00:06:21.230] The QR code and the full config come together.
+[00:06:21.230 --> 00:06:27.340] And pin your important profiles, so they always stay at the top of the list.
+[00:06:27.340 --> 00:06:34.500] On tablets and computers, the Profiles page has a new button, Remove Inactive Subscriptions.
+[00:06:34.500 --> 00:06:38.860] Subscriptions that have expired, run out of data, or haven't updated for a while, are
+[00:06:38.860 --> 00:06:39.860] all removed at once.
+[00:06:39.860 --> 00:06:40.360] And that's it.
+[00:06:41.880 --> 00:06:43.620] All you need is a new profile.
+[00:06:43.620 --> 00:06:44.620] Seventh, Updates.
+[00:06:44.620 --> 00:06:49.560] When a new version comes out, Hitify tells you itself and shows your current and new
+[00:06:49.560 --> 00:06:50.560] version.
+[00:06:50.560 --> 00:06:54.360] Tap Update Now, and it downloads and installs it by itself.
+[00:06:54.360 --> 00:07:00.460] If you installed it from Google Play or the App Store, updates still come from there.
+[00:07:00.460 --> 00:07:10.220] And eighth, the new Core.
+[00:07:10.220 --> 00:07:14.120] Under the new look, the Hitify Core has been rebuilt, too.
+[00:07:14.120 --> 00:07:18.100] Lots of bugs are fixed, and many new protocols were added.
+[00:07:18.100 --> 00:07:18.960] Like the DNS Tunnel.
+[00:07:18.960 --> 00:07:29.050] Which hides your traffic inside DNS queries, and XHTTP, and Amnesia WireGuard.
+[00:07:29.050 --> 00:07:31.050] Warp got better, too.
+[00:07:31.050 --> 00:07:38.030] On your network, it looks for an address that works, and remembers it for next time.
+[00:07:38.030 --> 00:07:42.030] A few more changes, very quickly.
+[00:07:42.030 --> 00:07:45.030] Routing has been completely redesigned.
+[00:07:45.030 --> 00:07:50.030] And for Android TV, you can now send your subscription link from the phone itself.
+[00:07:50.030 --> 00:07:52.030] We have videos on routing and on the TV.
+[00:07:52.030 --> 00:07:53.030] And the links are in the description.
+[00:07:54.080 --> 00:07:58.760] If something goes wrong, open About, and tap Report a Problem.
+[00:07:58.760 --> 00:08:04.760] Hitify collects the logs, removes IPs and keys from them, and you send it to the Hitify
+[00:08:04.760 --> 00:08:08.370] team, for example, through Telegram.
+[00:08:08.370 --> 00:08:18.120] And if your phone is slow, or battery matters to you, turn on Reduce Animations in the settings.
+[00:08:18.120 --> 00:08:25.120] Hitify now has 19 new languages, too, like Pashto, Tajik, Urdu, German, and Italian.
+[00:08:25.120 --> 00:08:26.120] And each language now has its flag.
+[00:08:26.120 --> 00:08:26.560] Hitify now has 19 new languages, too, like Pashto, Tajik, Urdu, German, and Italian.
+[00:08:26.560 --> 00:08:27.060] And each language now has its flag.
+[00:08:27.520 --> 00:08:37.320] On computers, VPN mode is now the default, and you no longer have to open the app as administrator every time
+[00:08:37.320 --> 00:08:44.600] And on Linux, there's a new Router mode, which sends your whole network through Hitify.
+[00:08:44.600 --> 00:08:46.600] If you're still on version 4, update today.
+[00:08:46.600 --> 00:08:50.600] If this video helped, give it a like and send it to someone who needs it.
+[00:08:50.600 --> 00:08:54.600] Subscribe so you don't miss our next videos.
+[00:08:54.600 --> 00:08:56.600] Which new feature did you like most?
+[00:08:56.600 --> 00:08:58.200] Tell us in the comments.
+[00:08:58.200 --> 00:09:00.680] Your next helpful video is right here.
+[00:09:01.100 --> 00:09:02.440] Thanks for watching to the end.

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Метод Андрея Карпати: память AI-агентов через Obsidian вместо RAG — саммари</title>
+<style>
+  :root { --bg:#0d1117; --card:#161b22; --border:#30363d; --fg:#e6edf3; --dim:#8b949e; --acc:#58a6ff; --acc2:#f2cc60; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.65 "Segoe UI", system-ui, sans-serif; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 32px 20px 80px; }
+  header.hero { text-align:center; padding: 48px 0 24px; }
+  header.hero img { width:100%; max-width:720px; border-radius:12px; border:1px solid var(--border); }
+  h1 { font-size:2.0em; margin:24px 0 8px; }
+  .meta { color:var(--dim); font-size:.95em; }
+  nav.toc { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:20px 28px; margin:32px 0; }
+  nav.toc h2 { margin:0 0 12px; font-size:1.1em; color:var(--acc2); }
+  nav.toc ol { margin:0; padding-left:22px; }
+  nav.toc li { margin:6px 0; }
+  nav.toc a { color:var(--acc); text-decoration:none; }
+  nav.toc a:hover { text-decoration:underline; }
+  nav.toc .t { color:var(--dim); font-size:.85em; margin-left:8px; }
+  section.talk { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:28px 32px; margin:28px 0; }
+  section.talk h2 { margin-top:0; font-size:1.4em; }
+  .range { color:var(--dim); font-size:.9em; }
+  .frame { margin:18px 0; }
+  .frame img { width:100%; max-width:560px; border-radius:8px; border:1px solid var(--border); display:block; margin:0 auto; }
+  .frame figcaption { color:var(--dim); font-size:.82em; margin-top:6px; text-align:center; }
+  h3 { color:var(--acc); margin:22px 0 8px; font-size:1.08em; }
+  ul { padding-left:22px; }
+  li { margin:5px 0; }
+  .tag { display:inline-block; background:#21262d; border:1px solid var(--border); border-radius:20px; padding:2px 12px; font-size:.8em; color:var(--dim); margin:2px 4px 2px 0; }
+  table.tl { width:100%; border-collapse:collapse; margin:20px 0; font-size:.92em; }
+  table.tl th, table.tl td { border:1px solid var(--border); padding:8px 12px; text-align:left; }
+  table.tl th { background:#21262d; color:var(--acc2); }
+  code { background:#21262d; padding:1px 6px; border-radius:4px; font-size:.9em; }
+  .backlink { color:var(--acc); text-decoration:none; font-size:.9em; }
+  .backlink:hover { text-decoration:underline; }
+  .note { border-left:3px solid var(--acc2); padding:4px 0 4px 16px; margin:16px 0; color:#c9d1d9; font-size:.95em; }
+  .sharechip { position:fixed; top:14px; right:14px; background:var(--card); border:1px solid var(--border); border-radius:20px; padding:7px 16px; font-size:.85em; color:var(--acc); cursor:pointer; user-select:none; }
+  .sharechip:hover { border-color:var(--acc); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <img src="frames/maxresdefault.jpg" alt="Память AI через Obsidian">
+  <h1>Метод Андрея Карпати: память AI-агентов через Obsidian вместо RAG</h1>
+  <div class="meta">YouTube · Игорь Зуевич · ~17 мин · саммари 16.12.2026 · <a class="backlink" href="-X7cJy2nQ90_transcript.txt">транскрипт</a> · <a class="backlink" href="https://www.youtube.com/watch?v=-X7cJy2nQ90">оригинал</a></div>
+  <div class="meta" style="margin-top:8px">
+    <span class="tag">AI-агенты</span><span class="tag">Obsidian</span><span class="tag">RAG</span><span class="tag">Карпати</span><span class="tag">память</span>
+  </div>
+</header>
+
+<nav class="toc">
+  <h2>Содержание</h2>
+  <ol>
+    <li><a href="#s1">Проблема «сотрудника с амнезией»</a> <span class="t">начало</span></li>
+    <li><a href="#s2">Критика RAG</a> <span class="t">первая треть</span></li>
+    <li><a href="#s3">Obsidian-граф и компилятор</a> <span class="t">вторая треть</span></li>
+    <li><a href="#s4">Агенты на общей базе</a> <span class="t">финал</span></li>
+  </ol>
+</nav>
+
+<section class="talk" id="s1">
+  <h2>1. Проблема «сотрудника с амнезией» <span class="range">начало</span></h2>
+  <figure class="frame"><img src="frames/hq1.jpg" alt="~04:00 — разбор поста Карпати."><figcaption>~04:00 — разбор поста Карпати.</figcaption></figure>
+<ul>
+    <li>Пост Андрея Карпати (сооснователь OpenAI, 50k+ лайков): работа с AI-агентами смещается с написания кода на <b>управление их знаниями</b>.</li>
+    <li>Агент без управляемой памяти — как лучший сотрудник с амнезией: каждый день пишет посты в разном стиле, заново исправляет одни и те же ошибки, не накапливает опыт.</li>
+</ul>
+</section>
+<section class="talk" id="s2">
+  <h2>2. Критика RAG <span class="range">первая треть</span></h2>
+  <figure class="frame"><img src="frames/hq2.jpg" alt="~08:30 — почему векторный поиск подводит."><figcaption>~08:30 — почему векторный поиск подводит.</figcaption></figure>
+<ul>
+    <li>Документы режутся на чанки, векторный поиск — <b>чёрный ящик</b>: непонятно, почему агент вытащил именно этот фрагмент.</li>
+    <li>Реальные фейлы: агент-продавец называет цену коробки 40 шт. по прайсу коробки 20 шт. (похожие товары путаются); поддержка отвечает фрагментом из чужого вопроса.</li>
+    <li>Чанки не связаны между собой — контекст теряется, отследить источник ответа невозможно.</li>
+</ul>
+</section>
+<section class="talk" id="s3">
+  <h2>3. Obsidian-граф и компилятор <span class="range">вторая треть</span></h2>
+  <figure class="frame"><img src="frames/hq3.jpg" alt="~13:00 — граф заметок и еженедельная компиляция."><figcaption>~13:00 — граф заметок и еженедельная компиляция.</figcaption></figure>
+<ul>
+    <li>Подход Карпати: заметки в Obsidian <b>связаны в граф</b>, агент ходит по связям и собирает контекст из нескольких заметок.</li>
+    <li>Прозрачность: любой факт отслеживается до источника; экономия токенов — база не прогружается целиком.</li>
+    <li>Реализация автора: «свалка» для сырых голосовых/текстов из Telegram → <b>компилятор раз в неделю</b> сам группирует и связывает заметки в wiki.</li>
+    <li>Выгрузка полутора лет своих постов научила агента писать в стиле автора за минуты.</li>
+</ul>
+</section>
+<section class="talk" id="s4">
+  <h2>4. Агенты на общей базе <span class="range">финал</span></h2>
+<ul>
+    <li>Несколько разных агентов (Claude Code, Codex) работают с <b>одной общей базой знаний</b>; отдельный агент-«библиотекарь» достаёт нужное по запросу.</li>
+    <li>Забавное совпадение: это почти в точности архитектура нашего вольта агентов — общая память в Obsidian, разделение «указатель → how-to». Свежие идеи для нас: автокомпиляция по расписанию и роль «библиотекаря».</li>
+</ul>
+</section>
+
+<p style="margin-top:36px"><a class="backlink" href="/summaries/">&#8592; все саммари</a></p>
+
+<a class="sharechip" onclick="navigator.clipboard.writeText('https://isannn.github.io/summaries/yt_karpathy_memory/');this.textContent='&#10003; Ссылка скопирована';setTimeout(()=>this.textContent='&#128279; Поделиться',2000)">&#128279; Поделиться</a>
+
+</div>
+</body>
+</html>

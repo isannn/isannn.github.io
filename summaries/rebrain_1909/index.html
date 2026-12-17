@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hermes как личный инструмент — конспект вебинара</title>
+<style>
+:root {
+  --bg: #0e1117;
+  --bg2: #151a23;
+  --card: #1a2130;
+  --card2: #202938;
+  --text: #e6e9ef;
+  --muted: #9aa4b5;
+  --accent: #5aa9ff;
+  --accent2: #7ee0a8;
+  --warn: #ffb86b;
+  --line: #2a3345;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg); color: var(--text);
+  font: 15px/1.65 "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+.wrap { display: grid; grid-template-columns: 240px minmax(0, 1fr); max-width: 1280px; margin: 0 auto; }
+
+/* TOC */
+nav#toc {
+  position: sticky; top: 0; height: 100vh; overflow-y: auto;
+  padding: 24px 14px; border-right: 1px solid var(--line);
+  font-size: 13px;
+}
+nav#toc .toc-title { font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-bottom: 12px; }
+nav#toc a {
+  display: block; color: var(--muted); text-decoration: none;
+  padding: 5px 10px; border-radius: 6px; border-left: 2px solid transparent;
+}
+nav#toc a:hover { color: var(--text); background: var(--bg2); }
+nav#toc a.active { color: var(--accent); border-left-color: var(--accent); background: var(--bg2); }
+nav#toc a .t { color: #5d6878; font-variant-numeric: tabular-nums; margin-right: 6px; font-size: 11px; }
+
+main { padding: 36px 40px 80px; max-width: 1000px; }
+
+/* Header */
+header.hero { margin-bottom: 28px; }
+header.hero h1 { font-size: 30px; line-height: 1.25; margin-bottom: 10px; }
+header.hero .sub { color: var(--muted); font-size: 15px; margin-bottom: 18px; }
+.meta-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.chip {
+  display: inline-block; padding: 3px 10px; border-radius: 20px;
+  background: var(--card); border: 1px solid var(--line);
+  font-size: 12.5px; color: var(--muted);
+}
+.chip.time { color: var(--accent2); border-color: #2c4a3a; }
+.speaker { display: flex; gap: 14px; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin-top: 20px; }
+.speaker img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; }
+.speaker .who b { display: block; font-size: 15px; }
+.speaker .who span { color: var(--muted); font-size: 13px; }
+
+/* TL;DR */
+.tldr { background: linear-gradient(135deg, #152032, #12202a); border: 1px solid #28425e; border-radius: 14px; padding: 20px 24px; margin: 24px 0 36px; }
+.tldr h2 { font-size: 14px; text-transform: uppercase; letter-spacing: .1em; color: var(--accent); margin-bottom: 10px; }
+.tldr li { margin: 7px 0 7px 20px; }
+.tldr b { color: var(--accent2); }
+
+/* Sections */
+section { margin: 44px 0; scroll-margin-top: 20px; }
+section h2 { font-size: 21px; margin-bottom: 4px; }
+section .range { color: var(--muted); font-size: 13px; margin-bottom: 16px; }
+section .range .chip { margin-right: 6px; }
+section h3 { font-size: 16px; margin: 22px 0 8px; color: var(--accent2); }
+section p { margin: 9px 0; }
+section ul { margin: 8px 0 8px 22px; }
+section li { margin: 5px 0; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+.slide {
+  background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+  padding: 8px; margin: 14px 0; cursor: zoom-in; transition: border-color .15s;
+}
+.slide:hover { border-color: var(--accent); }
+.slide img { width: 100%; display: block; border-radius: 8px; }
+.slide .cap { font-size: 12px; color: var(--muted); padding: 8px 6px 4px; }
+
+.kv { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin: 14px 0; }
+.kv .cell { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+.kv .cell b { display: block; font-size: 19px; color: var(--accent); margin-bottom: 2px; }
+.kv .cell span { font-size: 12.5px; color: var(--muted); }
+
+.callout {
+  border-left: 3px solid var(--warn); background: #241d15;
+  padding: 12px 16px; border-radius: 0 10px 10px 0; margin: 14px 0;
+}
+.callout.blue { border-left-color: var(--accent); background: #141e2e; }
+.callout.green { border-left-color: var(--accent2); background: #14231c; }
+.callout .t { font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--warn); margin-bottom: 4px; }
+.callout.blue .t { color: var(--accent); }
+.callout.green .t { color: var(--accent2); }
+
+table { border-collapse: collapse; width: 100%; margin: 14px 0; font-size: 13.5px; }
+th, td { border: 1px solid var(--line); padding: 7px 10px; text-align: left; }
+th { background: var(--card2); font-weight: 600; }
+td { background: var(--card); }
+code { background: var(--card2); padding: 1px 6px; border-radius: 5px; font-family: "Cascadia Code", Consolas, monospace; font-size: 13px; color: #a8d8ff; }
+
+.qa details { background: var(--card); border: 1px solid var(--line); border-radius: 10px; margin: 8px 0; padding: 10px 16px; }
+.qa summary { cursor: pointer; font-weight: 600; font-size: 14px; }
+.qa summary .t { color: var(--muted); font-weight: 400; font-size: 12px; margin-left: 8px; }
+.qa details p { margin: 10px 0 4px; color: #c8cfdb; font-size: 14px; }
+
+footer { border-top: 1px solid var(--line); margin-top: 60px; padding-top: 22px; color: var(--muted); font-size: 13px; }
+footer a { color: var(--accent); }
+
+/* Lightbox */
+#lb { position: fixed; inset: 0; background: rgba(5,8,12,.92); display: none; align-items: center; justify-content: center; z-index: 100; cursor: zoom-out; }
+#lb.open { display: flex; }
+#lb img { max-width: 94vw; max-height: 92vh; border-radius: 8px; box-shadow: 0 20px 80px rgba(0,0,0,.6); }
+#lb .nav { position: fixed; top: 50%; transform: translateY(-50%); font-size: 40px; color: #fff; opacity: .5; padding: 20px; user-select: none; cursor: pointer; }
+#lb .nav:hover { opacity: 1; }
+#lb .prev { left: 8px; } #lb .next { right: 8px; }
+#lb .cnt { position: fixed; top: 16px; right: 24px; color: var(--muted); font-size: 14px; }
+
+@media (max-width: 900px) {
+  .wrap { grid-template-columns: 1fr; }
+  nav#toc { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--line); }
+  .grid2 { grid-template-columns: 1fr; }
+  main { padding: 20px; }
+}
+@media print {
+  nav#toc, #lb { display: none; }
+  body { background: #fff; color: #000; }
+  .wrap { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav id="toc">
+  <div class="toc-title">Конспект вебинара</div>
+  <a href="#intro"><span class="t">00:00</span>Интро и стенд</a>
+  <a href="#skills"><span class="t">06:00</span>Скилл ≠ промпт</a>
+  <a href="#profiles"><span class="t">10:05</span>Профили и уровни</a>
+  <a href="#models"><span class="t">16:20</span>Оркестрация моделей</a>
+  <a href="#qa1"><span class="t">20:50</span>Q&A #1</a>
+  <a href="#embedder"><span class="t">26:55</span>Эмбеддер под поиск</a>
+  <a href="#quants"><span class="t">30:50</span>Кванты и лицензии</a>
+  <a href="#audio"><span class="t">34:05</span>Пайплайн аудио</a>
+  <a href="#qa2"><span class="t">45:05</span>Q&A #2</a>
+  <a href="#ocr"><span class="t">53:15</span>Пайплайн документов</a>
+  <a href="#draw"><span class="t">60:45</span>Пайплайн draw</a>
+  <a href="#ops"><span class="t">62:30</span>Границы и ops</a>
+  <a href="#final"><span class="t">70:40</span>Итоги</a>
+  <a href="#qa3"><span class="t">71:35</span>Q&A #3 и демо</a>
+  <a href="#materials"><span class="t">—</span>Материалы</a>
+</nav>
+
+<main>
+<header class="hero">
+  <h1>Hermes как личный инструмент: скиллы и локальные пайплайны за 0 рублей</h1>
+  <div class="sub">Конспект вебинара REBRAIN · запись от 07.10.2026 · длительность 1:27:52</div>
+  <div class="meta-row">
+    <span class="chip">Hermes Agent</span><span class="chip">локальный инференс</span>
+    <span class="chip">RTX 4060 8 ГБ</span><span class="chip">Whisper / OCR / диаризация</span>
+    <span class="chip">GGUF · кванты · лицензии</span>
+  </div>
+  <div class="speaker">
+    <img src="speaker.jpg" alt="Николай Гусев">
+    <div class="who">
+      <b>Николай Гусев</b>
+      <span>Старший инженер внедрения ГК Астра · 23 года в корпоративной инфраструктуре · автор hermes-agent.ru, 11 upstream PR в NousResearch/hermes-agent</span>
+    </div>
+  </div>
+</header>
+
+<div class="tldr">
+  <h2>TL;DR</h2>
+  <ul>
+    <li>«0 ₽» = <b>минимум расходов</b>, а не ноль трат: мозг агента — дешёвый pay-per-token API (GLM 5.3 Flash по подписке PRO), всё тяжёлое и чувствительное — локально на игровой карте.</li>
+    <li><b>Скилл</b> — файл SKILL.md на диске, который агент сам находит по описанию и подтягивает в контекст. У спикера 147 скиллов + 1 диспетчер: в промпт попадают 2–3 нужных, а не все.</li>
+    <li><b>Профили</b> — изоляция скиллов по смыслу (у каждого свой бот, токен, провайдер модели). Проектный скилл перекрывает профильный — это зашито в коде.</li>
+    <li>На 8 ГБ VRAM стек работает только при <b>выгрузке моделей между шагами</b> (<code>del + gc + empty_cache</code>) — иначе пайплайн умирает на длинных документах.</li>
+    <li>Три рабочих пайплайна: <b>аудио → протокол</b> (Whisper large-v3 + диаризация + фильтр фантомов), <b>PDF/сканы → Markdown</b> (OvisOCR2 на отдельном llama.cpp :8017), <b>обложки</b> (ComfyUI + Qwen-Image-2.1 int8).</li>
+    <li>Цифра в карточке модели — <b>гипотеза, не факт</b>: проверять лицензию, список языков и делать живой замер на своих данных (GLM-OCR обещал 1.86 стр/с — на деле 0.069).</li>
+  </ul>
+</div>
+
+<section id="intro">
+  <h2>Интро и стенд</h2>
+  <div class="range"><span class="chip time">00:00 – 06:00</span>слайды 1–3</div>
+  <div class="grid2">
+    <figure class="slide"><img src="slides/slide_01.png" alt="Титульный слайд"><figcaption class="cap">Титул: «0 ₽» — минимум расходов, а не бесплатно</figcaption></figure>
+    <figure class="slide"><img src="slides/slide_03.png" alt="Стенд"><figcaption class="cap">Стенд: одна машина, одна карта, ноль внешних сервисов</figcaption></figure>
+  </div>
+  <ul>
+    <li>Все цифры в вебинаре — <b>с живых прогонов на той же машине</b>, с которой шла трансляция; живых запусков не было именно из-за локальных моделей (GPU и так загружена).</li>
+    <li>Автор ведёт сайт <b>hermes-agent.ru</b>: статьи, гайды, материалы к каждой статье (скрипты, бенчи) — почти всё из вебинара там расписано подробнее.</li>
+    <li><b>Железо</b>: обычная игровая RTX 4060 8 ГБ — единственный дефицитный ресурс. На диске ~20 моделей на 49.8 ГБ: текст, зрение, речь, диаризация, эмбеддеры, генерация — по одной на этап.</li>
+    <li><b>Серверы</b>: LM Studio на <code>:1234</code> для текстовых моделей + отдельный llama.cpp на <code>:8017</code> под OCR. Больше ничего не поднято.</li>
+    <li><b>Цена</b>: 0 ₽/мес — ни подписок на локальное, ни API-ключей, ни лимитов; карта «окупилась давно».</li>
+  </ul>
+</section>
+
+<section id="skills">
+  <h2>Скилл или промпт</h2>
+  <div class="range"><span class="chip time">06:00 – 10:00</span>слайды 4–5</div>
+  <div class="grid2">
+    <figure class="slide"><img src="slides/slide_04.png" alt="Скилл или промпт"><figcaption class="cap">Разница одна: что происходит с инструкцией после вызова</figcaption></figure>
+    <figure class="slide"><img src="slides/slide_05.png" alt="Источники скиллов"><figcaption class="cap">Три источника + один диспетчер</figcaption></figure>
+  </div>
+  <ul>
+    <li><b>Промпт</b> — разовая инструкция: написали → модель выполнила → инструкция умерла. <b>Скилл</b> — процедура, оформленная так, что её можно повторить: агент, коллега, другой человек. Скиллы отчуждаются.</li>
+    <li><b>Правило второго раза</b>: задача повторяется, нужен одинаковый результат, или вы второй раз объясняете коллеге последовательность — пора оформлять скилл (15 минут работы).</li>
+    <li>Источники у спикера: <b>35 вендорских</b> (репозитории Docker, HashiCorp, Grafana, GitHub, Cloudflare) + <b>112 своих</b> под инфраструктуру и заказчиков. Периодически их чистит встроенный куратор (отправляет неиспользуемые в архив).</li>
+    <li><b>Диспетчер (зонтичный скилл)</b> — обычный SKILL.md, который решает, какие скиллы грузить. Агент читает только заголовки и описания и подтягивает 2–3 подходящих: без диспетчера все 147 скиллов съели бы контекст ещё до работы (у Hermes на служебные описания и так уходит ~45k токенов на вызов).</li>
+    <li>Практика: описать задачу большой модели (Opus-уровня) и попросить написать скилл → потом его выполняет простая локальная модель. Чем подробнее скилл, тем «глупее» может быть исполнитель.</li>
+  </ul>
+</section>
+
+<section id="profiles">
+  <h2>Профили и уровни скиллов</h2>
+  <div class="range"><span class="chip time">10:05 – 16:15</span>слайды 6–7</div>
+  <div class="grid2">
+    <figure class="slide"><img src="slides/slide_06.png" alt="Профили"><figcaption class="cap">Профиль = изоляция по смыслу: свои скиллы, бот, токен, провайдер</figcaption></figure>
+    <figure class="slide"><img src="slides/slide_07.png" alt="Три уровня"><figcaption class="cap">P1 проектный &gt; P2 профильный &gt; P3 внешний каталог</figcaption></figure>
+  </div>
+  <ul>
+    <li>Скиллы конфликтуют <b>не по именам, а по смыслу</b>: пайплайн документов и пайплайн встреч в одном профиле → контаминация контекста, «нужная задача выполняется ненужными инструментами». Агент тупит не потому что не умеет — а потому что умеет слишком много.</li>
+    <li>Профиль = изолированный набор: свои скиллы, свой Telegram-бот со своим токеном, свой провайдер модели (например, для «понять голосовое и запустить расшифровку» хватает бесплатной модели с OpenRouter, а не тяжёлой reasoning-модели).</li>
+    <li>Упавший бот документов не роняет бота встреч — физически разные процессы и токены.</li>
+    <li><b>Клон обязателен</b>: без клона профиль пустой и модель не резолвится. Держать дефолтный профиль-шаблон и копировать его. Токены ботов остаются у исходного профиля — иначе два профиля дерутся за апдейты.</li>
+    <li><b>Это не безопасность</b>: профиль изолирует навыки и настройки, но не файлы на диске — для данных нужны контейнеры и права.</li>
+    <li>Иерархия: <b>P1 проект</b> (<code>.hermes/skills</code> или <code>.agents/skills</code>, перекрывает всё) → <b>P2 профиль</b> (<code>skills/</code> в профиле, всем проектам профиля) → <b>P3 внешний каталог</b> (список папок в конфиге, общий для нескольких профилей). Перекрытие зашито в коде: константы <code>PROJECT_SKILLS_SUBDIRS</code>, <code>get_project_skills_dirs</code>, комментарий «project-local skills have highest precedence».</li>
+  </ul>
+  <div class="callout">
+    <div class="t">Два барьера проектных скиллов</div>
+    <b>Доверие</b>: нужен <code>hermes skills trust</code> в корне репо (решение одноразовое) — без него агент не знает, что скиллы есть. <b>Корень</b>: поиск идёт вверх до ближайшего <code>.git</code> — скиллы вне репозитория невидимы, и без единой ошибки.
+  </div>
+</section>
+
+<section id="models">
+  <h2>Оркестрация моделей и выгрузка VRAM</h2>
+  <div class="range"><span class="chip time">16:20 – 21:00</span>слайды 8–9</div>
+  <div class="grid2">
+    <figure class="slide"><img src="slides/slide_08.png" alt="Кому какая модель"><figcaption class="cap">20 моделей в каталоге; карта 8 ГБ занята на 7.5</figcaption></figure>
+    <figure class="slide"><img src="slides/slide_09.png" alt="Выгрузка VRAM"><figcaption class="cap">Три строки кода после каждого шага</figcaption></figure>
+  </div>
+  <ul>
+    <li>Принцип: <b>спросить модель, умеет ли она нужное</b>, дешевле, чем заставлять. «Микроскопом забивать гвозди — плохая практика, как и смотреть на микробы в молоток».</li>
+    <li><b>Tool calling</b>: чемпион — IBM Granite 3B, на логических задачах <b>0 reasoning-токенов</b>, отвечает сразу (для сравнения — Gemma из лимита 300 токенов тратит 297 на рассуждение и отвечает пустым).</li>
+    <li><b>Vision</b>: LFM2.5-VL ~2 ГБ — распознаёт «с уверенностью ~83% на любых текстах», висит в LM Studio и не мешает остальным (Qwen 2.5 9B зрение лучше по качеству, но занимает почти всю свободную память — по замеру «не пригодился»).</li>
+    <li>Карта 8 ГБ: Granite 2.0 + зрение 2.53 + два эмбеддинга 2.97 = 7.5 занято, ~0.5 запас. При полной загрузке скорость Granite падает с 81 до 18.9 ток/с (в 4.3 раза). Для чата хватает 20–25 ток/с — быстрее, чем читаешь.</li>
+    <li><b>Выгрузка VRAM — не оптимизация, а условие работоспособности</b>: <code>del model + gc.collect() + torch.cuda.empty_cache()</code> = 0.15 с и три строки после каждого шага. Nemotron держал 266 МБ → после выгрузки карта чистая.</li>
+  </ul>
+  <div class="callout">
+    <div class="t">Почему это важно</div>
+    Без выгрузки пайплайн падает на длинном документе — а на первых десяти страницах работает идеально. Ошибка не воспроизводится на маленьком файле, отладка съедает часы.
+  </div>
+</section>
+
+<section id="qa1" class="qa">
+  <h2>Q&A №1</h2>
+  <div class="range"><span class="chip time">20:50 – 27:05</span>перерыв на вопросы</div>
+  <details><summary>На каком языке писать скиллы — русском или английском?<span class="t">токенизатор</span></summary>
+    <p>Эффективнее на английском: у западных моделей токенизатор заточен под него — тот же скилл на русском съест в 3–4 раза больше токенов. У моделей Яндекса плотность наоборот выше для русского (×1.9, в пике 3–4 раза).</p></details>
+  <details><summary>Расход токенов: Codex CLI против Hermes?<span class="t">экономика</span></summary>
+    <p>У Codex/Cline «монструозные» системные промпты — вы пишете «привет», а уходит простыня описаний агента. Hermes при делегации вызывает <code>codex cli -m</code> и передаёт компактный JSON с задачей — по ощущениям заметно экономнее.</p></details>
+  <details><summary>Почему Hermes, а не OpenCode?<span class="t">выбор инструмента</span></summary>
+    <p>Это разное: OpenCode — IDE для кода, Hermes — агент, который в том числе пишет код. Отдельный плюс OpenCode — их подписки ~$10, по лимитам равные ~$60–120 расхода по API (включая тестовые бесплатные модели).</p></details>
+  <details><summary>Можно ли агента только на CPU + 64 ГБ RAM?<span class="t">железо</span></summary>
+    <p>Практически нет: либо сильно квантованная глупая модель, теряющаяся на цепочках, либо ужасная скорость. Проще взять подписку за $10.</p></details>
+  <details><summary>Как устроен пайплайн и бачинг?<span class="t">механика</span></summary>
+    <p>Агент = LLM + harness (python-обвязка). Скрипт поднимает сервер с моделью, передаёт задание, пишет результат в JSON на диск, выгружает модель, закрывает сервер. Бачинг — то же самое в цикле.</p></details>
+</section>
+
+<section id="embedder">
+  <h2>Эмбеддер под поиск: EmbeddingGemma 2</h2>
+  <div class="range"><span class="chip time">26:55 – 33:40</span>слайды 10–11</div>
+  <div class="grid2">
+    <figure class="slide"><img src="slides/slide_10.png" alt="EmbeddingGemma 2"><figcaption class="cap">Замеры EmbeddingGemma 2 на своих данных</figcaption></figure>
+    <figure class="slide"><img src="slides/slide_11.png" alt="Эмбеддер и OCR"><figcaption class="cap">Два индекса на один документ: текст и картинки</figcaption></figure>
+  </div>
+  <ul>
+    <li>Вышла в день вебинара — «утром прочитал, поставил, прогнал эксперименты». 740M = 270M текст + 170M зрение + 300M аудио, Apache 2.0.</li>
+    <li>Стенд: 148-страничный мануал ALD Pro с сотней скриншотов интерфейса. <b>53 картинки за 3.6 с</b>, весь индекс — 8 с и 0.9 МБ.</li>
+  </ul>
+  <div class="kv">
+    <div class="cell"><b>0.75–0.81</b><span>скриншоты с русским текстом — 4 запроса, 4 попадания</span></div>
+    <div class="cell"><b>0.818</b><span>диаграмма с подписями</span></div>
+    <div class="cell"><b>0.766</b><span>бар-чарт к запросу про графики</span></div>
+    <div class="cell"><b>0.653</b><span>схема без единого слова — на грани</span></div>
+    <div class="cell"><b>0.50–0.62</b><span>посторонние запросы — модель чувствует границу и не врёт</span></div>
+  </div>
+  <ul>
+    <li>Схема: документ → развилка → текстовый путь (OvisOCR2 → Markdown → текстовый индекс) + путь картинок (Gemma 2 → векторы → индекс изображений). Запрос идёт в оба, ответы сливаются.</li>
+    <li>Кейс: «где настраивали доверие» — в тексте этих слов нет, текстовый поиск идёт мимо, эмбеддер выдал нужную страницу 33 по смыслу картинки.</li>
+    <li><b>Не замена OCR</b>: где на картинке печатный текст — оба пути дают одно и то же. Ценность только там, где текста нет. У bge-m3 нерелевант 0.28 против 0.50 у Gemma — рабочее окно уже.</li>
+    <li>Статус: внедрена вторым слоем рядом с текстовым индексом; аудио-часть автор ещё «колупает».</li>
+  </ul>
+</section>
+
+<section id="quants">
+  <h2>Кванты и лицензии</h2>
+  <div class="range"><span class="chip time">33:40 – 38:15</span>слайды 12–13</div>
+  <div class="grid2">
+    <figure class="slide"><img src="slides/slide_12.png" alt="Bartowski"><figcaption class="cap">Одна модель — десятки квантов, разница до 4× по памяти</figcaption></figure>
+    <figure class="slide"><img src="slides/slide_13.png" alt="Лицензии"><figcaption class="cap">Читать карточку до скачивания, а не после внедрения</figcaption></figure>
+  </div>
+  <ul>
+    <li>Коллекция Bartowski на HF: <b>2464 репозитория, ~1867 готовых GGUF</b>. В 8 ГБ влезает именно квант, а не сама модель.</li>
+  </ul>
+  <table>
+    <tr><th>Квант (OvisOCR2)</th><th>Размер</th><th>Комментарий</th></tr>
+    <tr><td>IQ2_M</td><td>359 МиБ</td><td>лёгкое, качество проседает</td></tr>
+    <tr><td><b>Q4_K_M</b></td><td>532 МиБ</td><td><b>рабочая лошадка</b> — на стенде 505 МиБ от Abiray</td></tr>
+    <tr><td>Q8_0</td><td>776 МиБ</td><td>если есть запас; разница с Q4 не всегда видна</td></tr>
+    <tr><td>bf16</td><td>1.4 ГБ</td><td>эталон: то же качество, памяти вдвое — не брать на 8 ГБ</td></tr>
+  </table>
+  <ul>
+    <li>Выбор кванта = компромисс память/качество; ответ даёт только замер на своих данных.</li>
+    <li><b>Лицензии</b>: CC-BY-4.0 (pyannote community-1 — можно всё, укажи авторов) · openmdw-1.1 (Nemotron от NVIDIA — коммерция/модификации/редистрибуция свободно) · openrail (Surya-2 — всё, кроме перепродажи модели как SaaS) · <b>нет лицензии = все права защищены, мимо даже внутри компании</b>.</li>
+    <li>Гейт-модели — отдельная история: у pyannote часть весов под условиями.</li>
+  </ul>
+</section>
+
+<section id="audio">
+  <h2>Пайплайн аудио: от записи до протокола</h2>
+  <div class="range"><span class="chip time">34:05 – 45:20</span>слайды 14–17</div>
+  <div class="grid2">
+    <figure class="slide"><img src="slides/slide_14.png" alt="Аудио-пайплайн"><figcaption class="cap">Источник → Whisper → диаризация → протокол</figcaption></figure>
+    <figure class="slide"><img src="slides/slide_15.png" alt="Nemotron vs pyannote"><figcaption class="cap">Nemotron: 3 ч 5 мин аудио за 17 с — но с фантомами</figcaption></figure>
+    <figure class="slide"><img src="slides/slide_16.png" alt="Отпечатки голоса"><figcaption class="cap">Голос → 256 чисел → кластер = человек</figcaption></figure>
+    <figure class="slide"><img src="slides/slide_17.png" alt="Фильтр фантомов"><figcaption class="cap">26 кластеров → 17 спикеров, цена 0.78% речи</figcaption></figure>
+  </div>
+  <ul>
+    <li><b>Источники</b>: локальный файл · yt-dlp через прокси · телеграм-юзербот по @юзернейму чата. Наработка оформлена как плагин Hermes — <b>shturman-meeting</b> (gitflic: установка, 16 ADR, 197 тестов).</li>
+    <li><b>Whisper large-v3</b> — и обязательный <code>language=ru</code>: без флага 8 из 10 прогонов уверенно определяют русский как английский и выдают гладкий осмысленно звучащий текст без реальных слов («глоссолалия»). Проверка: фрагмент на 10 мин + слова, которые точно знаешь.</li>
+    <li>Почему Whisper, а не Qwen-Audio: он легче (влезает в свободное окно VRAM), предсказуем, ошибки известны; универсальные модели «умеют пять дел средне».</li>
+    <li><b>Диаризация</b> (кто когда говорил): Nemotron — 727 RTFx, 3 ч 5 мин аудио за 17 с, 107M параметров, 266 МБ VRAM, openmdw-1.1. Но: в 4 из 5 файлов фантомные спикеры (лекция 41 мин → 8 кластеров вместо 2), определяет фреймы речи, а не людей. pyannote — в 15–25 раз медленнее, зато без фантомов. Sortformer ограничен 4 спикерами, WhisperX метит слова, но 43 мин лекции переваривает ~10 мин.</li>
+    <li><b>Фильтр фантомов</b>: отбросить кластеры короче 30 с → 26 кластеров стали 17 реальными, потеряно 0.78% речи. Осторожно: короткая реплика может менять весь посыл («всё переделывать»).</li>
+    <li><b>Отпечаток голоса</b>: wespeaker resnet34 (26 МБ) снимает голос в вектор 256 чисел → PLDA-кластеризация → «голос 3 = этот человек». Разовая атрибуция («голос 1 — Николай Гусев»), дальше на новых записях расставляется сама.</li>
+    <li>После диаризации — JSON/TXT с «говорящий 1/2/3» → большая модель по промпту собирает протокол DOCX: решения, поручения, риски, follow-up с PR на ревью участникам.</li>
+  </ul>
+</section>
+
+<section id="qa2" class="qa">
+  <h2>Q&A №2</h2>
+  <div class="range"><span class="chip time">45:05 – 52:50</span>второй перерыв</div>
+  <details><summary>GUI: веб или консоль?<span class="t">инструменты</span></summary>
+    <p>Автор сам пользуется <b>Hermes Desktop</b> (Electron-обёртка той же веб-морды) — компромисс скорости и удобства, консоль уже не так удобна. Для команды: A2A, боты в Matrix/Mattermost, общий гит со скиллами, или сервер с профилем на каждого коллегу.</p></details>
+  <details><summary>Лучшая STT-модель для русского и английского?<span class="t">модели</span></summary>
+    <p>«Лучшая» — только по замеру под задачу (скорость? точность? язык?). У спикера Whisper large-v3 закрывает всё и устраивает по производительности. Модели Сбера «не так уж плохи» — на developers-портале GigaChat по программе freemium лежит ~миллиард токенов на все их модели.</p></details>
+  <details><summary>Как изготавливается отпечаток голоса — нужны записи заранее?<span class="t">диаризация</span></summary>
+    <p>Нет: после диаризации и кластеризации маленькая ML-модель снимает отпечаток каждого кластера и сравнивает на уникальность. Имена привязываете один раз руками.</p></details>
+  <details><summary>Безопасно ли ставить Hermes на основную машину?<span class="t">безопасность</span></summary>
+    <p>Да, если не включать YOLO-режим с выполнением всех команд без подтверждения. Границы и доступы задаёте сами; если доступов не дать — агент «задолбает», потому что не может достучаться.</p></details>
+  <details><summary>Общая память проектов для агентов и разрабов?<span class="t">MCP</span></summary>
+    <p>Через MCP: Jira, Confluence, Obsidian, Bitbucket, git — подключаетесь тем же персональным токеном, те же права, что и руками. У спикера корпоративный RAG по всем документам + MCP ко всем сервисам; частый сценарий — собрать сводку по задаче и заказчику.</p></details>
+  <details><summary>Конкуренты Hermes?<span class="t">рынок</span></summary>
+    <p>OpenClaude и подобные. «Реальный конкурент» — агент, интегрированный в Astra Linux на уровне ОС (по презентации — восторг, руками ещё не щупал).</p></details>
+</section>
+
+<section id="ocr">
+  <h2>Пайплайн документов: PDF и сканы в Markdown</h2>
+  <div class="range"><span class="chip time">53:15 – 61:00</span>слайды 18–22</div>
+  <div class="grid2">
+    <figure class="slide"><img src="slides/slide_18.png" alt="OCR пайплайн"><figcaption class="cap">Не конвертация, а понимание структуры</figcaption></figure>
+    <figure class="slide"><img src="slides/slide_19.png" alt="Схема контура"><figcaption class="cap">Три точки отказа у OCR-контура</figcaption></figure>
+    <figure class="slide"><img src="slides/slide_20.png" alt="Грабли"><figcaption class="cap">Две грабли, обе лечатся одной строкой</figcaption></figure>
+    <figure class="slide"><img src="slides/slide_21.png" alt="GLM-OCR"><figcaption class="cap">GLM-OCR: обещали 1.86 стр/с, замер дал 0.069</figcaption></figure>
+    <figure class="slide"><img src="slides/slide_22.png" alt="Карточка модели"><figcaption class="cap">Как читать карточку: три шага до скачивания</figcaption></figure>
+  </div>
+  <ul>
+    <li>Механика: PDF → печать страниц в картинки <b>строго 300 dpi</b> (ниже — модель не видит мелкий текст) → <b>OvisOCR2</b> (зрительная модель, 505 МиБ Q4_K_M, 10–12 с/стр) → таблицы в HTML, формулы в LaTeX, заголовки в Markdown (5–7 тыс. знаков на страницу) → агенты / RAG / база знаний. Картинки страниц параллельно уходят в эмбеддинг-индекс Gemma.</li>
+    <li>OCR-сервер — <b>отдельный llama.cpp на :8017</b>, не обёртка LM Studio. Health-check <code>curl /health</code> до прогона, а не после часа отладки.</li>
+  </ul>
+  <div class="callout">
+    <div class="t">Две грабли запуска (обе выглядят как «модель сломана»)</div>
+    1) Обёртка LM Studio роняет запросы с картинками по соединению → держать OCR на отдельном llama.cpp. 2) Unix-слэши в пути — нативный бинарник «не найдёт файл, лежащий рядом»: пути только <code>C:/...</code>.
+  </div>
+  <ul>
+    <li><b>Кандидат GLM-OCR — проверили и НЕ взяли</b>: MIT, 0.9B, обещал 1.86 стр/с. На деле 4 страницы ПМИ за 10.4–17.6 с = 0.069 стр/с (в 27 раз медленнее обещанного). Генерация быстрая (194–212 ток/с), узкое место — картинка и длина ответа. Смешанная кириллица+латиница: 18 подозрительных мест у GLM против 34 у Ovis — но часть «ошибок» GLM была верной латиницей, метрике на глаз не верить. Длинные таблицы обрезает: лечится <code>-c 16384</code>.</li>
+    <li><b>Обратная сторона OCR</b>: нечитаемое дорисует правдоподобно — юридические документы только со сверкой.</li>
+  </ul>
+  <div class="callout green">
+    <div class="t">Правило карточки модели</div>
+    1) Лицензия → 2) языки и бенчмарк (у GLM-OCR 94.62 на бенче, но русского в supported languages нет) → 3) живой замер на своих данных. Цифра из карточки — гипотеза, не факт: тесты авторские, методики свои, язык английский.
+  </div>
+</section>
+
+<section id="draw">
+  <h2>Пайплайн draw: обложки и арты</h2>
+  <div class="range"><span class="chip time">60:45 – 62:15</span>слайд 23</div>
+  <div class="grid2">
+    <figure class="slide"><img src="slides/slide_23.png" alt="Draw пайплайн"><figcaption class="cap">ComfyUI + Qwen-Image-2.1 int8 — обложки вебинара сделаны им же</figcaption></figure>
+    <figure class="slide"><img src="frame_4950.jpg" alt="Обложка статьи"><figcaption class="cap">Кадр из демо (~82:30): статья на сайте с обложкой, сгенерированной этим пайплайном</figcaption></figure>
+  </div>
+  <ul>
+    <li>ComfyUI на <code>:8188</code>, workflow <b>Qwen-Image-2.1 int8</b>, 25 шагов. Умеет: текст в кадре без каши (для обложек критично), RGBA, редактирование готового кадра, персонаж по референсу с сохранением сходства — без IP-Adapter.</li>
+    <li>Время: edit с референсом 5.5 мин/панель (референс удваивает: 100–108 с против 48), turbo-LoRA — 48 с/кадр без референса. Массовые стрипы без текста дешевле на SDXL (18–30 с/панель) — та же маршрутизация моделей.</li>
+    <li>Проверка результата — та же зрительная модель: буквы по регионам, дефекты рук, канон-цвета. Генерация и понимание картинок — разные модели, хотя обе «про изображения».</li>
+  </ul>
+</section>
+
+<section id="ops">
+  <h2>Экономика, границы и живая ops-практика</h2>
+  <div class="range"><span class="chip time">62:30 – 70:50</span>слайды 24–26</div>
+  <div class="grid2">
+    <figure class="slide"><img src="slides/slide_24.png" alt="Экономика"><figcaption class="cap">Локально 0 ₽ против облачной подписки</figcaption></figure>
+    <figure class="slide"><img src="slides/slide_25.png" alt="Ops-практика"><figcaption class="cap">Тот же подход на боевой инфраструктуре</figcaption></figure>
+    <figure class="slide"><img src="slides/slide_26.png" alt="Карта ops"><figcaption class="cap">Четыре контура: платформа, стенды, данные, знания</figcaption></figure>
+  </div>
+  <ul>
+    <li><b>Гибрид</b>: «мозг» агента в облаке — GLM 5.3 Flash по PRO-подписке («окупается идеально»); плюс OpenRouter pay-per-token (лайфхак: держать на счету ~$11 → лимит бесплатных моделей растёт до ~1000 запросов/день).</li>
+    <li><b>Чувствительное — только локально</b>: расшифровки речи, сканы, картинки, внутренняя документация. Причины: NDA, ФЗ-152, приказ ФСТЭК-21, оборотные штрафы за утечку ПДн. Плюс западные CLOUD Act / Five Eyes / FISA-702 — всё написанное в западные чаты теоретически доступно их органам.</li>
+    <li>Облако оправдано для: тяжёлых задач, жёстких сроков, свежего контекста из сети — без риска утечки.</li>
+    <li>Своё железо для компании — не так страшно: Qwen3 27B/35B-уровень закрывает большинство задач; ферма на Mac Studio с 256–512 ГБ unified memory (~2–3 млн ₽) обслужит 10–50 человек; для части пайплайнов хватает и CPU (скорость vs оборотные штрафы — выбор очевиден).</li>
+    <li><b>Границы локального</b>: русский у 3B-моделей «плывёт»; надёжность — в облаке чат, а здесь разбираешься сам.</li>
+    <li><b>Ops-практика</b>: 17 контейнеров, роутинг в git — ветка → ревью → приёмочные проверки → применение (не правка на живом узле); IaC — 3 узла кластера за час, ландшафт заказчика пересобран 1-в-1 и авария воспроизведена; PBS-бэкап 19/19 гостей за ночь, до 99% переиспользованных чанков, 0 ₽; wildcard-сертификат DNS-01 Let's Encrypt — тоже 0 ₽.</li>
+    <li><b>База знаний</b>: вывод из инцидента записывается — агент подтягивает сам. Тот же механизм, что скиллы в Hermes, под другим именем.</li>
+    <li>Рабочий паттерн: большая умная модель пишет скиллы и плейбуки (Terraform, Ansible) → маленькая локальная модель (Qwen3 27B) их детерминированно исполняет. Вся инфраструктура настроена «за пару дней».</li>
+  </ul>
+</section>
+
+<section id="final">
+  <h2>Итоги: что взять сегодня же</h2>
+  <div class="range"><span class="chip time">70:40 – 72:30</span>слайд 27</div>
+  <figure class="slide"><img src="slides/slide_27.png" alt="Итоги"><figcaption class="cap">Итоги вебинара</figcaption></figure>
+  <div class="kv">
+    <div class="cell"><b>1</b><span>Поставить LM Studio и запустить любую 3B-модель — посмотреть, как это выглядит</span></div>
+    <div class="cell"><b>2</b><span>Написать один скилл под повторяющуюся задачу — это 15 минут</span></div>
+    <div class="cell"><b>3</b><span>Прогнать свой PDF через локальный OCR и сравнить с облаком</span></div>
+    <div class="cell"><b>4</b><span>Заложить выгрузку моделей в пайплайн до столкновения с нехваткой памяти</span></div>
+  </div>
+  <div class="callout blue">
+    <div class="t">Последняя мысль</div>
+    Инструмент не заменяет знания — он освобождает от рутины, чтобы вы занимались знаниями.
+  </div>
+</section>
+
+<section id="qa3" class="qa">
+  <h2>Q&A №3 и демо сайта</h2>
+  <div class="range"><span class="chip time">71:35 – 87:55</span>вопросы + показ hermes-agent.ru</div>
+  <div class="grid2">
+    <figure class="slide"><img src="frame_4410.jpg" alt="Лестница форматов"><figcaption class="cap">Демо (~73:30): статья «explain-skills-ladder» — лестница форматов объяснения</figcaption></figure>
+    <figure class="slide"><img src="frame_4550.jpg" alt="Как поставить скиллы"><figcaption class="cap">Демо (~75:50): установка teachme-бандла — копия скиллов в ~/.hermes/skills + /reload-skills</figcaption></figure>
+    <figure class="slide"><img src="frame_4590.jpg" alt="Сайт hermes-agent.ru"><figcaption class="cap">Демо (~76:30): лента статей на hermes-agent.ru/news</figcaption></figure>
+    <figure class="slide"><img src="frame_5220.jpg" alt="Спикер"><figcaption class="cap">Финал (~87:00): Николай Гусев машет рукой</figcaption></figure>
+  </div>
+  <details><summary>Скилл TeachMe — как разбираться в ответах ИИ<span class="t">демо</span></summary>
+    <p>Скилл на 4 ступени объяснения (в основе ASD-STE100 — авиационный стандарт «объясняй максимально понятно»): прогоняет материал и строит HTML-страничку с показами (связка с EY5-скиллами). Статья на сайте — «Как разбираться в ответах ИИ: 29 скиллов на четыре ступени объяснения».</p></details>
+  <details><summary>Нужен ли LangGraph для пайплайнов?<span class="t">архитектура</span></summary>
+    <p>Нет: Hermes сам — «агентство». Профиль = бот + привязка + свой пайп, и он «ничего другого не умеет»: пришло голосовое → пошёл выполнять свой пайп; другой профиль для вебинаров — ждёт видео/ссылку и делает только своё.</p></details>
+  <details><summary>Модели для OCR рукописного двуязычного текста?<span class="t">OCR</span></summary>
+    <p>Зависит от исходника (старость бумаги, контрастность). Рецепт общий: взять свой скан → прогнать через OvisOCR2 → подбирать из OCR-рубрики под своё железо.</p></details>
+  <details><summary>Выбор карты: 8 ГБ VRAM или Mac с Unified Memory?<span class="t">железо</span></summary>
+    <p>Чем больше память — тем больше моделей параллельно, шире контекст или тяжелее модель. M5/Pro на 56–512 ГБ — «берите, не пожалеете»: будут крутиться модели до ~70B, и шустро. Для ноутбука — тоже подходит, реальный CUDA-опыт.</p></details>
+  <details><summary>Мультиязычные скиллы (русский интерфейс + английские метки)?<span class="t">токены</span></summary>
+    <p>Не критично для маленьких скиллов: скилл должен быть коротким, сотни килобайт — перебор. На повторяющихся пайпах с русскими промптами — лучше английский (экономия на итерациях).</p></details>
+  <details><summary>Где хранить ключи/пароли для агента?<span class="t">безопасность</span></summary>
+    <p>Корпоративные — в Vault, личные — в отдельном .env; доступ по необходимости.</p></details>
+  <details><summary>Топ-5 нестандартных инструментов для Hermes?<span class="t">инструменты</span></summary>
+    <p>«Нестандартных нет»: любой инструмент, используемый больше 10 раз, по сути становится стандартом. Любимое — TeachMe (изучение нового) и EY5.</p></details>
+</section>
+
+<section id="materials">
+  <h2>Материалы</h2>
+  <ul>
+    <li><a href="https://my.rebrainme.com/video/1909">Исходное видео</a> (REBRAIN, требуется вход) · <a href="./rebrain_1909.mp4">локальная копия mp4</a></li>
+    <li><a href="./rebrain_1909_slides.pdf">Презентация вебинара (PDF, 27 слайдов)</a> · <a href="https://drive.google.com/file/d/1UuQw-lQvdYAqxETYJsgjjqyvUfiXpYuY/view">оригинал на Google Drive</a></li>
+    <li><a href="https://hermes-agent.ru">hermes-agent.ru</a> — сайт автора: статьи, гайды, материалы с бенчами</li>
+    <li><a href="https://gitflic.ru/manve-sulimo2/shturman-meeting">gitflic.ru/manve-sulimo2/shturman-meeting</a> — плагин аудио-пайплайна (16 ADR, 197 тестов)</li>
+    <li><a href="./rebrain_1909_transcript.txt">Полный транскрипт</a> (whisper large-v3, GPU) · <a href="./rebrain_1909_transcript_gigaam_lf.txt">альтернативный транскрипт</a> (GigaAM v3 e2e + pyannote VAD, точнее на цифрах)</li>
+  </ul>
+</section>
+
+<footer>
+  Конспект собран автоматически из видео с my.rebrainme.com/video/1909: аудио → whisper large-v3 (CUDA), слайды → PNG из PDF спикера, сведение — по слайдам и транскрипту. Таймкоды приблизительные (±1 мин).
+</footer>
+</main>
+</div>
+
+<div id="lb"><span class="cnt"></span><span class="nav prev">‹</span><img src="" alt=""><span class="nav next">›</span></div>
+<script>
+const imgs = [...document.querySelectorAll('.slide img')];
+const lb = document.getElementById('lb');
+const lbImg = lb.querySelector('img');
+const cnt = lb.querySelector('.cnt');
+let cur = 0;
+function open(i){ cur = i; lbImg.src = imgs[i].src; cnt.textContent = (i+1)+' / '+imgs.length; lb.classList.add('open'); }
+function move(d){ open((cur + d + imgs.length) % imgs.length); }
+imgs.forEach((im,i)=>im.addEventListener('click',()=>open(i)));
+lb.addEventListener('click',e=>{ if(e.target===lb||e.target===lbImg) lb.classList.remove('open'); });
+lb.querySelector('.prev').addEventListener('click',e=>{e.stopPropagation();move(-1)});
+lb.querySelector('.next').addEventListener('click',e=>{e.stopPropagation();move(1)});
+document.addEventListener('keydown',e=>{
+  if(!lb.classList.contains('open')) return;
+  if(e.key==='Escape') lb.classList.remove('open');
+  if(e.key==='ArrowLeft') move(-1);
+  if(e.key==='ArrowRight') move(1);
+});
+
+// scroll-spy
+const links = [...document.querySelectorAll('#toc a')];
+const secs = links.map(a=>document.querySelector(a.getAttribute('href')));
+const spy = new IntersectionObserver(es=>{
+  es.forEach(e=>{
+    if(e.isIntersecting){
+      links.forEach(l=>l.classList.remove('active'));
+      const a = links[secs.indexOf(e.target)];
+      if(a) a.classList.add('active');
+    }
+  });
+},{rootMargin:'-15% 0px -75% 0px'});
+secs.forEach(s=>s&&spy.observe(s));
+</script>
+<a onclick="navigator.clipboard.writeText('https://isannn.github.io/summaries/rebrain_1909/');this.textContent='&#10003; Ссылка скопирована';setTimeout(()=>this.textContent='&#128279; Поделиться',2000)" style="position:fixed;top:14px;right:14px;background:#161b22;border:1px solid #30363d;border-radius:20px;padding:7px 16px;font-size:13px;color:#58a6ff;cursor:pointer;user-select:none;z-index:99">&#128279; Поделиться</a>
+</body>
+</html>

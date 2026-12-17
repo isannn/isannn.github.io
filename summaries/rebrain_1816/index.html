@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>История трансформера — саммари вебинара ReBrain</title>
+<style>
+  :root { --bg:#0d1117; --card:#161b22; --border:#30363d; --fg:#e6edf3; --dim:#8b949e; --acc:#58a6ff; --acc2:#f2cc60; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.65 "Segoe UI", system-ui, sans-serif; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 32px 20px 80px; }
+  header.hero { text-align:center; padding: 48px 0 24px; }
+  header.hero img { width:100%; max-width:720px; border-radius:12px; border:1px solid var(--border); }
+  h1 { font-size:2.0em; margin:24px 0 8px; }
+  .meta { color:var(--dim); font-size:.95em; }
+  nav.toc { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:20px 28px; margin:32px 0; }
+  nav.toc h2 { margin:0 0 12px; font-size:1.1em; color:var(--acc2); }
+  nav.toc ol { margin:0; padding-left:22px; }
+  nav.toc li { margin:6px 0; }
+  nav.toc a { color:var(--acc); text-decoration:none; }
+  nav.toc a:hover { text-decoration:underline; }
+  nav.toc .t { color:var(--dim); font-size:.85em; margin-left:8px; }
+  section.talk { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:28px 32px; margin:28px 0; }
+  section.talk h2 { margin-top:0; font-size:1.4em; }
+  .range { color:var(--dim); font-size:.9em; }
+  .frame { margin:18px 0; }
+  .frame img { width:100%; border-radius:8px; border:1px solid var(--border); display:block; }
+  .frame figcaption { color:var(--dim); font-size:.82em; margin-top:6px; text-align:center; }
+  h3 { color:var(--acc); margin:22px 0 8px; font-size:1.08em; }
+  ul { padding-left:22px; }
+  li { margin:5px 0; }
+  .qa { border-left:3px solid var(--acc2); padding:4px 0 4px 16px; margin:16px 0; color:#c9d1d9; font-size:.95em; }
+  .qa b { color:var(--acc2); }
+  .tag { display:inline-block; background:#21262d; border:1px solid var(--border); border-radius:20px; padding:2px 12px; font-size:.8em; color:var(--dim); margin:2px 4px 2px 0; }
+  table.tl { width:100%; border-collapse:collapse; margin:20px 0; font-size:.92em; }
+  table.tl th, table.tl td { border:1px solid var(--border); padding:8px 12px; text-align:left; }
+  table.tl th { background:#21262d; color:var(--acc2); }
+  table.tl td:first-child { white-space:nowrap; color:var(--dim); font-variant-numeric:tabular-nums; }
+  footer { color:var(--dim); font-size:.85em; margin-top:48px; border-top:1px solid var(--border); padding-top:20px; }
+  .duo { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  @media (max-width:700px){ .duo{grid-template-columns:1fr;} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <img src="frames/s0079_t00248.jpg" alt="История трансформера — титульный слайд">
+  <h1>История трансформера. От Марковских моделей до современных LLM</h1>
+  <div class="meta">ReBrain · открытый практикум · 18.06.2026 · запись 2&nbsp;ч&nbsp;06&nbsp;мин · спикер <b>Артур Сапрыкин</b> (основатель и CEO Maglosya)</div>
+  <div class="meta" style="margin-top:8px">
+    <span class="tag">история NLP</span><span class="tag">нейросети</span><span class="tag">Word2Vec</span><span class="tag">Attention</span><span class="tag">GPT</span><span class="tag">RLHF</span><span class="tag">диффузия</span>
+  </div>
+</header>
+
+<nav class="toc">
+  <h2>Содержание</h2>
+  <ol>
+    <li><a href="#s1">Знакомство и спикер</a> <span class="t">00:00 – 08:00</span></li>
+    <li><a href="#s2">Что такое языковая модель</a> <span class="t">08:00 – 16:40</span></li>
+    <li><a href="#s3">Марковские цепи и n-граммы</a> <span class="t">16:40 – 29:00</span></li>
+    <li><a href="#s4">Нейронная сеть изнутри</a> <span class="t">29:00 – 39:30</span></li>
+    <li><a href="#s5">10 лет стремительного роста: CNN → RNN → Word2Vec → GAN</a> <span class="t">39:30 – 1:10:00</span></li>
+    <li><a href="#s6">Attention и трансформер (2017)</a> <span class="t">1:10:00 – 1:18:00</span></li>
+    <li><a href="#s7">Эра GPT: 2018–2021</a> <span class="t">1:18:00 – 1:28:00</span></li>
+    <li><a href="#s8">RLHF, диффузия и переход к агентам</a> <span class="t">1:28:00 – 1:50:00</span></li>
+    <li><a href="#s9">Q&amp;A и контакты</a> <span class="t">1:50:00 – 2:06:18</span></li>
+  </ol>
+</nav>
+
+<table class="tl">
+  <tr><th>Таймкод</th><th>Что происходит</th></tr>
+  <tr><td>00:00</td><td>Сбор, знакомство с аудиторией (~140 участников)</td></tr>
+  <tr><td>04:30</td><td>О спикере: основатель Maglosya — модели ИИ для продакшена</td></tr>
+  <tr><td>06:30</td><td>Слайд «О чём поговорим» — план ликбеза</td></tr>
+  <tr><td>09:55</td><td>Языковая модель: что делает и зачем нужна</td></tr>
+  <tr><td>16:40</td><td>Марковская цепь — первая языковая модель; n-граммы, «мама мыла раму»</td></tr>
+  <tr><td>26:00</td><td>Вопрос залу: «поймёт ли модель, как мыть или мыло?» — о пределах вероятностного подхода</td></tr>
+  <tr><td>29:30</td><td>Что такое нейронная сеть: веса, суммы, функции активации, нелинейность</td></tr>
+  <tr><td>33:30</td><td>Вероятности на выходе и параметр «температура» — почему модель галлюцинирует при T→1</td></tr>
+  <tr><td>39:30</td><td>Почему нейросети «выстрелили» именно в 2010-х: данные + GPU</td></tr>
+  <tr><td>42:45</td><td>AlexNet 2012 — всплеск интереса; CNN, затем RNN/LSTM/GRU для последовательностей</td></tr>
+  <tr><td>44:10</td><td>Word2Vec (2013): эмбеддинги, «король − мужчина + женщина = королева»</td></tr>
+  <tr><td>1:00:00</td><td>GAN и автоэнкодеры — генерация началась с картинок, не с текстов</td></tr>
+  <tr><td>1:09:15</td><td>Seq2seq encoder–decoder → attention → трансформер (2017)</td></tr>
+  <tr><td>1:18:00</td><td>2018: BERT и первый GPT; 2019: GPT-2; 2020: GPT-3; 2021: GPT-3.5</td></tr>
+  <tr><td>1:28:00</td><td>RLHF — что сделало модели «человечнее»; фейл Twitter-бота Microsoft</td></tr>
+  <tr><td>1:33:00</td><td>2022: диффузионные модели; prompt engineering; instruction tuning</td></tr>
+  <tr><td>1:38:00</td><td>ИИ-агенты: роутинг задач, MCP, n8n — мост к следующему вебинару</td></tr>
+  <tr><td>1:50:00</td><td>Q&amp;A: режим размышления, OS+LLM, MLOps, Python vs C++, «заменит ли ИИ людей»</td></tr>
+</table>
+
+<section class="talk" id="s1">
+  <h2>1. Знакомство и спикер <span class="range">00:00 – 08:00</span></h2>
+  <div class="duo">
+    <figure class="frame"><img src="frames/s0080_t00272.jpg" alt="Слайд «Артур Сапрыкин»"><figcaption>04:30 — спикер: основатель и CEO Maglosya.</figcaption></figure>
+    <figure class="frame"><img src="frames/s0081_t00388.jpg" alt="Слайд «О чём поговорим»"><figcaption>06:30 — план: модели, история, нейросети, трансформеры, агенты.</figcaption></figure>
+  </div>
+  <ul>
+    <li>Ликбез-формат: история того, как языковые модели пришли к современному виду — от классических нейросетей и Марковских цепей до LLM, с экскурсом в генерацию изображений.</li>
+    <li>Maglosya — компания спикера: модели ИИ (не только нейросети) для анализа аудио, видео, изображений, мат-модели, LLM-разработка под заказ.</li>
+  </ul>
+</section>
+
+<section class="talk" id="s2">
+  <h2>2. Что такое языковая модель <span class="range">08:00 – 16:40</span></h2>
+  <figure class="frame"><img src="frames/s0082_t00597.jpg" alt="Слайд «Языковая модель»"><figcaption>09:55 — языковая модель: оценивает и генерирует текст, опираясь на вероятности последовательностей слов.</figcaption></figure>
+  <ul>
+    <li>Задача — генерировать текст: отвечать на вопросы, продолжать фразы, переводить. Ранние переводчики давали «корявый», но рабочий результат.</li>
+    <li>Заложенная идея: тексты разных словами, но близкие по смыслу должны давать близкие внутренние представления (вектора) — зародыш семантического поиска.</li>
+    <li>Подчёркнуто: то, чем мы пользуемся сегодня, — не «искусственный интеллект» в философском смысле, а статистические системы, обученные на огромных корпусах.</li>
+  </ul>
+</section>
+
+<section class="talk" id="s3">
+  <h2>3. Марковские цепи и n-граммы <span class="range">16:40 – 29:00</span></h2>
+  <figure class="frame"><img src="frames/s0083_t01003.jpg" alt="Слайд «Марковская цепь»"><figcaption>16:40 — первая языковая модель: вероятность следующего слова зависит только от предыдущих n слов.</figcaption></figure>
+  <ul>
+    <li>Марковская цепь: считаем по корпусу, какие слова идут после каких («мама мыла…» → «раму»), строим граф переходов и генерируем текст по вероятностям.</li>
+    <li><b>n-граммы</b> — окно в несколько слов контекста («ехал Грека через…» → «реку»). Чем шире окно — тем осмысленнее текст, но тем реже нужная комбинация встречается в обучении.</li>
+    <li>Фундаментальный предел: нет понимания дальше пары слов — длинный контекст и смысл теряются; модель «путает» омонимы («мыло» vs «мыть») и не умеет ничего, чего не видела в тексте.</li>
+    <li>Именно этот предел и закрыли нейросети с распределёнными представлениями слов.</li>
+  </ul>
+</section>
+
+<section class="talk" id="s4">
+  <h2>4. Нейронная сеть изнутри <span class="range">29:00 – 39:30</span></h2>
+  <figure class="frame"><img src="frames/s0085_t01769.jpg" alt="Слайд «Что такое нейронная сеть?»"><figcaption>29:30 — полносвязанная сеть: входы → скрытые слои (взвешенные суммы + функция активации) → вероятности классов на выходе.</figcaption></figure>
+  <ul>
+    <li>Нейросеть — математическое упрощение мозга: статичная структура (как спроектировал архитектор), веса усиливают/ослабляют сигналы, суммы проходят через <b>функции активации</b>, дающие нелинейность (иначе всю сеть можно было бы заменить одной линейной формулой).</li>
+    <li>Сеть — это сжатие с потерями: как JPEG. «Суть» остаётся, детализация теряется; объём входной информации всегда больше объёма сети — в этом и смысл.</li>
+    <li>Выход — распределение вероятностей. При генерации выбирают не argmax, а сэмплируют по распределению → <b>температура</b>: T≈0 — всегда самое вероятное слово (предсказуемо), высокая T — вариативность и чаще галлюцинации.</li>
+    <li>Размер сети — баланс: слишком маленькая не вместит закономерности, слишком большая — плохо обучается. Подбор архитектуры — работа ML-архитектора.</li>
+  </ul>
+</section>
+
+<section class="talk" id="s5">
+  <h2>5. 10 лет стремительного роста: CNN → RNN → Word2Vec → GAN <span class="range">39:30 – 1:10:00</span></h2>
+  <div class="duo">
+    <figure class="frame"><img src="frames/s0087_t01827.jpg" alt="Слайд про AlexNet"><figcaption>42:45 — 2012, AlexNet: момент, когда «все вспомнили», что нейросети существуют.</figcaption></figure>
+    <figure class="frame"><img src="frames/s0092_t02565.jpg" alt="Слайд RNN/LSTM/GRU"><figcaption>44:10 — рекуррентные архитектуры для последовательностей: RNN, LSTM, GRU.</figcaption></figure>
+  </div>
+  <ul>
+    <li>Нейросети придумали давно (перцептрон — 1950-е, LeNet — 1989), но прикладного применения не было: не хватало данных и железа. Точка перелома — <b>AlexNet (2012)</b> на GPU, победа в ImageNet.</li>
+    <li>Для текстов и последовательностей — <b>RNN/LSTM/GRU</b>: сеть с «памятью», пропускающая состояние от шага к шагу; LSTM решает затухание градиента через гейты.</li>
+    <li><b>Word2Vec (2013)</b> — перелом в NLP: слово → вектор; обучение «угадай соседей слова» (или слово по соседям). В векторном пространстве работает арифметика смыслов: король − мужчина + женщина ≈ королева; «большой–маленький» и «больше–меньше» оказываются рядом.</li>
+  </ul>
+  <div class="duo">
+    <figure class="frame"><img src="frames/s0095_t03608.jpg" alt="Слайд GAN"><figcaption>1:00:00 — GAN: генератор vs дискриминатор — гонка, породившая фотореалистичную генерацию.</figcaption></figure>
+    <figure class="frame"><img src="frames/s0096_t03926.jpg" alt="Слайд автоэнкодеры"><figcaption>1:05:30 — автоэнкодер: сжать в латентный вектор → восстановить; основа представлений и генерации.</figcaption></figure>
+  </div>
+  <ul>
+    <li>Пионерами генерации были <b>изображения</b>, а не тексты: автоэнкодеры (encoder → латентное пространство → decoder) и <b>GAN</b> (2014+): генератор учится обманывать дискриминатор, дискриминатор — отличать подделку. Для фотореализма нужно много реальных примеров домена (людей — людей, котов — котов).</li>
+    <li>Параллельно эти идеи переносились на текст: сначала — статические эмбеддинги, затем контекстные.</li>
+  </ul>
+</section>
+
+<section class="talk" id="s6">
+  <h2>6. Attention и трансформер (2017) <span class="range">1:10:00 – 1:18:00</span></h2>
+  <figure class="frame"><img src="frames/s0098_t04155.jpg" alt="Слайд «Трансформер»"><figcaption>1:09:15 — 2017: архитектура трансформера — encoder–decoder на механизме внимания.</figcaption></figure>
+  <ul>
+    <li>Seq2seq (encoder → вектор контекста → decoder) упирался в «бутылочное горлышко» фиксированного вектора — длинные тексты теряли начало. <b>Attention</b> позволил декодеру «оглядываться» на все входные позиции.</li>
+    <li>Трансформер (2017, «Attention Is All You Need»): отказ от рекуррентности — <b>параллельная</b> обработка всей последовательности, что критично для масштабирования на GPU-кластерах.</li>
+    <li><b>Multi-head attention</b> — взгляд на одну и ту же информацию под разными углами: смысл, грамматика, кореференция — разные «головы» ловят разные связи.</li>
+    <li><b>Токены:</b> современные модели генерируют не слова целиком, а кусочки слов — подсловные единицы (BPE-подобные), что закрывает и OOV, и морфологию.</li>
+  </ul>
+</section>
+
+<section class="talk" id="s7">
+  <h2>7. Эра GPT: 2018–2021 <span class="range">1:18:00 – 1:28:00</span></h2>
+  <div class="duo">
+    <figure class="frame"><img src="frames/s0101_t04694.jpg" alt="Слайд GPT-1"><figcaption>1:18:15 — 2018: BERT (кодирование в единый контекст) и первый GPT (декодерная генерация).</figcaption></figure>
+    <figure class="frame"><img src="frames/s0104_t04746.jpg" alt="Слайд GPT-2"><figcaption>1:19:00 — 2019, GPT-2: «уже ВАУ» — качество генерации заметили за пределами лабораторий.</figcaption></figure>
+  </div>
+  <div class="duo">
+    <figure class="frame"><img src="frames/s0105_t04980.jpg" alt="Слайд GPT-3"><figcaption>1:23:00 — 2020, GPT-3: «ещё сильнее ВАУ» — few-shot обучение по примерам в промпте.</figcaption></figure>
+    <figure class="frame"><img src="frames/s0108_t05133.jpg" alt="Слайд GPT-3.5"><figcaption>1:25:30 — 2021, GPT-3.5 — переход к инструктивным моделям, предтеча ChatGPT.</figcaption></figure>
+  </div>
+  <ul>
+    <li><b>2018 — два события:</b> BERT (bidirectional — кодирует текст в контекстные вектора, идеален для понимания/классификации/поиска) и GPT (декодер — продолжает текст, чистая генерация).</li>
+    <li><b>GPT-2 (2019):</b> OpenAI даже отложили полный релиз «из-за опасности» — маркетинговый ход, но качество было реально новым. <b>GPT-3 (2020):</b> масштаб до 175B — emergent few-shot: модель решает задачу по паре примеров в промпте без дообучения.</li>
+    <li><b>Эмпирический закон эпохи:</b> больше данных + больше параметров → качество растёт предсказуемо; «просто скейлинг» дал почти всё.</li>
+    <li>Забавная иллюстрация предела голой LM: «Я знал, что GPT — это толпа мексиканцев… нет, сейчас уже нет» — модель отражает статистику корпуса, а не факты.</li>
+  </ul>
+</section>
+
+<section class="talk" id="s8">
+  <h2>8. RLHF, диффузия и переход к агентам <span class="range">1:28:00 – 1:50:00</span></h2>
+  <figure class="frame"><img src="frames/s0110_t05307.jpg" alt="Слайд RLHF"><figcaption>1:28:30 — RLHF: что сделало языковые модели более «человечными».</figcaption></figure>
+  <ul>
+    <li><b>RLHF</b>: модель генерирует несколько ответов на один промпт → люди ранжируют → модель награды → дообучение подкреплением (метод проб и ошибок с «похвалой»). Результат — ответы, которые люди оценивают как лучшие: вежливость, структура, отказ от вредного.</li>
+    <li>Урок Microsoft: Twitter-бот, обученный на живой переписке, быстро стал токсичным — сырые данные без фильтрации = сырые пороки. RLHF и инструктивная разметка — ответ индустрии.</li>
+    <li><b>Prompt engineering / instruction tuning:</b> обучение «реши задачу → продолжение текста = ответ»; навык формулировать промпт стал отдельной профессией.</li>
+  </ul>
+  <div class="duo">
+    <figure class="frame"><img src="frames/s0111_t05589.jpg" alt="Слайд диффузия"><figcaption>1:33:00 — 2022: диффузионные модели — генерация изображения из шума по текстовому описанию.</figcaption></figure>
+    <figure class="frame"><img src="frames/s0117_t05871.jpg" alt="Слайд «ИИ Агенты»"><figcaption>1:38:00 — ИИ-агенты: модель как диспетчер инструментов (WWW, API, код, графики) — тема следующего вебинара.</figcaption></figure>
+  </div>
+  <ul>
+    <li><b>Диффузия (2022):</b> ~4 года шли к генерации изображений по тексту — из шума пошагово «проявляется» картинка под условием промпта. Артефакты эпохи — знаменитые «семь пальцев»; понадобились эпистемические фиксы и ControlNet-подобные приёмы.</li>
+    <li><b>Агенты:</b> LLM в роли роутера/диспетчера — выбирает, кому делегировать: поиску, калькулятору, агенту отрисовки графиков (Python-код по набору чисел), человеку. «Человек тоже может быть агентом для ИИшки». Связка строится и через low-code (n8n), и через MCP; пример из практики спикера — оркестратор «Эмель», управлявший подсистемами обработки данных.</li>
+    <li>Анонс: продолжение про агентов — следующий вебинар (это как раз «Агенты ИИ», video/1827 — саммари по нему лежит рядом).</li>
+  </ul>
+</section>
+
+<section class="talk" id="s9">
+  <h2>9. Q&amp;A и контакты <span class="range">1:50:00 – 2:06:18</span></h2>
+  <figure class="frame"><img src="frames/s0118_t06087.jpg" alt="Слайд «Контакты»"><figcaption>1:41:30 — контакты и QR-коды: TG-канал «Магия данных», презентация, анонсы.</figcaption></figure>
+  <div class="qa"><b>Что такое «режим размышления»?</b> Модель генерирует цепочку мыслей и рефлексирует над ними: промежуточные рассуждения переиспользуются, пока она не решит, что ответ готов (или не упрётся в лимит итераций). Это генерация специального вида + дополнительный алгоритм поверх.</div>
+  <div class="qa"><b>Как LLM изменила распознавание документов (OCR)?</b> Классические скан-распознаватели сменяются трансформерами, работающими с документами целиком: извлекают текст и передают в память/контекст. Нюансы с кодировками и артефактами остаются — у спикера идёт исследование, точные цифры позже.</div>
+  <div class="qa"><b>Интенсив по агентам?</b> Планируется на середину июля (получился «ИИ-агенты для инженеров», 20.07–17.08). Отдельная идея из зала — вебинар по MLOps как мост ML↔DevOps; спикер взял на карандаш.</div>
+  <div class="qa"><b>Цель выступления?</b> Личный бренд и желание делиться опытом; на продукт прямо не завязано. Публичные выступления: Moscow Python Conf, Positive Technologies conf, Yandex Education, PyCon и др.</div>
+  <div class="qa"><b>Заменит ли ИИ людей в творчестве?</b> «Машина — инструмент творчества»: чувства, жизненный опыт и ошибки — ядро творчества, которого у машин нет. Ошибаться она «не будет» — а ошибки как раз и порождают новое.</div>
+  <div class="qa"><b>Нужен ли Python для нейросетей?</b> Можно и на C++/Java, но Python выигрывает скоростью эксперимента (не ждёшь компиляцию); большинство ML-библиотек всё равно имеют C++-backend. Путь спикера: прототип на Python → переписать на C/C++ для прода.</div>
+  <ul>
+    <li>Финал: благодарность аудитории, анонс июльского интенсива по агентам, презентация обещана в канале/материалах ReBrain.</li>
+  </ul>
+</section>
+
+<footer>
+  Источник: <a href="https://my.rebrainme.com/video/1816" style="color:var(--acc)">my.rebrainme.com/video/1816</a> · полный транскрипт: <a href="./rebrain_1816_transcript.txt" style="color:var(--acc)">rebrain_1816_transcript.txt</a><br>
+  Саммари собрано из кадров записи (scene-detection) и автотранскрипта (GigaAM v3). Таймкоды соответствуют оригинальной записи 2:06:18.
+</footer>
+
+</div>
+<a onclick="navigator.clipboard.writeText('https://isannn.github.io/summaries/rebrain_1816/');this.textContent='&#10003; Ссылка скопирована';setTimeout(()=>this.textContent='&#128279; Поделиться',2000)" style="position:fixed;top:14px;right:14px;background:#161b22;border:1px solid #30363d;border-radius:20px;padding:7px 16px;font-size:13px;color:#58a6ff;cursor:pointer;user-select:none;z-index:99">&#128279; Поделиться</a>
+</body>
+</html>

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ИИ экономит или разоряет бизнес? — саммари панельной дискуссии</title>
+<style>
+  :root { --bg:#0d1117; --card:#161b22; --border:#30363d; --fg:#e6edf3; --dim:#8b949e; --acc:#58a6ff; --acc2:#f2cc60; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.65 "Segoe UI", system-ui, sans-serif; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 32px 20px 80px; }
+  header.hero { text-align:center; padding: 48px 0 24px; }
+  header.hero img { width:100%; max-width:720px; border-radius:12px; border:1px solid var(--border); }
+  h1 { font-size:1.9em; margin:24px 0 8px; }
+  .meta { color:var(--dim); font-size:.95em; }
+  nav.toc { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:20px 28px; margin:32px 0; }
+  nav.toc h2 { margin:0 0 12px; font-size:1.1em; color:var(--acc2); }
+  nav.toc ol { margin:0; padding-left:22px; }
+  nav.toc li { margin:6px 0; }
+  nav.toc a { color:var(--acc); text-decoration:none; }
+  nav.toc a:hover { text-decoration:underline; }
+  nav.toc .t { color:var(--dim); font-size:.85em; margin-left:8px; }
+  section.talk { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:28px 32px; margin:28px 0; }
+  section.talk h2 { margin-top:0; font-size:1.35em; }
+  .range { color:var(--dim); font-size:.9em; }
+  .frame { margin:18px 0; }
+  .frame img { width:100%; border-radius:8px; border:1px solid var(--border); display:block; }
+  .frame figcaption { color:var(--dim); font-size:.82em; margin-top:6px; text-align:center; }
+  ul { padding-left:22px; }
+  li { margin:5px 0; }
+  .qa { border-left:3px solid var(--acc2); padding:4px 0 4px 16px; margin:16px 0; color:#c9d1d9; font-size:.95em; }
+  .qa b { color:var(--acc2); }
+  .vs { border-left:3px solid var(--acc); padding:4px 0 4px 16px; margin:16px 0; color:#c9d1d9; font-size:.95em; }
+  .vs b { color:var(--acc); }
+  .tag { display:inline-block; background:#21262d; border:1px solid var(--border); border-radius:20px; padding:2px 12px; font-size:.8em; color:var(--dim); margin:2px 4px 2px 0; }
+  .spk { display:inline-block; background:#21262d; border:1px solid var(--border); border-radius:8px; padding:6px 12px; font-size:.85em; margin:3px 4px 3px 0; }
+  .spk b { color:var(--fg); }
+  table.tl { width:100%; border-collapse:collapse; margin:20px 0; font-size:.92em; }
+  table.tl th, table.tl td { border:1px solid var(--border); padding:8px 12px; text-align:left; }
+  table.tl th { background:#21262d; color:var(--acc2); }
+  table.tl td:first-child { white-space:nowrap; color:var(--dim); font-variant-numeric:tabular-nums; }
+  footer { color:var(--dim); font-size:.85em; margin-top:48px; border-top:1px solid var(--border); padding-top:20px; }
+  .duo { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  @media (max-width:700px){ .duo{grid-template-columns:1fr;} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <img src="frames/f0002.jpg" alt="Панельная дискуссия AI4Dev">
+  <h1>ИИ экономит или разоряет бизнес? Реальная стоимость LLM, токенов и AI-агентов</h1>
+  <div class="meta">AI4Dev — AI for development / Artezio · панельная дискуссия · 28.10.2026 · 1&nbsp;ч&nbsp;07&nbsp;мин · модератор <b>Александр Николайчук</b></div>
+  <div class="meta" style="margin-top:10px">
+    <span class="spk"><b>Татьяна Матвиенко</b> — основатель и CEO «Кларитус консалтинг»</span>
+    <span class="spk"><b>Денис Тимощук</b> — solution-партнёр, «Диасофт»</span>
+    <span class="spk"><b>Михаил Савченко</b> — Founder of Inte</span><br>
+    <span class="spk"><b>Сергей Маслов</b> — Founder Aegis KYT</span>
+    <span class="spk"><b>Юрий Прозоров</b> — Tech Product Lead, Omni Sale</span>
+    <span class="spk"><b>Артём Демидов</b></span>
+  </div>
+  <div class="meta" style="margin-top:8px">
+    <span class="tag">экономика ИИ</span><span class="tag">токены</span><span class="tag">вайбкодинг</span><span class="tag">agentic engineering</span><span class="tag">стоимость процессов</span>
+  </div>
+</header>
+
+<nav class="toc">
+  <h2>Содержание</h2>
+  <ol>
+    <li><a href="#s1">Завязка: про деньги, а не про хайп</a> <span class="t">00:00 – 02:00</span></li>
+    <li><a href="#s2">«Сначала процессы»: экономика end-to-end</a> <span class="t">02:00 – 08:30</span></li>
+    <li><a href="#s3">Может ли ИИ разорить бизнес?</a> <span class="t">08:30 – 18:00</span></li>
+    <li><a href="#s4">Цены на модели, API и железо</a> <span class="t">18:00 – 23:00</span></li>
+    <li><a href="#s5">«Вопрос на 3 ₽, который стоит 40»: считаем задачи</a> <span class="t">23:00 – 32:00</span></li>
+    <li><a href="#s6">Главный спор: вайбкодинг vs управляемая разработка</a> <span class="t">32:00 – 55:00</span></li>
+    <li><a href="#s7">Люди: заберёт ли ИИ работу</a> <span class="t">55:00 – 1:03:00</span></li>
+    <li><a href="#s8">Итоги модератора</a> <span class="t">1:03:00 – 1:06:45</span></li>
+  </ol>
+</nav>
+
+<table class="tl">
+  <tr><th>Таймкод</th><th>Что происходит</th></tr>
+  <tr><td>00:00</td><td>Модератор: сегодня не про «ИИ отнимет работу», а про деньги — токены сейчас дёшевы, но что завтра, когда рынок «устоится»?</td></tr>
+  <tr><td>02:00</td><td>Татьяна Матвиенко: запрос «внедрить ИИ в процессы» — насколько правильно поставлена задача?</td></tr>
+  <tr><td>06:00</td><td>Бизнес не умеет считать стоимость процесса: считают функции, а не поток end-to-end</td></tr>
+  <tr><td>08:30</td><td>Опрос зала: может ли ИИ довести компанию до банкротства</td></tr>
+  <tr><td>13:30</td><td>«За ChatGPT посадить и за Gemini — юзер разницы не увидит»: для потребителя модели стираются в цену</td></tr>
+  <tr><td>18:00</td><td>Железо и GPU: «пролетит волшебник в голубом вертолёте» — и половина железа испарится; доклад с Google Developers Community Day</td></tr>
+  <tr><td>23:00</td><td>Корпорация живёт системой: бесконтрольные затраты на ИИ → «непомерные расходы»</td></tr>
+  <tr><td>27:00</td><td>Считать стоимость решения на каждой модели: «вопрос на 3 ₽, который обходится в 40»</td></tr>
+  <tr><td>32:00</td><td>Вайбкодинг: директор «накодил дашборд», сломал контекст — и ищет, кто знает JS</td></tr>
+  <tr><td>38:00</td><td>«Детский садик для вайбкодеров» — новая услуга: чиним то, что навайбкодили директора</td></tr>
+  <tr><td>41:00</td><td>Спор: код — актив компании или производный артефакт, воспроизводимый из спецификаций?</td></tr>
+  <tr><td>48:00</td><td>«Нейронка чинит — три ломаются»: итерации регрессий без контролей и агентов-верификаторов</td></tr>
+  <tr><td>52:00</td><td>Топ-10 богатейших людей мира — инженеры; команды 2–6 человек с агентами дадут фору корпорациям</td></tr>
+  <tr><td>55:00</td><td>Работа: квалифицированные спецы станут ещё востребованнее; насмотренность = кривая обучения архитектора</td></tr>
+  <tr><td>1:03:00</td><td>Итог модератора + призыв «выступим широким фронтом»</td></tr>
+</table>
+
+<section class="talk" id="s1">
+  <h2>1. Завязка: про деньги, а не про хайп <span class="range">00:00 – 02:00</span></h2>
+  <ul>
+    <li>Модератор ставит рамку: сегодня не про «человек лишится работы», а про экономику. Токены и подписки сейчас дёшевы — но никто не знает, сколько они будут стоить, когда вендоры «устоятся на рынке» и «включат монетизацию» (инвесторы вправе сказать «зарабатывай больше»).</li>
+    <li>Центральный вопрос вечера: <b>сколько ИИ реально стоит и может ли он разорить компанию</b>.</li>
+  </ul>
+</section>
+
+<section class="talk" id="s2">
+  <h2>2. «Сначала процессы»: экономика end-to-end <span class="range">02:00 – 08:30</span></h2>
+  <figure class="frame"><img src="frames/f0003.jpg" alt="Татьяна Матвиенко"><figcaption>02:00 — Татьяна Матвиенко (экономика, бухучёт, аудит; 25+ лет в финансах, реинжиниринг бизнес-процессов): «внедрить ИИ в процессы» — самый частый запрос, но задача часто поставлена неправильно.</figcaption></figure>
+  <ul>
+    <li>Прежде чем «внедрять ИИ», надо посмотреть, как процессы устроены сейчас: они часто «родились хаотично» — и тогда ИИ туда вообще нельзя.</li>
+    <li>Большинство бизнесов <b>не считают стоимость процесса</b>: умеют считать продукт/функцию, но не поток end-to-end через всех участников.</li>
+    <li>Может, задачу решит классическая автоматизация или роботизация — дешевле и предсказуемее. Вывод: сначала экономика процесса, потом выбор инструмента — и лишь потом, возможно, ИИ.</li>
+  </ul>
+</section>
+
+<section class="talk" id="s3">
+  <h2>3. Может ли ИИ разорить бизнес? <span class="range">08:30 – 18:00</span></h2>
+  <div class="duo">
+    <figure class="frame"><img src="frames/f0006.jpg" alt="Денис Тимощук"><figcaption>05:00 — Денис Тимощук, «Диасофт»: взгляд со стороны корпоративных систем.</figcaption></figure>
+    <figure class="frame"><img src="frames/f0012.jpg" alt="Михаил Савченко"><figcaption>11:00 — Михаил Савченко: апокалипсиса не будет, но «будет неприятно».</figcaption></figure>
+  </div>
+  <div class="vs"><b>Зал/докладчики:</b> сценарий «компания обанкротилась из-за неэффективного использования ИИ» маловероятен — но у небольших компаний прямые потери реальны: деньги в токены и подписки утекают незаметно.</div>
+  <div class="qa"><b>Контрпозиция (Савченко):</b> «может ли разорить — абсолютно точно, и уже разоряет большое количество классического бизнеса — только он этого не считает»: потери идут не строкой «токены», а размазаны по фейленным проектам и упущенной эффективности.</div>
+  <ul>
+    <li>«Неприятно, но не апокалипсис»: выход за рамки адекватного — это когда компания закладывает ИИ-расходы без предела и без модели окупаемости.</li>
+    <li>За стирающимися SaaS-ценами (ChatGPT ≈ Gemini для обычного юзера — «разницы не увидит») скрывается то, что цены «куда-то вырастут», когда рынок устоится.</li>
+  </ul>
+</section>
+
+<section class="talk" id="s4">
+  <h2>4. Цены на модели, API и железо <span class="range">18:00 – 23:00</span></h2>
+  <figure class="frame"><img src="frames/f0019.jpg" alt="Денис Тимощук у экрана"><figcaption>18:00 — Денис Тимощук: свежие наблюдения с Google Developers Community Day (университет Джеймса Ватта) — про то, куда движутся модели и цены.</figcaption></figure>
+  <ul>
+    <li>Быстрый обмен наблюдениями: модельный рынок меняется ежемесячно, цены на API нестабильны; «пролетит волшебник в голубом вертолёте — и много железа испарится»: ставить стратегию только на дорогое железо рискованно, технологии могут обесценить закупку.</li>
+    <li>Для корпорации важна <b>система</b>: если систему сделать бесконтрольной, «непомерные затраты очень сильно пойдут» — управляемость важнее модели.</li>
+  </ul>
+</section>
+
+<section class="talk" id="s5">
+  <h2>5. «Вопрос на 3 ₽, который стоит 40» <span class="range">23:00 – 32:00</span></h2>
+  <div class="duo">
+    <figure class="frame"><img src="frames/f0030.jpg" alt="Опрос и Михаил"><figcaption>29:00 — опрос зала и Михаил Савченко.</figcaption></figure>
+    <figure class="frame"><img src="frames/f0034.jpg" alt="Денис Тимощук"><figcaption>33:00 — Денис: в корпоративной разработке считают стоимость решения на каждой модели.</figcaption></figure>
+  </div>
+  <ul>
+    <li>Практика «Диасофт»: перед выбором модели считают, сколько решение будет стоить на каждой — и задача с пользователем «увидеть цену» в конце цепочки.</li>
+    <li>Приведён пример с конференции: простой пользовательский запрос, который «решает вопрос на 3 ₽, а обходится в 40» — если гнать его через тяжёлую модель с большим контекстом и агентной обвязкой.</li>
+    <li>Вывод: подбирать модель под класс задачи, дробить контекст, считать unit-экономику запроса — иначе «экономия» превращается в накладные расходы.</li>
+  </ul>
+</section>
+
+<section class="talk" id="s6">
+  <h2>6. Главный спор: вайбкодинг vs управляемая разработка <span class="range">32:00 – 55:00</span></h2>
+  <figure class="frame"><img src="frames/f0043.jpg" alt="Юрий Прозоров"><figcaption>42:00 — Юрий Прозоров входит в горячий диалог: «давай вперёд — так не получится».</figcaption></figure>
+  <div class="vs"><b>Позиция «вайбкодинг работает» (Савченко, отчасти Прозоров):</b> директор «навайбкодил себе дашборд — и он работает»; бизнес хочет дёшево, и уже сейчас команды 2–6 человек с агентами «дадут фору корпорациям по 100 человек»; код перестаёт быть активом — это производный артефакт, воспроизводимый в любой момент.</div>
+  <div class="qa"><b>Позиция «только управляемая разработка» (Тимощук, Николайчук):</b> «Денис защищает свой станок» — отвечает, что в промышленной эксплуатации вайбкод бесполезен: дашборд директора не чинится («контекст рвётся по кодовой базе»), нейронка «выполнит задачу любой ценой, хоть сломав предыдущие функции». Нужны границы, контроли, спецификации и конвейер из агентов, проверяющих друг друга. «Системы живут и развиваются — накодировать и сбросить контекст нельзя».</div>
+  <figure class="frame"><img src="frames/f0046.jpg" alt="Сергей Маслов"><figcaption>45:00 — Сергей Маслов: практический пример — «что-то упало?» → «мы ж кэш не подложили» → версия 1.0 → 1.22: итеративная работа с агентом как с разработчиком.</figcaption></figure>
+  <ul>
+    <li>«Детский садик для вайбкодеров»: Савченко полушутя описывает новую услугу — собирать в «садик» то, что навайбкодили директора, и доводить до прода.</li>
+    <li>Проблема регрессий: чинишь одно — ломаются три; без контролей итерации «гоняются по кругу», пока размер техдолга не заставит переписать всё кардинально.</li>
+    <li>Аналогия вечера: <b>Бурдж-Халифу проектировал архитектор</b>, а строили узкие спецы — кабели, канализация, остекление. Так и софт: нейронка-строитель без архитектора даёт «дом без фундамента».</li>
+    <li>Золотая середина из зала: вайбкодинг прекрасен <b>для нетехнических людей и MVP/гипотез</b> — «сверстать за полдня на коленке, показать команде, потрогать» — но не для промышленного продукта.</li>
+  </ul>
+</section>
+
+<section class="talk" id="s7">
+  <h2>7. Люди: заберёт ли ИИ работу <span class="range">55:00 – 1:03:00</span></h2>
+  <div class="duo">
+    <figure class="frame"><img src="frames/f0056.jpg" alt="Михаил Савченко"><figcaption>55:00 — Савченко: с 2019 года собирает коммерческие проекты на LLM (ещё на GPT-2).</figcaption></figure>
+    <figure class="frame"><img src="frames/f0064.jpg" alt="Михаил Савченко"><figcaption>1:03:00 — «Модный художник дома рисует — для него вайбкодинг хорош».</figcaption></figure>
+  </div>
+  <ul>
+    <li>Консенсус панели: нейросети <b>не заберут работу у квалифицированных специалистов</b> — наоборот, спрос на них вырастет: кто-то должен строить конвейеры, спецификации и проверять результат.</li>
+    <li>«В вайбкодеры не люди? — конечно, люди»: классификация простая — демки, MVP, пет-проекты → вайбкодинг ок; надёжный корпоративный продукт → инжиниринг.</li>
+    <li>Ограничение «насмотренности»: пока человек не прошёл кривую обучения software-архитектора, качественный продукт он не построит — инструмент не заменяет широту знаний.</li>
+    <li>Тревожная нота: персональные данные, «кнопка, на которую не надо», бэкдоры, оставленные нейронкой, — без ревью это реальные риски, а не паранойя.</li>
+  </ul>
+</section>
+
+<section class="talk" id="s8">
+  <h2>8. Итоги модератора <span class="range">1:03:00 – 1:06:45</span></h2>
+  <ul>
+    <li><b>«Вайбкодинг — детские игрушки»</b> для серьёзного бизнеса: вопрос стоимости разработки волновать не должен — при вайбкодинге «вы просто в своей песочнице с прототипами».</li>
+    <li>Стоимость ИИ считается — и считается заранее: экономика процесса (Матвиенко), стоимость решения на модели (Тимощук), техдолг и регрессии (Маслов, Николайчук), эффект малых команд (Савченко).</li>
+    <li>Финал: призыв «выступить широким фронтом — любой может быть вайбкодером, даже тракторист 1С сделает», и благодарности участникам.</li>
+  </ul>
+  <figure class="frame"><img src="frames/f0065.jpg" alt="Александр Николайчук"><figcaption>1:04:00 — модератор Александр Николайчук подводит итоги дискуссии.</figcaption></figure>
+</section>
+
+<footer>
+  Источник: <a href="https://www.youtube.com/watch?v=gP5WtZMDUn4" style="color:var(--acc)">youtube.com/watch?v=gP5WtZMDUn4</a> · полный транскрипт: <a href="./yt_gP5WtZMDUn4_transcript.txt" style="color:var(--acc)">yt_gP5WtZMDUn4_transcript.txt</a><br>
+  Саммари собрано из кадров записи и автотранскрипта (GigaAM v3). Формат — панельная дискуссия, позиции спикеров даны по транскрипту; таймкоды соответствуют записи 1:06:45.
+</footer>
+
+</div>
+<a onclick="navigator.clipboard.writeText('https://isannn.github.io/summaries/yt_ai_cost/');this.textContent='&#10003; Ссылка скопирована';setTimeout(()=>this.textContent='&#128279; Поделиться',2000)" style="position:fixed;top:14px;right:14px;background:#161b22;border:1px solid #30363d;border-radius:20px;padding:7px 16px;font-size:13px;color:#58a6ff;cursor:pointer;user-select:none;z-index:99">&#128279; Поделиться</a>
+</body>
+</html>

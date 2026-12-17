@@ -1,0 +1,775 @@
+[00:01:33.780 --> 00:01:45.570] hello hello on the streams quick sound check can you hear me please some
+[00:01:45.570 --> 00:02:23.740] reactions in chat that would help me yeah I feel thank you so we'll start in
+[00:02:23.740 --> 00:19:32.710] about 10 minutes so yeah get comfortable and yeah see you in 10 so starting
+[00:19:32.710 --> 00:20:04.060] shortly so welcome welcome here at Lutz hi everyone to the dotnet meetup in
+[00:20:04.060 --> 00:20:12.930] November as always presented by dotnet ST it's one of these where I'm you see
+[00:20:12.930 --> 00:20:17.620] me a lot of talking in different roles so currently I'm the meetup organizer
+[00:20:17.620 --> 00:20:23.520] and I still don't have caps you can find us yeah dotnet ST non-profit
+[00:20:23.520 --> 00:20:27.940] organization here in Vienna about sharing knowledge about dotnet you can
+[00:20:27.940 --> 00:20:34.040] find us everywhere YouTube Twitch blue sky LinkedIn on YouTube will be then the
+[00:20:34.040 --> 00:20:40.120] recordings yeah thank you all for joining here and dromedar tower also on
+[00:20:40.120 --> 00:20:47.040] on stream and on recording later first also thanks for
+[00:20:47.040 --> 00:20:48.080] Lutz XE
+[00:20:48.080 --> 00:21:00.950] digital for hosting thank you Thomas so he's the organizer providing the space
+[00:21:00.950 --> 00:21:08.610] now also here in in Vienna they often also hosted meetups in Linz already and
+[00:21:08.610 --> 00:21:16.020] in two weeks also the technology browser in Linz on the 19th so if you want to
+[00:21:16.020 --> 00:21:19.540] visit that thanks to also to our other sponsors
+[00:21:19.900 --> 00:21:23.520] today so yeah thanks everyone for everyone who's YouTube and Torino you
+[00:21:23.520 --> 00:21:27.980] definitely you 2018 my name X Honor is Rufus it's kind of so I would like to
+[00:21:27.980 --> 00:21:32.260] share my name it's my man my name In ago so I am in my viaje mine time a very
+[00:21:32.260 --> 00:21:37.770] pink
+[00:21:37.770 --> 00:21:39.210] bear on I grinding嗎 that was all about the
+[00:21:39.210 --> 00:21:41.410] дон
+[00:21:41.950 --> 00:21:46.330] in the tomorrow but I could do something else so what happens in 21 I'll carry
+[00:21:46.330 --> 00:21:47.170] life
+[00:21:47.170 --> 00:21:49.720] you know I want this stuff and you've never heard of it before anyway thank you
+[00:21:49.720 --> 00:21:49.980] hey guys
+[00:21:49.980 --> 00:21:50.620] yeah bye bye bye bye bye bye bye bye bye bye bye bye bye bye bye bye bye bye bye bye bye bye
+[00:21:50.620 --> 00:21:50.980] eso
+[00:21:51.660 --> 00:21:59.160] activated again so the next meetup um will we have again chat brains here but sadly not today
+[00:21:59.160 --> 00:22:04.820] as i have no license keys to give away so and i don't want to promise something that i don't have
+[00:22:04.820 --> 00:22:12.820] um quick community news yeah next meetup is already now uh in planning it's on first on december
+[00:22:12.820 --> 00:22:25.200] uh um alexander uh and i forgot his name are talking about testing in in dot net um
+[00:22:25.200 --> 00:22:33.990] uh that's the working title um we are currently doing title and abstract stuff yeah first on
+[00:22:33.990 --> 00:22:41.710] december location is is still not yet fixed um in the next days uh hopefully the meetup event
+[00:22:41.710 --> 00:22:42.970] will go online
+[00:22:42.970 --> 00:22:43.690] um
+[00:22:43.710 --> 00:22:47.890] and yeah if you want to host the meetup please get in contact with us
+[00:22:47.890 --> 00:22:56.290] uh we are always looking for locations to have it and also for speakers and with that
+[00:22:56.290 --> 00:22:59.970] um i'm switching now to the role of speak
+[00:22:59.970 --> 00:23:11.840] um and yeah let's let's switch to the talk of today um yeah ai agents in our daily work
+[00:23:11.840 --> 00:23:14.340] where we still take over um
+[00:23:15.040 --> 00:23:27.140] this is so um for for for context um i work and oliver we work for tech doc and for tech
+[00:23:27.140 --> 00:23:35.420] that we work for the looks and and um yeah we are just here the whole day uh for team gathering
+[00:23:35.420 --> 00:23:44.180] and yeah we want to share something uh how we use agents in our work so that's all uh working together
+[00:23:44.820 --> 00:23:45.320] um
+[00:23:47.870 --> 00:23:49.910] You only see only two here, not the third one.
+[00:23:50.050 --> 00:23:52.370] Bojan is sadly ill, so he can't try us.
+[00:23:53.310 --> 00:23:54.350] Yeah, I'm Andreas Wielich.
+[00:23:54.430 --> 00:24:00.170] I'm the team lead of the Tech Talk people here at Lutz.
+[00:24:00.350 --> 00:24:01.470] And you are?
+[00:24:03.680 --> 00:24:04.120] Sorry.
+[00:24:04.560 --> 00:24:05.240] I'm Oliver.
+[00:24:05.240 --> 00:24:08.160] I'm an architect at Tech Talk and working here for Lutz.
+[00:24:10.020 --> 00:24:11.920] Yeah, so a little bit.
+[00:24:16.030 --> 00:24:17.930] That's a new, unusual place to clap.
+[00:24:17.930 --> 00:24:21.270] But some context for you all.
+[00:24:21.350 --> 00:24:25.150] So what we show you today is what works for us.
+[00:24:25.950 --> 00:24:29.770] It's not something probably you can one-to-one copy.
+[00:24:30.810 --> 00:24:34.970] It works for us, for our teams, for our systems, our way of working.
+[00:24:36.450 --> 00:24:37.930] So no claim.
+[00:24:38.010 --> 00:24:40.770] And we don't say that's the only way that is working,
+[00:24:40.950 --> 00:24:42.170] and you should follow that.
+[00:24:43.050 --> 00:24:46.970] What we experienced in the last month is that we learned
+[00:24:47.490 --> 00:24:47.970] the most.
+[00:24:48.090 --> 00:24:53.810] But how to use AI, do agentic engineering in being inspired
+[00:24:53.890 --> 00:24:58.550] what other people are doing in this field and take these ideas,
+[00:24:58.670 --> 00:25:03.890] their solutions, and adapt them to our problem domain,
+[00:25:03.950 --> 00:25:05.030] to our daily work.
+[00:25:05.430 --> 00:25:09.170] And so that's what we want to do also today.
+[00:25:09.350 --> 00:25:13.650] Show us what works for us to perhaps inspire you to solve
+[00:25:13.730 --> 00:25:17.430] problems, challenges in your daily work, give you new ideas.
+[00:25:18.090 --> 00:25:21.830] How you could use agents in your daily work.
+[00:25:21.890 --> 00:25:26.230] I hope something new is for you in there.
+[00:25:26.290 --> 00:25:30.470] And or perhaps you can also share afterwards with us what you are doing
+[00:25:30.530 --> 00:25:31.810] differently, what works for you.
+[00:25:36.000 --> 00:25:37.800] Yeah, a little bit more context.
+[00:25:37.860 --> 00:25:39.660] Then why is this stuff working?
+[00:25:39.720 --> 00:25:43.980] So we are five.net teams, about 22 people.
+[00:25:44.980 --> 00:25:49.700] Yeah, mixed teams, Lutz and Tech Talk working together day to day
+[00:25:49.700 --> 00:25:51.980] basis on the same application.
+[00:25:52.040 --> 00:25:58.640] We have completely mixed experience at agentic engineering from not so
+[00:25:58.700 --> 00:26:06.200] much user to nearly somewhere at software factories already.
+[00:26:06.680 --> 00:26:09.500] And no, no surprise.
+[00:26:09.560 --> 00:26:14.780] We have a lot of systems in productions and they are not the newest ones.
+[00:26:15.200 --> 00:26:19.040] So a lot of brownfield.
+[00:26:19.040 --> 00:26:23.110] So we have a lot of projects.
+[00:26:23.170 --> 00:26:23.430] Good.
+[00:26:23.490 --> 00:26:31.440] If you have any questions in between, simply raise your hand or write in the chat and we
+[00:26:31.500 --> 00:26:34.260] will ask, answer them immediately.
+[00:26:34.320 --> 00:26:40.920] And somewhere has the microphone that also the screen, um, your question.
+[00:26:42.180 --> 00:26:44.920] Good little bit of history that you see what we already did.
+[00:26:45.360 --> 00:26:49.440] Uh, and then most part is what we are currently doing and what is the future.
+[00:26:50.040 --> 00:26:51.480] Um, I think probably.
+[00:26:51.580 --> 00:27:01.150] Cool as everyone, we started with Copilot in the IDE, um, some more, some less, everyone,
+[00:27:01.210 --> 00:27:07.510] everyone, every project, every person had their own setup and yeah, no sharing in between.
+[00:27:07.570 --> 00:27:10.930] Perhaps some, this is a cool prompt and this is a cool prompt.
+[00:27:11.740 --> 00:27:19.020] Um, then yeah, agents empty came or before that Copilot's instructions empty, finally
+[00:27:19.080 --> 00:27:21.800] one file per repo for every agent where we have.
+[00:27:21.860 --> 00:27:22.120] Good.
+[00:27:22.120 --> 00:27:29.740] I've put structure, but different conventions from us in there, how to build the stuff, how to test the applications,
+[00:27:30.460 --> 00:27:33.160] um, independent of agent and model.
+[00:27:33.520 --> 00:27:47.850] Um, that's, I would say somewhere in the model GPT five era, not five, five, not something before five, four.
+[00:27:48.510 --> 00:27:53.250] Um, so now they are better in always looking at the structure.
+[00:27:53.910 --> 00:28:05.700] And stuff, but at that time you needed the stuff and that, yeah, how we worked mostly in our ideas, visual studio, rider, one big solution agent in the chat window.
+[00:28:07.600 --> 00:28:08.240] Next step.
+[00:28:08.300 --> 00:28:25.490] I probably most of you, we started to add guardrails, the typical ones tests, more automated tests, more work in the CI pipelines, more in formatting, more in warnings, uh, with the tests we had made a
+[00:28:25.490 --> 00:28:26.450] very good bet.
+[00:28:27.290 --> 00:28:35.350] Um, we invested about one and a half years, uh, to bring in most of our applications, local deaf environments.
+[00:28:36.070 --> 00:28:39.010] Um, why is this for us important?
+[00:28:39.070 --> 00:28:43.630] Um, we have a very distributed and connected systems.
+[00:28:43.670 --> 00:28:46.750] We use rabbit and Q Kafka, Ms.
+[00:28:46.750 --> 00:28:55.750] SQL server, Mongo, DP, various external internal services, and to be able to start the stack of one application.
+[00:28:55.750 --> 00:28:55.790] Yeah.
+[00:28:55.810 --> 00:29:12.150] So these, all of these on your machine and run integration tests, there help a lot to work them with the eyes, with the agents that they could run the tests against the system immediately to see if it works for them or not.
+[00:29:13.420 --> 00:29:15.980] Um, and with the new behaviors.
+[00:29:16.560 --> 00:29:22.100] New tests are all quickly added CI pipelines.
+[00:29:22.140 --> 00:29:22.500] Yeah.
+[00:29:22.680 --> 00:29:27.260] Run also again, all the checks on every pull request, nothing usual.
+[00:29:27.260 --> 00:29:33.920] So what we did, what we started is also that the agent reads the results, fixes stuff in
+[00:29:33.920 --> 00:29:45.090] pipelines or waits until a Nougat package is finished to continue the work.
+[00:29:45.090 --> 00:29:52.420] Formatting standard, edit the config, .NET format, check by the agents before every push
+[00:29:52.420 --> 00:29:58.060] and getting rid of the discussions in the review of the style guide is correct or not.
+[00:29:58.060 --> 00:30:04.060] And then lasting warnings, yeah, some projects we could enable warning that the warnings
+[00:30:04.060 --> 00:30:11.760] are treated as errors, that's the new ones with the older ones, we'll have some yellow
+[00:30:11.760 --> 00:30:19.060] triangles there, but we work that when the agents doesn't add new warnings that he does
+[00:30:19.060 --> 00:30:24.100] because he sees a lot of similar code that produces warnings.
+[00:30:24.100 --> 00:30:28.420] So we work there that no new warnings are added or when they fail.
+[00:30:28.420 --> 00:30:31.980] Touch files that they are fixed.
+[00:30:31.980 --> 00:30:33.920] And with that, our next step was?
+[00:30:33.920 --> 00:30:40.620] Yeah, the next step was, as Andy mentioned, everybody started on their own, on their machine
+[00:30:40.620 --> 00:30:43.780] and then the skills arise.
+[00:30:43.780 --> 00:30:49.580] And some people were developing skills on the local machine, where some were doing them
+[00:30:49.580 --> 00:30:59.600] on some repository for their own, some doing them on some application repositories we were,
+[00:30:59.600 --> 00:31:05.220] and then people started to share the skills, to send them over, zip there, zip to this
+[00:31:05.220 --> 00:31:13.220] guy, send over only the skilled text via Teams, and other people applied them on their own.
+[00:31:13.220 --> 00:31:19.220] So that's the, we ended up in a state where there was a huge distribution of unversioned
+[00:31:19.220 --> 00:31:24.380] skills, different versions everywhere on every machine, nobody really knew what is now running
+[00:31:24.380 --> 00:31:30.120] good, what's running bad, if someone changed something, he has to somehow notify everyone.
+[00:31:30.120 --> 00:31:32.940] If he changed, then why?
+[00:31:32.940 --> 00:31:40.180] And that for the first distribution part we did, yeah, and sorry, that was the moment
+[00:31:40.180 --> 00:31:47.380] where everybody was then working via CLI with any type of agent or in VS Code.
+[00:31:47.380 --> 00:31:50.920] That was the time where we used the .NET integration for VS Code.
+[00:31:50.920 --> 00:31:56.760] Some used then the built-in agents or CLI stuff.
+[00:31:56.760 --> 00:31:58.960] And then what came next?
+[00:31:58.960 --> 00:32:00.220] We started to think about how?
+[00:32:00.220 --> 00:32:06.920] And we solved this problem with this lot of unversioned skill, and we came up with a marketplace.
+[00:32:06.920 --> 00:32:14.040] We used for this the GA skill, the GitHub skill command that's built in, because we
+[00:32:14.040 --> 00:32:18.940] had back then a lot of different agent harnesses in use.
+[00:32:18.940 --> 00:32:24.220] And this tool allows you to choose the right place for your skill files.
+[00:32:24.220 --> 00:32:29.960] It asks you what agent you're using, or it sometimes knows.
+[00:32:29.960 --> 00:32:38.110] And then it places the skill files in the right directory.
+[00:32:38.110 --> 00:32:43.010] To have a short look on what we did there, we have now a lot of skills there, maybe too
+[00:32:43.010 --> 00:32:45.570] much to even understand what it is.
+[00:32:45.570 --> 00:32:54.390] And we also added one skill there to show you what's exactly going on and how you can
+[00:32:54.390 --> 00:32:55.390] use these skills.
+[00:32:55.390 --> 00:32:57.630] I just can't run it locally.
+[00:32:57.630 --> 00:32:59.590] I can show you how it looks like.
+[00:32:59.590 --> 00:33:00.590] It then gives you a little bit of information.
+[00:33:00.590 --> 00:33:01.590] It gives you a little bit of information.
+[00:33:01.590 --> 00:33:02.590] It gives you a little bit of information.
+[00:33:02.590 --> 00:33:08.070] It gives you just a list of all the skills and asks you, so that's the Installer.
+[00:33:08.070 --> 00:33:12.830] If you're on the Installer, it gives you just a list of all the skills, and then it asks
+[00:33:12.830 --> 00:33:18.740] you at the next step what harness you're using and installs it.
+[00:33:18.740 --> 00:33:21.880] What did we gain of this?
+[00:33:21.880 --> 00:33:26.140] We started with developing skills like any kind of software.
+[00:33:26.140 --> 00:33:27.640] We had PRs.
+[00:33:27.640 --> 00:33:31.040] We started with reviewing them.
+[00:33:31.040 --> 00:33:32.720] We made it possible that everybody can...
+[00:33:32.720 --> 00:33:39.000] Everybody can share their solutions and what is not working for them, so not everybody
+[00:33:39.000 --> 00:33:42.080] has to fall into the same pitfalls.
+[00:33:42.080 --> 00:33:47.120] And for example, here, this is one very basic work start command that just checks out the
+[00:33:47.120 --> 00:33:48.880] right branch for you.
+[00:33:48.880 --> 00:33:52.780] And recently, we started with reverse work trees.
+[00:33:52.780 --> 00:33:58.100] And here was the PR from Andy where he said, okay, now, please, we have to update this
+[00:33:58.100 --> 00:34:00.720] command to also work with work trees.
+[00:34:00.720 --> 00:34:01.720] And this will then be working.
+[00:34:01.720 --> 00:34:02.720] Okay.
+[00:34:02.720 --> 00:34:06.340] This is working for everybody in the team.
+[00:34:06.340 --> 00:34:09.680] One thing we also came about was we have a lot of guidelines.
+[00:34:09.680 --> 00:34:13.320] We have ADRs for how we write stuff, how we use stuff.
+[00:34:13.320 --> 00:34:20.200] And then the idea was clearly obvious, we just added to our skill repository.
+[00:34:20.200 --> 00:34:23.580] One example for this, I can show you, it's our SQL develop skill.
+[00:34:23.580 --> 00:34:31.580] We have actually two RDRs regarding our SQL development at our team, and we have a lot
+[00:34:31.580 --> 00:34:32.740] of other guidelines.
+[00:34:32.740 --> 00:34:33.740] Okay.
+[00:34:33.740 --> 00:34:35.100] So we have a lot of guidelines and stuff like that.
+[00:34:35.100 --> 00:34:42.720] So therefore, we ended with a very big list of references.
+[00:34:42.720 --> 00:34:49.600] So you can just see all the markdown file that we need for regarding SQL development.
+[00:34:49.600 --> 00:34:56.080] And therefore, we came up with one SQL development skill that has a routing table within that,
+[00:34:56.080 --> 00:35:03.180] for example, asks, okay, do this guy now to use internet, DEPA, EF Core, what are we now
+[00:35:03.180 --> 00:35:03.620] talking about?
+[00:35:03.620 --> 00:35:09.690] And then it loads the corresponding information for the agents.
+[00:35:09.690 --> 00:35:12.570] I can here give you one example for this.
+[00:35:12.570 --> 00:35:16.050] We have Aspire setup, as Andy already mentioned.
+[00:35:16.050 --> 00:35:22.550] We use this for local development, and it's not that obvious how the agent can access
+[00:35:22.550 --> 00:35:23.550] this.
+[00:35:23.550 --> 00:35:27.070] And therefore, we created this reference file in our SQL development skill.
+[00:35:27.070 --> 00:35:33.250] So every time you write one SQL or once the agent write one SQL, he always gets this information.
+[00:35:33.250 --> 00:35:34.250] Okay.
+[00:35:34.250 --> 00:35:42.010] Local development, I know now how to try out this SQL, how to run it, and stuff like that.
+[00:35:42.010 --> 00:35:46.470] The next part was then, okay, now we had a look on, we had a repository with lots of
+[00:35:46.470 --> 00:35:52.590] skills there, unordered in one place, and now we had the possibility to have a closer
+[00:35:52.590 --> 00:35:59.490] look on our SDLC, and we started to ask, okay, what does our SDLC actually look like in times
+[00:35:59.490 --> 00:36:00.490] of AI?
+[00:36:00.490 --> 00:36:03.490] And how can the agent support us?
+[00:36:03.490 --> 00:36:05.230] Therefore, we took our...
+[00:36:05.230 --> 00:36:13.230] Current SDLC, it's a very high-level picture of it, and started placing along this SDLC
+[00:36:13.230 --> 00:36:17.810] our existing skills, and then we filled the gaps with some new skills.
+[00:36:17.810 --> 00:36:23.270] So as you've seen, the work start is here again, SQL develop as well.
+[00:36:23.270 --> 00:36:28.030] And one of the first skills we added there were the SCT create skill, where Andy will
+[00:36:28.030 --> 00:36:29.030] tell you more later.
+[00:36:29.030 --> 00:36:32.590] Yeah.
+[00:36:32.590 --> 00:36:36.790] And with that, we are there, we are currently using.
+[00:36:36.790 --> 00:36:46.610] So quick demo, what we are using is, I would say, a spec-driven development approach for
+[00:36:46.610 --> 00:36:55.030] that, and yeah, let's switch here.
+[00:36:55.030 --> 00:36:59.490] Little bit also stuff, so what you are seeing here, I hope you can read it.
+[00:36:59.490 --> 00:37:07.030] That's the one thing, but I can't switch to light mode, but I can perhaps make the font
+[00:37:07.030 --> 00:37:08.030] a little bit bigger.
+[00:37:08.030 --> 00:37:09.030] Okay.
+[00:37:09.030 --> 00:37:14.090] So we have three seats in the first rows available for people at the back.
+[00:37:14.090 --> 00:37:24.310] So what I show you is, so what you see is, this is in the terminal, and on my PI as agent
+[00:37:24.310 --> 00:37:30.830] interfaces to harness, what we are doing now is we implement the stories, and I looked
+[00:37:30.830 --> 00:37:35.280] for one, found one, we have there some changes to our log in.
+[00:37:35.280 --> 00:37:37.080] And what we do, we take our Jira.
+[00:37:37.080 --> 00:37:38.080] Okay.
+[00:37:38.080 --> 00:37:39.080] Yeah.
+[00:37:39.080 --> 00:37:47.960] So we have our Jira ID, and as Oliver already mentioned, there's this work start skill.
+[00:37:47.960 --> 00:37:55.200] And I always start them directly, give them only the Jira stuff, and press enter.
+[00:37:55.200 --> 00:37:58.180] And what this skill does, okay, this is our work start skill.
+[00:37:58.180 --> 00:38:05.320] It prepares the repository, where currently I am, so that I can start with the work.
+[00:38:05.320 --> 00:38:08.320] And this means, okay, let's switch to the branch.
+[00:38:08.320 --> 00:38:09.320] Okay.
+[00:38:09.320 --> 00:38:15.120] Let's update the main, get the latest main, and switch to a new branch with the appropriate
+[00:38:15.120 --> 00:38:16.820] name.
+[00:38:16.820 --> 00:38:27.890] And it has some guidance, some guardrails, but it checks before it can do this, and now
+[00:38:27.890 --> 00:38:31.910] it aborts because there is no upstream there.
+[00:38:31.910 --> 00:38:39.920] Yes, because I'm a work tree, and as you saw, the is still not merged, so that's
+[00:38:39.920 --> 00:38:40.920] not working.
+[00:38:40.920 --> 00:38:52.560] But their agents are persuasive, so I simply say continue anyways.
+[00:38:52.560 --> 00:39:03.240] What it does now, it should ignore that it has an upstream that's fixed in the pull request.
+[00:39:03.240 --> 00:39:04.340] Okay.
+[00:39:04.340 --> 00:39:05.340] Demo.
+[00:39:05.340 --> 00:39:22.760] I didn't press the demo codes.
+[00:39:22.760 --> 00:39:23.760] Okay.
+[00:39:23.760 --> 00:39:24.760] Okay.
+[00:39:24.760 --> 00:39:25.820] Okay.
+[00:39:25.820 --> 00:39:26.820] Just to give you a little bit of an idea.
+[00:39:26.820 --> 00:39:28.940] You have seen it with enough.
+[00:39:28.940 --> 00:39:30.970] So, we get stuff.
+[00:39:30.970 --> 00:39:33.970] What you see is that he already has some name.
+[00:39:33.970 --> 00:39:40.330] He gets some name, so somewhere in the past he should also...
+[00:39:40.330 --> 00:39:45.850] No, this time not.
+[00:39:45.850 --> 00:39:49.390] We have also a Jira read task.
+[00:39:49.390 --> 00:39:56.600] It looks in Jira, reads the stuff and then decides if it's a fix or not.
+[00:39:56.600 --> 00:40:01.430] Ah, yes.
+[00:40:01.430 --> 00:40:16.600] yeah that's the demo code uh now i'm branch so so now we are in the new branch and now
+[00:40:17.320 --> 00:40:23.480] um we we can use the next one so when we go go back we were now in the
+[00:40:24.200 --> 00:40:31.620] uh yeah work start planning it's we need to still move this one one further um
+[00:40:32.900 --> 00:40:42.950] now we have our std create skill std for spectrum development and also uh the ticket and
+[00:40:43.830 --> 00:40:51.090] uh what this does now it should now read jira good it's marked on so
+[00:40:52.290 --> 00:41:01.960] uh let's hope it does and um we we had a look we tried open spec if you know open spec um
+[00:41:02.520 --> 00:41:08.280] from there they have three files what's what's going on you have a spec spec markdown you have
+[00:41:08.280 --> 00:41:16.360] a design markdown and the tasks markdown um what open spec does is it generates all three files
+[00:41:16.360 --> 00:41:26.180] always on the always we go we use a more um one file after the other so we're working now only
+[00:41:26.180 --> 00:41:32.340] on the spec when we say okay the spec is approved we go to the next we work on the design that's
+[00:41:33.540 --> 00:41:38.980] uh we go to the task now it asks me okay if the specs i want to approve it
+[00:41:39.620 --> 00:41:48.550] um let's let's read them first so here now in visual studio and you have there the spec empty
+[00:41:49.840 --> 00:42:02.040] let's make them nice and um let's have a quick little alert duplicate entrance and dynatrace
+[00:42:02.040 --> 00:42:08.900] so that's the stuff it's for the two components disable console preserve logging out
+[00:42:08.980 --> 00:42:17.200] so production preserve other logging destinations for demo purposes i pretend now i read everything
+[00:42:18.600 --> 00:42:26.550] in real life you read the stuff um but i don't think that's that's now the best use of our time
+[00:42:27.400 --> 00:42:37.640] um the one thing what what i i saw is um i want ah we can do this but we have also become a stress
+[00:42:37.640 --> 00:42:39.560] test so there perhaps
+[00:42:40.680 --> 00:42:47.560] know the grill me skill it's it's a very popular skill that that checks your specs and asks you
+[00:42:47.560 --> 00:43:05.090] questions um let's let's do this let's see what questions we got we get so yeah so what if i
+[00:43:05.090 --> 00:43:12.290] asks it's it's it's here in in german because uh yeah somehow i wrote right always nowadays
+[00:43:12.290 --> 00:43:16.770] in german with with the agent the question is okay what is the scope of this the scope
+[00:43:18.020 --> 00:43:23.780] really the scope only the ticket the two components or should uh it be for all the
+[00:43:23.780 --> 00:43:32.340] applications so let's say yeah perhaps let's fix this in all of already um then some console calls
+[00:43:36.800 --> 00:43:38.160] yeah startup
+[00:43:43.800 --> 00:43:49.880] looks good again for demo purposes i pressed now quicker enter than i usually do but it's
+[00:43:49.880 --> 00:43:59.010] very boring looking at me when i read 10 minutes so and as we see it adjusts the
+[00:44:00.130 --> 00:44:07.110] the specs in the background and with the with the stuff which asks me again
+[00:44:08.200 --> 00:44:16.370] um we have also here the questions locked uh with with the answers we just had so we
+[00:44:16.370 --> 00:44:23.090] all the stuff what we're working with the agent is is preserved uh let's say okay we
+[00:44:24.480 --> 00:44:32.230] approve this and what is now so you see here is right for some reason it loads the c sharp
+[00:44:32.230 --> 00:44:40.390] developer so it's probably start reading the stuff uh the code to find on and now we are
+[00:44:40.390 --> 00:44:50.660] going in the design phase so um until this stuff does so first so what the files are
+[00:44:50.660 --> 00:44:55.780] generated we will check them in they are part of the source code that's they we don't throw them
+[00:44:56.980 --> 00:45:03.220] and again we we split it up that way so the specs is the what and why what do is
+[00:45:04.020 --> 00:45:11.490] what is changing why we are changing that stuff the design is how we do the change
+[00:45:12.500 --> 00:45:19.140] so what needs to be adjusted and then the last phase the tasks is the step-by-step guidance
+[00:45:19.700 --> 00:45:26.180] again for the agent but could also do it manually how to implement the design
+[00:45:32.420 --> 00:45:41.330] and and what we have here also that's not taking a little bit longer probably um
+[00:45:42.290 --> 00:45:50.920] is so what we noticed invites before the design phase when it started the sample it checks
+[00:45:52.160 --> 00:45:59.200] if the system are currently worked so it runs it runs now all the tests for all applications
+[00:45:59.200 --> 00:46:02.960] i should not entered all applications so that will never finish the test so so that's not finished
+[00:46:02.960 --> 00:46:11.040] finished today um but it checks to get a baseline it checks which tests uh are green if our green
+[00:46:11.040 --> 00:46:18.240] which are red that it knows after implementing if he broke something else so if you start with
+[00:46:18.240 --> 00:46:27.670] for some reasons with red tests um that it does know that what we also do is we we notice that
+[00:46:27.670 --> 00:46:34.470] uh if you don't explicitly tell sometimes the copilot which versions you're using his
+[00:46:34.470 --> 00:46:40.630] hallucinating apis left and right so we again putting because it doesn't read
+[00:46:41.350 --> 00:46:48.820] always the nugget the package reference from the series price so we have also in the design
+[00:46:49.780 --> 00:46:59.140] file all the packages that we are using there i i can yeah i prepared something so
+[00:46:59.140 --> 00:46:59.300] that you can see it in the design file all the packages that we are using there i i can i prepared something so that
+[00:46:59.300 --> 00:47:10.160] this is another feature that i'll show you more so this there's the design and it's too big and it's
+[00:47:14.210 --> 00:47:23.480] so this this is a design form from an existing uh already implemented uh change we have here
+[00:47:23.480 --> 00:47:33.350] the baseline of what how we build time limits how long it took um the results of the tests
+[00:47:33.350 --> 00:47:44.120] uh what we used we have here the targeted version of the packages um um version specific stuff
+[00:47:44.680 --> 00:47:52.120] that we all combine in this design file that for the next step when we do the tasks all
+[00:47:52.120 --> 00:48:00.480] the information is really really there and one thing is our markdown files are
+[00:48:00.480 --> 00:48:06.260] quite large at the moment and that's what we're working on um so you see
+[00:48:07.060 --> 00:48:13.460] all the files you looked into what's read it we have some architectural overview um
+[00:48:14.420 --> 00:48:20.260] already that's a very technical story that was about adding some new data table database tables
+[00:48:20.980 --> 00:48:27.940] uh for a feature so at least what new files will create the files were modified unchanged
+[00:48:28.740 --> 00:48:36.610] and and goes how data pass up too much at the moment we're working on that
+[00:48:37.490 --> 00:48:43.040] the test cases we added this too it's a new test case we added new test cases
+[00:48:43.040 --> 00:48:48.900] so we can add some um new test case to the test cases from different tables and then the project
+[00:48:48.900 --> 00:48:54.320] is now static like let's say for this one we're you know we're adding some stuff to it so we also
+[00:48:54.320 --> 00:49:03.030] are adding some new test cases it's a little bit too much but we're trying to reduce interfaces
+[00:49:03.030 --> 00:49:08.070] is for that that stuff it's it's uh a little bit too much also how classes would look like
+[00:49:08.630 --> 00:49:17.200] okay to reduce some tests that we don't need. I don't need to test a SQL server feature if it
+[00:49:17.200 --> 00:49:26.930] works but the agent wanted to do that and so on and probably still in baseline creation.
+[00:49:28.040 --> 00:49:36.040] And as we had before that's again a back and forth with the agent to adjust this
+[00:49:36.040 --> 00:49:43.720] this assign file. All in the agent you see we work on the don't often touch the markdown
+[00:49:43.720 --> 00:49:52.690] manually simply because we noticed if information is double or twice or three times in there
+[00:49:52.690 --> 00:49:59.250] we are bad to find all the equations and adjust all the data correctly. So we got to
+[00:49:59.890 --> 00:50:05.170] yeah we work with the agent to tell him what to change what to have different.
+[00:50:06.210 --> 00:50:06.370] And
+[00:50:06.370 --> 00:50:06.450] so I think that's it.
+[00:50:06.450 --> 00:50:18.480] Then after that is approved we go to the tasks and this is now no not copilot that's it's first
+[00:50:18.480 --> 00:50:30.370] and again for the agent some information how to run this task. What we did before is that was one
+[00:50:30.370 --> 00:50:38.850] point where we switched models so design and spec I usually did with a more powerful model like a
+[00:50:38.850 --> 00:50:50.200] the GPT-61-ZOOL and for then run and also creating the tasks for running the task I
+[00:50:50.200 --> 00:50:57.760] switched then to to LUNA 6oLUNA to implement it but I didn't need that powerful model.
+[00:51:00.280 --> 00:51:06.840] Now they changed the pricing and so for my use case and how many tokens I have I can work
+[00:51:06.840 --> 00:51:07.920] everything with 6oLUNA-ZOOL.
+[00:51:07.920 --> 00:51:10.120] So now I am in the actual task. I can use it and the process is good.
+[00:51:10.120 --> 00:51:13.690] Not everyone, people are doing more
+[00:51:13.690 --> 00:51:16.710] and then need to still switch models for that.
+[00:51:16.710 --> 00:51:18.770] But that was one of the points
+[00:51:18.770 --> 00:51:23.700] where we could switch our models.
+[00:51:23.700 --> 00:51:25.900] And yeah, PayPal is still running.
+[00:51:25.900 --> 00:51:28.740] And at the end for the tasks,
+[00:51:28.740 --> 00:51:32.080] lot of stuff until the tasks begins,
+[00:51:32.080 --> 00:51:35.480] what he's doing exactly, which files he's touching.
+[00:51:35.480 --> 00:51:38.100] And you have also check boxes
+[00:51:38.100 --> 00:51:42.580] where you can look what the agent is doing in between.
+[00:51:51.150 --> 00:51:53.990] Yeah.
+[00:51:55.330 --> 00:51:58.170] And with that, you saw it already.
+[00:51:58.170 --> 00:52:01.450] We are switching more and more to working
+[00:52:01.450 --> 00:52:05.530] in the CLI terminal and the Markdown editor.
+[00:52:05.530 --> 00:52:10.890] So for some, normally,
+[00:52:10.890 --> 00:52:14.090] because I did not open any C sharp file,
+[00:52:18.090 --> 00:52:19.590] a lot of sources here.
+[00:52:19.650 --> 00:52:24.170] And using their Visual Studio is Visual Studio code
+[00:52:24.170 --> 00:52:27.090] is mostly for me in this view,
+[00:52:27.090 --> 00:52:31.920] see the differences, what the agent did
+[00:52:31.920 --> 00:52:35.240] and where are they, here are the specs changes
+[00:52:35.240 --> 00:52:36.240] and working on them.
+[00:52:40.310 --> 00:52:46.020] Any questions, no one from the team, anything here?
+[00:52:46.020 --> 00:52:46.860] Good.
+[00:52:49.810 --> 00:52:51.970] Yeah, in CLI, Markdown editor more.
+[00:52:55.300 --> 00:52:56.240] That was so.
+[00:52:56.780 --> 00:52:59.650] We use this on single repos.
+[00:53:01.370 --> 00:53:04.470] What you saw was not working on a single repo.
+[00:53:04.470 --> 00:53:07.850] What we quickly noticed is,
+[00:53:08.910 --> 00:53:12.990] we need something to combine multiple repos from us.
+[00:53:12.990 --> 00:53:15.070] And we call them habitats.
+[00:53:18.570 --> 00:53:22.090] We noticed, so we don't have a mono repo for our stuff.
+[00:53:22.090 --> 00:53:25.490] So we have forever project a single repository.
+[00:53:25.490 --> 00:53:28.850] But our requirements you usually touch at least two,
+[00:53:28.850 --> 00:53:36.800] repos it's how it's set up and and stuff so making a change over repositors with
+[00:53:36.800 --> 00:53:42.210] an agent got two terminals two visual studios quite quite boring because
+[00:53:42.210 --> 00:53:50.260] they're not connected at all and with this habitats what we do is we get all
+[00:53:50.260 --> 00:54:04.700] the needed repos together so what you saw here is is a product habitat where
+[00:54:04.700 --> 00:54:10.740] we have all our product related applications in there there are kit
+[00:54:10.740 --> 00:54:18.990] sub modules with a special agents nd MD
+[00:54:19.190 --> 00:54:24.940] where rules is okay how this application
+[00:54:24.940 --> 00:54:33.640] sub-tools should handle and how this works and with that it was possible for us yeah to have
+[00:54:33.640 --> 00:54:39.790] and this in the habitat we have the specs so we're working on that level we have the specs it checks
+[00:54:39.790 --> 00:54:44.670] down there so the question is article input article export these are components in the sub
+[00:54:44.670 --> 00:54:50.670] module so there are sub modules there we have here the export and this is the this is the import and
+[00:54:50.670 --> 00:54:58.820] and the agent when it does implemented the stuff it does is in the sub modules and then opens PR
+[00:54:58.820 --> 00:55:10.820] for for these these ripples are individually and yeah that helped a lot because this switching
+[00:55:10.820 --> 00:55:22.820] between ripples is is is quite was quite cumbersome and what this also makes possible is is really
+[00:55:22.820 --> 00:55:23.360] really cool
+[00:55:23.420 --> 00:55:29.240] two stories I want to tell you here is analyzing issues where you're not very sure where they are
+[00:55:29.240 --> 00:55:39.380] and how to fix them so we had one uh performance problem so I had I have deadlock in some stored
+[00:55:39.380 --> 00:55:48.140] procedures um we are using dynatrace and pushing with open telemetry data there so I have spans
+[00:55:48.140 --> 00:55:53.840] traces there and what I did is okay I looked for a span where we had the deadlock
+[00:55:53.900 --> 00:56:01.260] and so I think okay I have their deadlock please please find the the cause for that
+[00:56:01.930 --> 00:56:08.410] and with the information we connect the dynatrace with the MCB server it looks okay that was the
+[00:56:08.410 --> 00:56:15.550] query then because we were in the habitat it was looking okay this is a stored procedure called by
+[00:56:15.550 --> 00:56:24.080] this application um how we set up is our database schema and all things in a separate triple
+[00:56:24.380 --> 00:56:29.610] so what I worked on with them okay we need to change the sort procedure how that works
+[00:56:31.070 --> 00:56:41.280] the procedure is changes are done in this repository with migration scripts but these
+[00:56:41.280 --> 00:56:48.260] adjustments needs adjustment on how the stored procedure is called that's where in this this
+[00:56:48.260 --> 00:56:56.300] report with that it was very easily to work with the agent in multiple repos to combine them and
+[00:56:56.980 --> 00:57:04.470] also one thing is that's that's a nougat package that we distributed for using in our local
+[00:57:04.470 --> 00:57:17.980] aspire setups so um with with all the information the agent could did it did two things scary
+[00:57:17.980 --> 00:57:24.340] automatically the one thing was um he he created an a pull request waited on the GitHub action
+[00:57:24.340 --> 00:57:28.540] where we built a nougat package waited until the nougat package was finished
+[00:57:30.240 --> 00:57:36.300] version and adjusted the source here to the new version and built this whole stuff
+[00:57:37.280 --> 00:57:44.930] or the other thing is it it's didn't do the nougat stuff it started the test there and
+[00:57:44.930 --> 00:57:50.630] manually executed the migration script um that the tests were then successful
+[00:57:52.360 --> 00:58:00.760] um yeah something scary these things are doing uh but with that it was very easy within I
+[00:58:00.820 --> 00:58:07.540] think within a day I was able to to change the the procedure it's called and all the stuff over
+[00:58:07.540 --> 00:58:17.330] over multiple uh repos were able to add additional tests for that um that the deadlock is really gone
+[00:58:17.330 --> 00:58:24.970] because that's only happened when there was a lot of load there and so made it very easily oh my pie
+[00:58:24.970 --> 00:58:35.470] is waiting for my input yeah okay saying everything uh was a mistake
+[00:58:36.130 --> 00:58:52.600] um uh uh yeah ah that no that was the performance of the the issue analysis was also um I
+[00:58:54.310 --> 00:59:01.650] um got an issue um I mixed something in the slides sorry in that case I got the
+[00:59:01.650 --> 00:59:07.980] normal issue that this API didn't work um and worked me I I knew okay there's something wrong
+[00:59:07.980 --> 00:59:10.680] with the queries there's something uh
+[00:59:10.860 --> 00:59:19.150] wrong with the queries uh worked with the agent and suddenly the agent asked me um there's a
+[00:59:19.150 --> 00:59:27.470] similar query in this other path should I change this also to the new new way of fearing to adjust
+[00:59:27.470 --> 00:59:37.550] the filtering or not and uh ah yes um could you catch that uh because that would save me a whole
+[00:59:40.110 --> 00:59:41.070] um running
+[00:59:42.210 --> 00:59:47.850] um finishing pull request review deploying testing testing phase because that part we
+[00:59:47.850 --> 00:59:58.240] don't have that many good tests yet um but that helps also um that very easily to adjust the
+[00:59:58.240 --> 01:00:10.560] stuff and also because this was an um let's say a missing missing requirement in the in the original
+[01:00:10.560 --> 01:00:14.040] requirement of the story where I implemented that I was able to
+[01:00:14.160 --> 01:00:23.890] adjust also the specs and so uh to fill this uh yeah hold on on on requirements
+[01:00:26.320 --> 01:00:38.560] yeah um the habitat I think yeah demo I I showed you it's it's um it's a git module
+[01:00:39.160 --> 01:00:46.420] you told me with sub modules there um what's interesting is what I learned is there's an option
+[01:00:47.680 --> 01:00:57.140] I'd submit one of it I collect the性 ótik project components that I showed you and then there
+[01:00:57.880 --> 01:01:02.820] um in order to unsрок this the mod and basically you can do without the the feature everything
+[01:01:03.300 --> 01:01:12.800] can be used uh yeah but you have to you can do a lot of universally accepted looking if you have
+[01:01:13.220 --> 01:01:18.220] the 1967 transform and you cannot do anything else for now um yeah I'd like to thank betty
+[01:01:18.220 --> 01:01:19.440] andرик here just because she gave something to us for this in the modальнойjo försö clinician
+[01:01:19.440 --> 01:01:24.720] you a little bit about what is coming for us what we are working currently and will hopefully be
+[01:01:24.720 --> 01:01:37.600] available soon um yeah so when we worked with that um we heavily relied and andy showed us also what
+[01:01:37.600 --> 01:01:44.500] the problem with it we heavily relied on written markdown files um and please the agent to behave
+[01:01:44.500 --> 01:01:49.860] like we want it to do and if you say it often enough please don't do it as i say please do
+[01:01:49.860 --> 01:01:57.380] it otherwise then it sometimes ignores you always also get problems with compaction where then
+[01:01:57.380 --> 01:02:08.080] agents tend to just lose some instructions you gave them earlier and therefore we started with
+[01:02:08.080 --> 01:02:20.530] creating a harness at our for our teams the first thing we decided there is we we will only support
+[01:02:21.170 --> 01:02:28.370] um agent harness at the moment so we we switched to uh my pi for everybody because um one of the
+[01:02:28.370 --> 01:02:34.540] major things we want to implement in this harness are our guardrails and the guardrails should be
+[01:02:34.540 --> 01:02:40.380] there not as written markdown files they should be there as um executable code as real um
+[01:02:41.420 --> 01:02:44.940] code that is just checking what the agent really does and this
+[01:02:45.820 --> 01:02:51.180] is distributed as hooks if you know maybe and these hooks depend heavily on the implementation
+[01:02:51.260 --> 01:02:56.860] and cloud code and omapy and so on and open code have very different plug-in structure in hook
+[01:02:56.860 --> 01:03:05.260] structure and therefore it's hard to maintain a lot of um harnesses um as andy mentioned we are
+[01:03:05.260 --> 01:03:12.220] not yet there in rolling out all this we are have our first test there and we also started
+[01:03:12.220 --> 01:03:21.870] to implement our new sdlc process with which heavily reduced markdown class and as i mentioned
+[01:03:22.350 --> 01:03:28.510] why we use umapy i will show you here one of the things we had in our teams is that that was the
+[01:03:28.510 --> 01:03:35.870] time where multiple times a week a new model came out uh everybody had to switch around we sent
+[01:03:35.870 --> 01:03:44.690] around all my pi configs for everybody um and and uh and that was the that was the decision we said
+[01:03:44.690 --> 01:03:49.410] okay now we will distribute all these configurations and for example as you can see here
+[01:03:49.410 --> 01:03:52.770] we have uh model roles as defined models for everybody
+[01:03:53.570 --> 01:03:59.810] so predefined that we can distribute these model configurations and some other configurations best
+[01:03:59.810 --> 01:04:06.770] practices we we have with our my pi setup as part of the harness um and the next part
+[01:04:08.270 --> 01:04:14.590] i won't i won't show it to you now uh it's it's it's just uh these these um typescript
+[01:04:14.590 --> 01:04:23.250] um plugins you can write for the for the for my pi it's nothing no no no no code we want to see um
+[01:04:23.570 --> 01:04:30.530] it's actually these hooks are really into each um lm call into each tool call whenever the agent
+[01:04:30.530 --> 01:04:38.050] tries to do something you can hook into you can prevent it you can alter it you can force the the
+[01:04:38.050 --> 01:04:48.100] the agent to ask the user for confirmation um what we changed then we also um rolled out um as you
+[01:04:48.100 --> 01:04:54.900] have seen on the herder it's a terminal multiplexer where you can have multiple um multiple projects to
+[01:04:55.140 --> 01:05:01.540] work on and multiple work trees you work on and with which we are going we are at the moment
+[01:05:01.540 --> 01:05:10.660] switching everybody to omapy um one example i want to show you is um what we implemented already um
+[01:05:11.620 --> 01:05:16.020] on our dev branch but it's not rolled out so i cannot show it live
+[01:05:16.820 --> 01:05:24.980] it's a gallery regarding sql um handling so we have as a already showed our local aspire setup
+[01:05:25.300 --> 01:05:29.540] we heavily rely on agents doing sql commands against our local environment
+[01:05:30.100 --> 01:05:36.340] so we don't want to prohibit any agent in doing and doing any sql stuff so that's completely fine
+[01:05:36.340 --> 01:05:41.140] for us but it's not cool that when the agent goes to the product of database and executes
+[01:05:41.140 --> 01:05:47.440] some random statements there it might also be not get good on the test on the qa environment
+[01:05:47.440 --> 01:05:55.440] so therefore we came up with uh some written code in the on my pi plugin we wrote uh that
+[01:05:55.840 --> 01:06:00.800] enforces the the harness itself so not not instructing the agent to ask you but the
+[01:06:00.800 --> 01:06:08.720] system around the oh my pi application is forced to ask the user for confirmation when accessing
+[01:06:08.720 --> 01:06:14.320] databases for example we had rules where localhost is fine a developer system is fine
+[01:06:14.320 --> 01:06:20.320] on testing systems we only prohibit um inserts updates so there's active destructive commands
+[01:06:20.320 --> 01:06:24.320] and so on and on product development we also prohibit read access
+[01:06:25.520 --> 01:06:31.600] to any of the data that's available so that's what the the user sees when the agent wants to
+[01:06:31.600 --> 01:06:39.040] somehow execute a command this can be an sql with sqlcmd this can be a script file that has sql
+[01:06:39.040 --> 01:06:45.440] inside this can be uh some file loading another file that has some scripts in it and so on i think
+[01:06:45.440 --> 01:06:52.210] we have about five levels now um that are checked and as you can see here for example
+[01:06:52.210 --> 01:06:57.940] There is the possibility of having no dialogue at all, so if you go into localhost, everything is fine.
+[01:06:57.940 --> 01:07:08.940] If you are going to insert for a test system, for example, then the user gets asked, and if the user says yes, everything is fine.
+[01:07:08.940 --> 01:07:13.940] But if the user says no, the agent has no chance on anyhow getting around this.
+[01:07:13.940 --> 01:07:32.550] Yes, and that's the main reason why we start with our own harness, so we can really enforce our guardrails on a programmatic level and don't have to rely on any agent maybe trying to come around this guide we gave him.
+[01:07:32.550 --> 01:07:40.160] Yeah, and one additional guardrail is the first idea.
+[01:07:40.160 --> 01:07:46.640] What you saw quickly now is our history, and perhaps you noticed it.
+[01:07:46.640 --> 01:07:49.960] What we, and we didn't.
+[01:07:49.960 --> 01:07:59.960] We noticed this only two, three weeks before for this talk, is we keep running this loop.
+[01:07:59.960 --> 01:08:16.020] So we start with something in a LLM copilot with Markdown files, like the std create process, like please don't execute, please don't drop the production database in Markdown files.
+[01:08:16.020 --> 01:08:20.410] And then try to get it to a node.
+[01:08:20.410 --> 01:08:43.410] And then we run it in a more deterministic way, like the guardrails for the SQL statements, like I did not show you that we have a new std command that's also implemented in OMAPI that also reduces, that already reduces some of the Markdown and makes it differently, and also generates more deterministically.
+[01:08:43.410 --> 01:08:46.410] And then we go to the next problem.
+[01:08:46.410 --> 01:08:49.410] So the loop was agent is empty, guardrails.
+[01:08:50.410 --> 01:09:02.400] So inside, we have, we have this loop and I'm very looking for what, what next will come out of this loop.
+[01:09:02.400 --> 01:09:06.620] It's always very interesting to see.
+[01:09:06.620 --> 01:09:08.620] What else?
+[01:09:08.620 --> 01:09:16.720] What we are currently testing, it's another kind of loop, is, we call it a slow loop.
+[01:09:16.720 --> 01:09:21.040] That's something, small things that run regularly.
+[01:09:21.040 --> 01:09:22.040] So what does it actually look like?
+[01:09:22.040 --> 01:09:28.680] So as I said before, we have legacy stuff, we have solutions with a lot of warnings,
+[01:09:28.680 --> 01:09:30.040] we want to get rid of them.
+[01:09:30.040 --> 01:09:38.620] So what we are currently working on, experimenting, is creating pull requests, one each day that
+[01:09:38.620 --> 01:09:46.010] fixes five, six warnings, maximum ten files, and pushes it.
+[01:09:46.010 --> 01:09:52.650] So it fixes some warnings, is a very small pull request to quickly review by the rest
+[01:09:52.650 --> 01:09:56.800] of the teams, and doing this every day.
+[01:09:56.800 --> 01:10:02.120] Every day there is a new pull request there with some small fixes to get the warnings
+[01:10:02.120 --> 01:10:03.120] down.
+[01:10:03.120 --> 01:10:07.500] Because, yeah, you could fix all the warnings in one go, but you have done a pull request
+[01:10:07.500 --> 01:10:12.970] that is a thousand files long, and nobody's reviewing that.
+[01:10:12.970 --> 01:10:23.320] And yeah, but trying this in a slow loop, in a steady pace to improve the code quality,
+[01:10:23.320 --> 01:10:23.440] is very important.
+[01:10:23.480 --> 01:10:29.660] This is one thing, currently all manually, one thing is the work trees are a really nice
+[01:10:29.660 --> 01:10:30.660] feature.
+[01:10:30.660 --> 01:10:41.120] When I switch here back to Herder, you see I have there four work trees open.
+[01:10:41.120 --> 01:10:50.020] One is a feature work, one is a .NET 10 migration, one is the slow loop experiment, and then
+[01:10:50.020 --> 01:10:52.800] now for the demo of the work trees.
+[01:10:52.800 --> 01:10:53.800] And, yeah.
+[01:10:53.800 --> 01:11:03.100] And as the agents need time, switching between these work trees is quite easily and handy.
+[01:11:03.100 --> 01:11:10.200] So I work 15 minutes, 20 minutes, with the agent on the one time, or half an hour, I
+[01:11:10.200 --> 01:11:12.460] go through the whole spec phase.
+[01:11:12.460 --> 01:11:18.690] Implementing it, it's the point for me, okay, that runs now, half an hour, hour, depends
+[01:11:18.690 --> 01:11:19.790] on the feature.
+[01:11:19.790 --> 01:11:23.490] I can switch to a different work tree and continue to do the other work.
+[01:11:23.490 --> 01:11:23.690] Yeah.
+[01:11:23.690 --> 01:11:23.790] Yeah.
+[01:11:23.790 --> 01:11:23.890] Yeah.
+[01:11:23.890 --> 01:11:23.930] Yeah.
+[01:11:23.930 --> 01:11:23.990] Yeah.
+[01:11:23.990 --> 01:11:24.030] Yeah.
+[01:11:24.030 --> 01:11:24.050] Yeah.
+[01:11:24.050 --> 01:11:24.090] Yeah.
+[01:11:24.090 --> 01:11:24.130] Yeah.
+[01:11:24.310 --> 01:11:30.770] And that's all, again, from the habitat, the work trees, so I can continue from there.
+[01:11:31.510 --> 01:11:41.940] Or, ah, I notice I want to improve the task, make quick work tree, work on that, continue
+[01:11:41.940 --> 01:11:42.280] there.
+[01:11:44.930 --> 01:11:45.650] And, yeah.
+[01:11:46.150 --> 01:11:52.570] And with that, that's what we wanted to show you a little bit in the future, what we're
+[01:11:52.570 --> 01:11:53.270] currently there.
+[01:11:54.890 --> 01:11:56.030] Thanks for listening.
+[01:11:56.030 --> 01:11:56.130] Thanks for listening.
+[01:11:56.930 --> 01:11:59.970] Also, thanks for, for, for the stream.
+[01:12:01.510 --> 01:12:04.910] Which question may we answer for you?
+[01:12:07.550 --> 01:12:13.480] There is one, one moment, Raul is coming, approaching.
+[01:12:16.120 --> 01:12:20.540] How do you estimate, how far are you from the fully automated development cycle?
+[01:12:20.880 --> 01:12:25.480] So, like, sending a Jira ticket, that's it, not answering any questions, not checking
+[01:12:25.480 --> 01:12:26.360] the MD files?
+[01:12:27.960 --> 01:12:32.640] Um, we have different options.
+[01:12:32.660 --> 01:12:35.160] We have different opinions on that.
+[01:12:35.160 --> 01:12:40.720] Um, so, what, I think, what you're talking about is, is, is, is, is, a softer factory.
+[01:12:40.720 --> 01:12:49.760] And for me, and, and for us, there, so, for me, there are, are two kinds of, they are
+[01:12:49.760 --> 01:12:54.940] the dark factories, where everything runs local, runs completely autonomous, and you
+[01:12:54.940 --> 01:12:56.820] don't look at anything.
+[01:12:56.820 --> 01:13:00.100] And there are lights on factories.
+[01:13:00.100 --> 01:13:03.750] Um, I don't like the dark factories.
+[01:13:03.750 --> 01:13:04.690] I want the lights on factories.
+[01:13:04.690 --> 01:13:04.810] Uh.
+[01:13:04.810 --> 01:13:12.610] factories that where I still look at the code and process I'm personally not there yet to see think
+[01:13:12.610 --> 01:13:22.560] that over a long time two three years a big project can can can work in a dark factor I my opinion I
+[01:13:22.560 --> 01:13:35.260] see there's some head shaking I think you're also different I don't know yet as mentioned we are
+[01:13:35.260 --> 01:13:44.920] also quite mixed team with with the level let's see it's more infrastructure and other settings
+[01:13:44.920 --> 01:13:57.920] and we still have two problems the requirement should be somehow with them from my point of view
+[01:13:57.920 --> 01:14:05.080] so what what is the big difference from this factory you're thinking about because what we
+[01:14:05.080 --> 01:14:06.680] thought about where we where where
+[01:14:06.700 --> 01:14:12.220] are our gates where the human has to somehow interact with it yeah and when it comes to this
+[01:14:12.220 --> 01:14:16.600] is one gate we identified was at the specs as you have seen with Andy where we work together
+[01:14:16.600 --> 01:14:23.620] with an agent or at least have to somehow approve them and another gate we we have at the moment is
+[01:14:23.620 --> 01:14:30.700] the review phase where is and on one hand we have reviewed the code the agents wrote or have some
+[01:14:30.700 --> 01:14:36.340] kind of evidence that the agent generates for example some some play but reports or whatever
+[01:14:36.700 --> 01:14:41.260] you can say okay this looks fine even though I don't have pretty code at all um so speaking of
+[01:14:41.260 --> 01:14:48.340] these two gates we have now at the moment I don't think there is much of a difference to a lights on
+[01:14:48.340 --> 01:14:53.020] Factory at the moment because the only thing that you have then is running it somewhere else and not
+[01:14:53.020 --> 01:15:00.220] on your machine anymore and the decision what task to work on today is uh maybe can then be made by
+[01:15:00.220 --> 01:15:05.500] a machine and not by human who says okay let's start with this task at all but actually most of
+[01:15:05.500 --> 01:15:06.520] the implementation phases
+[01:15:06.700 --> 01:15:14.200] really yeah full autonomous and you don't have to watch the agent and how it called codes you
+[01:15:14.200 --> 01:15:21.900] just check the results afterwards so I don't think like we are that far away from it uh one or two or
+[01:15:21.900 --> 01:15:28.440] two things on collecting evidence for the review be sure that you can trust on on that the code
+[01:15:28.440 --> 01:15:36.100] the agent wrote is fine for us and fits our needs but uh it's just uh I think we're thinking of
+[01:15:36.100 --> 01:15:36.880] months and not years
+[01:15:40.220 --> 01:15:46.280] the other thing it's it's the one is the technical possible and the other thing is is the environment
+[01:15:46.280 --> 01:15:55.930] in the environment around it's it's possible to run subs with the summer answer okay so one
+[01:15:55.930 --> 01:16:03.270] additional question here nothing on stream yet it's a quite well-defined pipeline and even maybe
+[01:16:03.270 --> 01:16:12.150] a framework uh did you encounter any resistance in the team when you introduce it how many
+[01:16:12.750 --> 01:16:24.340] people uh you really use it in their daily work so I the how many did so um I asked the questions
+[01:16:24.340 --> 01:16:34.910] uh three hours ago um we were about fifty percent were using fifty percent uh of of using it um so
+[01:16:34.910 --> 01:16:45.740] we were around of ten people and um four or five were using it for not um was more that they had not
+[01:16:45.860 --> 01:16:56.580] had the opportunity to use it um what we we got they all they are using were quite happy because
+[01:16:56.580 --> 01:17:06.400] it's an exciting different way to work on solving solutions um the one thing what we got if you yeah
+[01:17:06.400 --> 01:17:18.800] the markdown files are are big yes we know that we are working on that um that that was so I it it
+[01:17:20.430 --> 01:17:29.980] I think I would say for that people that using it open different ways to to work from for me uh it
+[01:17:29.980 --> 01:17:37.690] it it works not only yeah I was never that productive in the last three weeks than in the
+[01:17:37.690 --> 01:17:48.100] last nine months because I I had some focus time worked on that stuff and then let it run and I did
+[01:17:51.520 --> 01:17:58.220] that was finished with the other one I could switch back look at the results work again with that
+[01:17:59.480 --> 01:18:08.000] um it made more time for me available and and that's that's interesting because you can do them
+[01:18:09.280 --> 01:18:17.440] more interesting stuff than than code copying one database table to another from one database
+[01:18:17.440 --> 01:18:22.600] to another database in in in the case um do you want to add
+[01:18:22.900 --> 01:18:37.100] to that no yeah so um but we are also that the group of people we have here um we are all uh
+[01:18:37.100 --> 01:18:47.010] yeah looking forward work in different ways or with with with AI with the agents so some people
+[01:18:47.010 --> 01:18:54.630] that don't use the process what they're using is they're using plan mode uh for that it's simply
+[01:18:54.630 --> 01:18:56.450] yeah smaller version not
+[01:18:56.610 --> 01:19:03.450] more persistent than that uh and somewhere more bug fixing more smaller bug fixing what they
+[01:19:03.450 --> 01:19:11.950] where they think that's too big for that um so yeah most of them was did not not yet had the
+[01:19:11.950 --> 01:19:29.500] chance to use it um wait wait well the question probably you can do the same uh just using let's
+[01:19:29.500 --> 01:19:34.300] say uh code code or copilot yeah uh maybe using
+[01:19:34.480 --> 01:19:44.690] and without uh spec driven development so which benefits uh for example do you
+[01:19:45.590 --> 01:19:57.000] uh store this uh specification as artifacts in your uh repository for future let's say
+[01:19:57.000 --> 01:20:07.130] investigation documentation uh and the second question uh is it like a rule in your team or it's
+[01:20:08.990 --> 01:20:16.880] like a rule in your team um so the second question is easier to answer for the answer at the moment
+[01:20:16.880 --> 01:20:28.230] it's it's completely up to everybody to use the stuff um as i said uh a lot of people did not have
+[01:20:28.230 --> 01:20:35.010] to have the chance but looking forward to use it and simply had not yet the chance uh for that um
+[01:20:35.010 --> 01:20:40.760] we'd never and we don't thought yet that we need to make a rule on it but
+[01:20:42.320 --> 01:20:48.560] it helps like okay it's not the std create but the other skills like the work starts
+[01:20:48.560 --> 01:20:55.220] that's that's the easiest thing what nearly everybody can can use for for having a clean
+[01:20:55.220 --> 01:21:11.240] start first question so the persisting of the spec is also an experiment so what I have my
+[01:21:11.240 --> 01:21:18.180] issue for me user stories what I have the problem is after years of working on a software to know
+[01:21:18.180 --> 01:21:27.860] how it's behaving user stories for for me a change of the system so feature is changed six times I
+[01:21:27.860 --> 01:21:35.770] need to read six user stories to release to to have a an image how the feature should work that's
+[01:21:35.770 --> 01:21:42.490] boring and cumbersome and nobody writes the features
+[01:21:42.550 --> 01:21:52.280] and I updates the feature description after user story and with this at least with the
+[01:21:52.280 --> 01:22:05.960] with the specs file my my hope is that over time they they they they display this how the
+[01:22:05.960 --> 01:22:13.880] whole feature is it's not this this the specs when we look up on the naming they
+[01:22:13.880 --> 01:22:14.120] are
+[01:22:14.120 --> 01:22:23.330] they are named after features so and I had this in the three weeks that I did fixes for something
+[01:22:23.330 --> 01:22:28.810] I implemented the spectrum that was not then a new spec there that was an
+[01:22:28.810 --> 01:22:33.590] amendment to the first markup so there were changes in existing markdown files
+[01:22:33.590 --> 01:22:44.740] and with that I built up how the system is behaving currently and my hope is over time I
+[01:22:44.740 --> 01:22:54.610] guess so a much more better description what how the system should behave what I can use on a long
+[01:22:54.610 --> 01:23:05.520] time that's the experiment I hope this will that's that's the best thing I saw yet to finally fulfill
+[01:23:05.520 --> 01:23:15.080] my wish to have feature descriptions after six or seven changes I think the question is it goes more
+[01:23:15.800 --> 01:23:28.440] on why we use specs at all and not just ask an agent to do stuff for it i found this spectrum
+[01:23:28.440 --> 01:23:33.720] development quite useful especially for legacy system and for newcomers and for newcomers and
+[01:23:33.720 --> 01:23:43.160] legacy systems and it's like keep your keep your development in a track and in a like more
+[01:23:43.160 --> 01:23:51.080] structural and i vote for it's like for routine actually when when you have quite complicated and
+[01:23:52.280 --> 01:24:03.270] kind of legacy brownfield project so yeah yeah um we we still we we used it also in greenfield
+[01:24:03.270 --> 01:24:09.430] you used it for them so it works works that's the best way when you have all the specs that were
+[01:24:11.140 --> 01:24:20.060] all the histories awesome you're welcome so one question is in the back ah they're also there one
+[01:24:20.620 --> 01:24:24.140] sorry yes thanks for sharing your learnings
+[01:24:24.140 --> 01:24:24.540] i think
+[01:24:24.540 --> 01:24:29.100] question regarding the the hooks the guard rails you presented before because
+[01:24:29.100 --> 01:24:35.900] i mean what we learned is that they become it's their own software project rather soon yeah and
+[01:24:35.900 --> 01:24:41.460] it's quite challenging to maintain them yeah so what's your experience with that so how are you
+[01:24:41.460 --> 01:24:47.300] testing them how are you bringing them to to the people so how much time do you invest into this
+[01:24:47.300 --> 01:24:54.900] hooks or guard rails repository actually we didn't release it uh now as i told you it's just uh the
+[01:24:54.900 --> 01:25:01.620] the first test around so we don't have that much people um using them at the moment so yeah but
+[01:25:01.620 --> 01:25:09.220] i'm sure i expect a lot of negative feedback at the start with why are you blocking me at my work
+[01:25:12.600 --> 01:25:18.680] as andy mentioned if you start using our approach you have then
+[01:25:19.910 --> 01:25:25.030] time between you start the implementation and you have to review it and i think that's the
+[01:25:26.150 --> 01:25:32.680] very well spent time then to work on this on this harness we are talking about and
+[01:25:34.900 --> 01:25:41.060] one one thing we already found is when we started encoding the sed process and that's our current
+[01:25:41.060 --> 01:25:47.140] biggest project where we try to have a deterministic way of of of what we have seen
+[01:25:47.140 --> 01:25:53.940] today the specs and stuff like that uh it's getting challenging very very fast because
+[01:25:53.940 --> 01:25:56.580] you have a lot of unknown um
+[01:25:58.540 --> 01:26:06.460] a lot of unknown um users out there so when your user base grows you get a lot of different people
+[01:26:06.460 --> 01:26:12.060] doing different stuff and we're working with with markdown files and an agent they come around it
+[01:26:12.060 --> 01:26:17.180] very quickly when it starts getting encoded into code they can come around so they come to you and
+[01:26:17.740 --> 01:26:26.070] tell you hey it's not working for me at the moment uh for for distribution what we are using there
+[01:26:26.070 --> 01:26:26.630] is uh
+[01:26:27.990 --> 01:26:29.110] uh dotnet
+[01:26:29.350 --> 01:26:45.670] yeah yeah at least it was at some time a dotnet tool um who what what is this stuff and
+[01:26:45.670 --> 01:26:56.010] initialized everything so yeah and yeah it's it's it's a small library it's it's it's it's the same
+[01:26:56.730 --> 01:27:02.010] and you need to version it you need to roll out it you need to test it it's yes
+[01:27:07.480 --> 01:27:07.720] exactly
+[01:27:15.450 --> 01:27:19.930] so
+[01:27:20.490 --> 01:27:23.610] yeah
+[01:27:31.610 --> 01:27:35.110] thank you for the presentation
+[01:27:35.110 --> 01:27:35.990] it's a
+[01:27:35.990 --> 01:27:38.150] similar story like this is the natural progression the way we go with the agents a couple of things that i have found useful is with the so many markdown files i don't like visual studio codes interface like you open and
+[01:27:38.150 --> 01:27:43.610] the same link folders in the obsidian world so markdown file still remains in
+[01:27:43.610 --> 01:27:52.470] there in this case if we instruct our agents to have proper hashtags or proper
+[01:27:52.470 --> 01:27:58.010] tags in the markdown files then in obsidian we get nice graph saying that
+[01:27:58.010 --> 01:28:02.450] if we touch this little story how many story other it touches which user and
+[01:28:02.450 --> 01:28:10.780] things I like that interface it again it works for me just sharing it second
+[01:28:10.780 --> 01:28:21.060] thing is with the harness I mean like you are OMP the PI harness you are
+[01:28:21.060 --> 01:28:26.820] distributing but not everybody is on board I had similar case what worked is
+[01:28:26.820 --> 01:28:33.060] like some deterministic deterministic things that should always be like
+[01:28:33.060 --> 01:28:39.920] some files should always have this or limits and other things I tried to put
+[01:28:39.920 --> 01:28:45.560] it in a pre-commit hook of the gate so no no matter what do you use there are
+[01:28:45.560 --> 01:28:55.600] scripts that run and that ensure it what like can you what interests me is like
+[01:28:55.600 --> 01:29:01.320] the big markdown files generated by agent is a problem everywhere can you
+[01:29:01.320 --> 01:29:05.060] share some thoughts like what you are trying how to
+[01:29:05.080 --> 01:29:13.710] to shorten it and still not lose the agents effectiveness that's that's what
+[01:29:13.710 --> 01:29:18.910] the part of boyan was not here today unfortunately I will try so actually
+[01:29:18.910 --> 01:29:26.150] that that's the future future stuff so actually that the way the way we we
+[01:29:26.150 --> 01:29:33.710] started now was mainly mainly encoding our specs and the design and stuff like
+[01:29:33.710 --> 01:29:35.670] that all everything into a chase of us
+[01:29:35.910 --> 01:29:40.590] where you can reference between the specs and the design of the tasks and
+[01:29:40.590 --> 01:29:44.730] you always have to reference for for what's back to working on and so we have
+[01:29:44.730 --> 01:29:51.690] a an agentic only representation of us and then for a human readable we we we
+[01:29:51.690 --> 01:29:55.770] render out of this chase the file so that the mystic renderings and no agent
+[01:29:55.770 --> 01:29:59.910] is told to just show me how it looks like so it's mystic rendering of these
+[01:29:59.910 --> 01:30:05.550] Jason into an HTML file but you then can explore the specs and in the best way
+[01:30:05.910 --> 01:30:11.190] somehow also have the possibility to to have different flight levels of of your
+[01:30:11.190 --> 01:30:16.110] of your specs because Andy showed us a very very slow a very small spec today
+[01:30:16.110 --> 01:30:20.190] but we have often specs working in three four five repositories changing a lot of
+[01:30:20.190 --> 01:30:25.090] stuff and when you can have an overview okay what okay what what what artifacts
+[01:30:25.090 --> 01:30:28.530] I'm working on what what is really changing there and then let's let's dig
+[01:30:28.530 --> 01:30:33.570] into one of them and get to the design that's really helpful so HTML is a user
+[01:30:33.570 --> 01:30:35.310] interface assessing the way to go
+[01:30:35.970 --> 01:30:42.390] yeah and with that we can then have go more in SVGs more graphics more
+[01:30:42.390 --> 01:30:51.810] diagrams what is Smith normal markdown not not possible so that's one way we
+[01:30:51.810 --> 01:31:03.540] are experimenting in the future and tips I like the obsidian idea a lot of teams
+[01:31:03.540 --> 01:31:08.220] are using it there okay I'm using it for my my
+[01:31:08.340 --> 01:31:17.370] knowledge work but not yet on on sources so one there's one question
+[01:31:18.590 --> 01:31:24.890] um let's let's let's see what's happened first the pizza is here or we run out of fashion
+[01:31:24.890 --> 01:31:27.840] how do you manage token usage and cost
+[01:31:27.840 --> 01:31:39.210] um yeah um yeah that's that's that's that's a challenge um
+[01:31:41.050 --> 01:31:43.270] um one thing is
+[01:31:43.330 --> 01:31:48.850] um of course what I showed you the harness and the forest the first thing was that we distribute the
+[01:31:48.850 --> 01:31:59.710] the let's say best model selection from our side for different use cases and uh as I told you it
+[01:31:59.710 --> 01:32:07.030] was the time when every day a new model came out so that not everybody has to try out what model
+[01:32:07.030 --> 01:32:13.330] to use for what action therefore we we started with having one um model selection to to work on
+[01:32:13.750 --> 01:32:19.570] and so on and so on only one of us has to try out and then we are selecting the right model for
+[01:32:19.570 --> 01:32:28.210] everybody um which also enables um people that are not that um much into working with agents they
+[01:32:28.210 --> 01:32:34.090] mostly tend to use to use the big model for everything uh of course there are very good
+[01:32:34.090 --> 01:32:42.250] reasons to use opus 55 for things but uh to think about what what um phase of the STD process needs
+[01:32:42.250 --> 01:32:43.330] what model is of course
+[01:32:43.750 --> 01:32:49.270] um uh one thing you can share with your harness and that's what you try to do uh just distribute
+[01:32:49.270 --> 01:32:59.060] this knowledge about around the team so everybody gets a lower top usage for yeah that's that's the
+[01:32:59.060 --> 01:33:05.240] one one thing that we're hoping that we have the most impact to better guide uh the people in our
+[01:33:05.240 --> 01:33:15.020] teams to use the appropriate model and and then there is um what we are doing together with loads
+[01:33:15.020 --> 01:33:16.520] is um
+[01:33:19.320 --> 01:33:28.140] more tokens if you prove that you're using them in a productive useful useful way that's that's
+[01:33:28.140 --> 01:33:34.800] how we currently are assigning token budgets to people everybody gets something for the people
+[01:33:34.800 --> 01:33:42.930] that are more in the beginning it's less for that people who is who is doing more stuff and and and
+[01:33:42.930 --> 01:33:49.740] the results are there uh they get more to have their some balance
+[01:33:51.840 --> 01:33:54.300] um that's a lot of teams mentioned can I have please more
+[01:34:00.490 --> 01:34:09.990] good um looks like the pizza is not there yet so one question or where where's the mic
+[01:34:09.990 --> 01:34:17.850] I thought there's the mic ah what were your main reasons for deciding for habitat against the
+[01:34:17.850 --> 01:34:28.930] monolith legacy you didn't want to migrate to monolith just because of the legacy um we are in
+[01:34:30.070 --> 01:34:39.190] trouble for migrating from Azure DevOps to GitHub and and putting their more as a mono repo and
+[01:34:39.190 --> 01:34:46.570] everything it's it's simply out of scope uh for that that's one that's one thing of course uh but
+[01:34:46.570 --> 01:34:54.970] we also have um um this shared or shared discipline data repositories like this database on dimension
+[01:34:54.970 --> 01:35:00.010] which is heavily used by two teams so you would have to decide what
+[01:35:00.070 --> 01:35:06.310] team owns it and currently we have this shared setup so we have two habitats uh who has each
+[01:35:06.310 --> 01:35:14.050] team has this one repository in the in the uh in the habitat and they're working on and I think in
+[01:35:14.050 --> 01:35:20.110] the future the mono repo is the right way to go but uh that's uh was for us one step in between to
+[01:35:20.110 --> 01:35:27.900] say okay now we own this mixed setup with Azure DevOps and GitHub and uh yeah a quick one do you
+[01:35:27.900 --> 01:35:30.280] still do manual debugging in ID or
+[01:35:30.840 --> 01:35:41.480] no idea when I used the last time a debugger there is no there is no debugger and there's no idea
+[01:35:41.480 --> 01:35:52.420] anymore in this in this sometimes yes for for for the work I did in the last two weeks no I did not
+[01:35:52.420 --> 01:36:07.110] use a debugger but I used agent I let's uh agent uh debug stuff um so who they they
+[01:36:07.170 --> 01:36:18.360] demonstrated or debugger to find some special very weird uh case um stay on this slide you
+[01:36:18.360 --> 01:36:25.440] said you are now starting to multiplex a lot with herder or whatever else do you have any
+[01:36:25.440 --> 01:36:32.880] established processes or best practices how much you do in parallel what kinds of things you can
+[01:36:32.880 --> 01:36:39.090] parallelize and what you should do in sequence until your RAM runs out for the docker images
+[01:36:40.470 --> 01:36:53.110] um that's that's what so I think that is version very personal dependent um I just switched one
+[01:36:53.110 --> 01:37:01.490] and a half week ago to working with work trees um because until that I've my brain could only
+[01:37:01.490 --> 01:37:10.370] handle one on how I worked on the on the one thing and then someone it make made click and now
+[01:37:11.270 --> 01:37:20.490] I can work on on two things and I have to work trees where I switch back it's it's I think that's
+[01:37:20.490 --> 01:37:30.150] very personal uh when you are are there to handle the context switches and in this this way of
+[01:37:30.150 --> 01:37:42.680] working um that that's that's at least and I'm in one one one habitat in one one domain
+[01:37:43.280 --> 01:37:52.460] I'm all working on on on on product I don't work on two completely different things I work on one
+[01:37:52.460 --> 01:38:07.510] ecosystem on of of projects that I belong together um so that's that's the one one very uh dangerous
+[01:38:07.510 --> 01:38:13.990] thing is that you can get in a dopamine loop pipe and switching
+[01:38:14.050 --> 01:38:23.470] between 300 agent terminals on three laptops and and waiting on the next notification when the
+[01:38:23.470 --> 01:38:35.960] agent is finished to press enter or something uh like that so I I try to not get there we
+[01:38:35.960 --> 01:38:48.180] want to add something Oliver no it's good good still still we don't need to fill the
+[01:38:48.240 --> 01:38:55.570] time until the pizza is there we can also no no it's all we are we are there um no no pressure to
+[01:38:56.170 --> 01:39:03.190] to find new questions until the pizza is there just uh regarding the specs and the RDRs are you
+[01:39:03.190 --> 01:39:09.310] always creating new ones so it's more or less an append append only model or I would also changing
+[01:39:09.310 --> 01:39:17.120] existing specs for certain tasks yeah what is because that also could help with the with the
+[01:39:17.120 --> 01:39:18.420] size and the overall
+[01:39:18.440 --> 01:39:24.260] context of your of your agent so I'm just questioning if you have experienced Mr with that
+[01:39:24.260 --> 01:39:31.280] idea you yes on spec wise we change it Andy told us already you had one story where the spec was
+[01:39:31.280 --> 01:39:36.800] changed and you just get a new task in the task list yeah we still get what is this but if you get
+[01:39:36.800 --> 01:39:43.160] a new task then you're also going to hold specs yes yes yes okay yeah so specs are specs are
+[01:39:43.160 --> 01:39:48.240] amended and it's fine to to work on them um uh EDR wise no that's an append only
+[01:39:48.440 --> 01:39:58.580] yeah and for our EDRs are the main storage is somewhere else it's you know Confluence
+[01:39:59.300 --> 01:40:06.140] and from there we we we get the stuff and put it in the in the skill
+[01:40:06.680 --> 01:40:12.680] and that's that's then a complete change of the skill and we update this with with a skill update
+[01:40:12.680 --> 01:40:19.600] we also have repo EDRs based for only this part of the product but this just stay there
+[01:40:19.780 --> 01:40:33.540] yeah so the overall team EDRs are are number skills they repeal ideas are in the repo good
+[01:40:33.540 --> 01:40:43.850] and uh with that let's switch here thank you um for being here and having that much uh questions
+[01:40:45.410 --> 01:40:48.530] um let's hope pizza is there and drinks are already there
+[01:40:49.910 --> 01:40:54.550] um so I switch back to my poster head uh yeah thank you all
+[01:40:55.250 --> 01:41:02.810] that side of me also high on stream thank you all for joining thanks to our
+[01:41:02.810 --> 01:41:11.130] sponsors and yeah see you next month first of December somewhere in Vienna

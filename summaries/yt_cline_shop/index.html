@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Кодинг-агенты: интернет-магазин «за час» — саммари вебинара</title>
+<style>
+  :root { --bg:#0d1117; --card:#161b22; --border:#30363d; --fg:#e6edf3; --dim:#8b949e; --acc:#58a6ff; --acc2:#f2cc60; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.65 "Segoe UI", system-ui, sans-serif; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 32px 20px 80px; }
+  header.hero { text-align:center; padding: 48px 0 24px; }
+  header.hero img { width:100%; max-width:720px; border-radius:12px; border:1px solid var(--border); }
+  h1 { font-size:1.8em; margin:24px 0 8px; }
+  .meta { color:var(--dim); font-size:.95em; }
+  nav.toc { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:20px 28px; margin:32px 0; }
+  nav.toc h2 { margin:0 0 12px; font-size:1.1em; color:var(--acc2); }
+  nav.toc ol { margin:0; padding-left:22px; }
+  nav.toc li { margin:6px 0; }
+  nav.toc a { color:var(--acc); text-decoration:none; }
+  nav.toc a:hover { text-decoration:underline; }
+  nav.toc .t { color:var(--dim); font-size:.85em; margin-left:8px; }
+  section.talk { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:28px 32px; margin:28px 0; }
+  section.talk h2 { margin-top:0; font-size:1.4em; }
+  .range { color:var(--dim); font-size:.9em; }
+  .frame { margin:18px 0; }
+  .frame img { width:100%; border-radius:8px; border:1px solid var(--border); display:block; }
+  .frame figcaption { color:var(--dim); font-size:.82em; margin-top:6px; text-align:center; }
+  ul { padding-left:22px; }
+  li { margin:5px 0; }
+  .qa { border-left:3px solid var(--acc2); padding:4px 0 4px 16px; margin:16px 0; color:#c9d1d9; font-size:.95em; }
+  .qa b { color:var(--acc2); }
+  .tag { display:inline-block; background:#21262d; border:1px solid var(--border); border-radius:20px; padding:2px 12px; font-size:.8em; color:var(--dim); margin:2px 4px 2px 0; }
+  table.tl { width:100%; border-collapse:collapse; margin:20px 0; font-size:.92em; }
+  table.tl th, table.tl td { border:1px solid var(--border); padding:8px 12px; text-align:left; }
+  table.tl th { background:#21262d; color:var(--acc2); }
+  table.tl td:first-child { white-space:nowrap; color:var(--dim); font-variant-numeric:tabular-nums; }
+  footer { color:var(--dim); font-size:.85em; margin-top:48px; border-top:1px solid var(--border); padding-top:20px; }
+  code { background:#21262d; padding:1px 6px; border-radius:4px; font-size:.9em; }
+  .note { background:#1c2128; border:1px solid var(--border); border-left:3px solid var(--acc); border-radius:8px; padding:12px 18px; margin:16px 0; font-size:.94em; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <img src="frames/t00008.jpg" alt="Титульный слайд">
+  <h1>Кодинг-агенты. Создание интернет-магазина «за час»</h1>
+  <div class="meta">YouTube · <b>ReBrain</b> · <b>Артур Сапрыкин</b> — основатель и CEO Magosi, архитектор ИИ, преподаватель МЛ (Финансовый университет) · 06.11.2026 · 1&nbsp;ч&nbsp;31&nbsp;мин</div>
+  <div class="meta" style="margin-top:8px">
+    <span class="tag">Cline</span><span class="tag">AGENTS.md</span><span class="tag">skills</span><span class="tag">MCP / Context7</span><span class="tag">live coding</span>
+  </div>
+</header>
+
+<div class="note"><b>Замысел:</b> практический вебинар — за ~1 час собрать с нуля простой интернет-магазин (хоккейная форма) силами кодинг-агента <b>Cline</b> в VS Code. Изначально планировался OpenCode, но он недавно стал платным ($10/мес); спикер сам обычно работает с Codex. Смотрело ~130 человек в прямом эфире.</div>
+
+<nav class="toc">
+  <h2>Содержание</h2>
+  <ol>
+    <li><a href="#s1">Вступление: что такое кодинг-агент</a> <span class="t">00:00 – 00:08</span></li>
+    <li><a href="#s2">Cline и AGENTS.md</a> <span class="t">00:08 – 00:22</span></li>
+    <li><a href="#s3">Skills — доп. правила для агента</a> <span class="t">00:22 – 00:26</span></li>
+    <li><a href="#s4">MCP и Context7</a> <span class="t">00:26 – 00:37</span></li>
+    <li><a href="#s5">Plan-режим: проектирование БД</a> <span class="t">00:37 – 00:45</span></li>
+    <li><a href="#s6">Act-режим: модели, миграции, сидинг</a> <span class="t">00:45 – 01:08</span></li>
+    <li><a href="#s7">FastAPI-бэкенд и React-фронтенд</a> <span class="t">01:08 – 01:21</span></li>
+    <li><a href="#s8">Запуск в браузере и недочёты</a> <span class="t">01:21 – 01:27</span></li>
+    <li><a href="#s9">Финал: стоимость, верификация, канал</a> <span class="t">01:27 – 01:31</span></li>
+  </ol>
+</nav>
+
+<table class="tl">
+  <tr><th>Таймкод</th><th>Что происходит</th></tr>
+  <tr><td>00:00</td><td>Приветствие, ~130 зрителей в эфире</td></tr>
+  <tr><td>00:02</td><td>Спикер — Артур Сапрыкин (Magosi, архитектор ИИ, преподаватель МЛ)</td></tr>
+  <tr><td>00:03</td><td>Интерактив: «что такое кодинг-агент?» — из зала: «мои рабы», «тот, кто пишет код за вас»</td></tr>
+  <tr><td>00:05</td><td>Выбор инструмента: OpenCode стал платным → Cline; Kimi «так себе»; обычно спикер работает с Codex</td></tr>
+  <tr><td>00:11</td><td>AGENTS.md: правила проекта — React + TypeScript, uv для Python, SQLite, запрет <code>alembic upgrade</code> без согласования</td></tr>
+  <tr><td>00:20</td><td>Plan vs Act: сначала вычистить план, потом выполнять; откат по чекпоинтам</td></tr>
+  <tr><td>00:23</td><td>Skills в <code>.cline/skills</code> — доп. правила, подхватываемые по контексту</td></tr>
+  <tr><td>00:26</td><td>MCP — протокол Anthropic поверх JSON-RPC; сервер между агентом и внешними системами (GitHub, Jira, Figma)</td></tr>
+  <tr><td>00:33</td><td><code>cline_mcp_settings</code> — файл конфигурации MCP; подключён Context7 (свежая документация библиотек)</td></tr>
+  <tr><td>00:37</td><td>Plan: агент проектирует схему SQLite — users, products с иерархическими категориями, cart, orders, filters</td></tr>
+  <tr><td>00:43</td><td>Спикер вручную просит добавить таблицу sessions к корзине</td></tr>
+  <tr><td>00:45</td><td>Act: «реализуй план» — агент пишет SQLAlchemy-модели</td></tr>
+  <tr><td>00:46</td><td>Контекст Plan→Act: план может потеряться при выходе за контекст — есть авто-саммаризация</td></tr>
+  <tr><td>00:52</td><td>Генерация alembic-миграции, 12 таблиц</td></tr>
+  <tr><td>01:00</td><td>«Во сколько обойдётся сайт новичку?» — бесплатно (модель через OpenRouter)</td></tr>
+  <tr><td>01:02</td><td>Сидинг: 10 товаров по тематике «хоккейная форма», без изображений</td></tr>
+  <tr><td>01:04</td><td>Агент сам применяет миграции (alembic) — «по-хорошему должен был сам»</td></tr>
+  <tr><td>01:08</td><td>Подсказка: в интерфейс можно кидать дизайн из Figma или картинку — агент воспроизведёт</td></tr>
+  <tr><td>01:09</td><td>Задача фронтенда: магазин с регистрацией, корзиной, каталогом товаров</td></tr>
+  <tr><td>01:13</td><td>FastAPI-бэкенд — 7 роутеров; запуск на localhost</td></tr>
+  <tr><td>01:17</td><td>Агент перечитывает свой код, находит недочёты и дорабатывает</td></tr>
+  <tr><td>01:21</td><td>Сайт открыт в браузере: работают каталог, корзина, регистрация</td></tr>
+  <tr><td>01:22</td><td>Недочёты: есть регистрация, но нет входа; нет управления количеством; нет изображений; пароли хэшированы</td></tr>
+  <tr><td>01:27</td><td>Итог: ~час на работающий магазин; стоимость демо — 0 ₽ (~150K токенов)</td></tr>
+  <tr><td>01:29</td><td>Telegram-канал спикера (QR); лайфхак по верификации Claude — Firefox вместо Chrome</td></tr>
+</table>
+
+<section class="talk" id="s1">
+  <h2>1. Вступление: что такое кодинг-агент <span class="range">00:00 – 00:08</span></h2>
+  <ul>
+    <li>Живой вебинар ReBrain, ~130 зрителей. Спикер — <b>Артур Сапрыкин</b>: основатель и CEO Magosi (системы с МЛ/ИИ), архитектор и исследователь ИИ с 10+ летним опытом, преподаёт МЛ в Финансовом университете и на онлайн-курсах.</li>
+    <li>Интерактив со зрителями — «что такое кодинг-агент своими словами»: ответы «мои рабы» и «тот, кто пишет код за вас»; обсуждение, сколько люди платят за агентов; у кого-то из зала забанили аккаунт в Claude.</li>
+    <li>Планировал работать с <b>OpenCode</b> — «перестал быть бесплатным вдруг неожиданно недавно» → перешёл на <b>Cline</b>. Kimi — «так себе». Сам он обычно предпочитает Codex.</li>
+    <li>План встречи: настройки Cline → skills и AGENTS.md → контроль агента → один MCP-сервер → создание приложения.</li>
+  </ul>
+  <figure class="frame"><img src="frames/t00473.jpg" alt="Скриншар — VS Code"><figcaption>07:53 — переход к практике: экран VS Code с расширением Cline.</figcaption></figure>
+</section>
+
+<section class="talk" id="s2">
+  <h2>2. Cline и AGENTS.md <span class="range">00:08 – 00:22</span></h2>
+  <ul>
+    <li><b>Cline</b> — бесплатное расширение VS Code, работает с разными моделями: OpenAI, Claude, а также бесплатными через OpenRouter (для платных нужна зарубежная карта).</li>
+    <li><b>AGENTS.md</b> — базовый файл правил проекта: заданы стек (React + TypeScript, Python с менеджером пакетов <code>uv</code>, SQLite) и ограничения — в частности, запрет на <code>alembic upgrade</code> без согласования с человеком.</li>
+    <li>Агент работает внутри папки проекта и спрашивает разрешение на действия за её пределами.</li>
+    <li><b>Режимы:</b> Plan — только планирует и не меняет файлы; Act — выполняет. Рекомендация: сначала «вычистить» план в Plan-режиме, потом переключаться в Act. Есть откат по чекпоинтам.</li>
+    <li>Контекст между режимами может теряться при переполнении — в Cline есть авто-саммаризация истории.</li>
+  </ul>
+  <figure class="frame"><img src="frames/t00660.jpg" alt="AGENTS.md"><figcaption>11:00 — файл AGENTS.md: стек и правила, которым агент обязан следовать.</figcaption></figure>
+</section>
+
+<section class="talk" id="s3">
+  <h2>3. Skills — дополнительные правила <span class="range">00:22 – 00:26</span></h2>
+  <ul>
+    <li><b>Skills</b> — дополнительные правила к агенту, лежат в <code>.cline/skills</code> и подхватываются по контексту задачи (у спикера — <code>python-backend</code> со стилем PEP8 и требованиями к тестам).</li>
+    <li>Скиллы не пишутся с нуля — берутся готовые из интернета; рекомендуются репозитории от Anthropic.</li>
+    <li>Упомянут <b>Harness</b> от OpenAI — более продвинутый уровень организации: память, спецификация, структура проекта.</li>
+  </ul>
+  <figure class="frame"><img src="frames/t01420.jpg" alt="Папка .cline/skills"><figcaption>23:40 — папка .cline/skills со скопированными готовыми скиллами.</figcaption></figure>
+</section>
+
+<section class="talk" id="s4">
+  <h2>4. MCP и Context7 <span class="range">00:26 – 00:37</span></h2>
+  <ul>
+    <li><b>MCP</b> — протокол, изобретённый Anthropic, поверх JSON-RPC: сервер-посредник между агентом и внешними системами. Пример: агент пишет код → MCP к GitHub позволяет ему создавать задачи/PR; то же для Jira, Figma и т.д.</li>
+    <li>Конфигурация MCP — в файле <code>cline_mcp_settings</code> (единый для всех MCP-серверов проекта).</li>
+    <li>Подключён <b>Context7</b> — бесплатный MCP-сервер с актуальной документацией по библиотекам; заметно поднимает качество генерируемого кода. Включается автоматически, когда агенту нужна документация.</li>
+    <li>Уточнение: «MCP — это не всегда мануалы; иногда это взаимодействие с системой — вы управляете LLM, а LLM управляет MCP».</li>
+  </ul>
+  <figure class="frame"><img src="frames/t01960.jpg" alt="MCP settings"><figcaption>32:40 — cline_mcp_settings: подключённый сервер Context7.</figcaption></figure>
+</section>
+
+<section class="talk" id="s5">
+  <h2>5. Plan-режим: проектирование БД <span class="range">00:37 – 00:45</span></h2>
+  <ul>
+    <li>Задача: интернет-магазин <b>хоккейной формы</b>. В Plan-режиме агент проектирует схему SQLite — <code>users</code>, <code>products</code> с иерархическими категориями, <code>cart</code>, <code>orders</code>, <code>filters</code> со значениями.</li>
+    <li>Спикер вручную просит добавить таблицу <b>sessions</b> — «единственное, что мы сессии не привязали к корзинам и товарам».</li>
+    <li>По ходу — наблюдение, что «нейронка быстро генерирует, обычно дольше»; Context7 подключается при работе с документацией без явного вызова.</li>
+  </ul>
+  <figure class="frame"><img src="frames/t02220.jpg" alt="Схема БД"><figcaption>37:00 — проектирование схемы базы в Plan-режиме.</figcaption></figure>
+</section>
+
+<section class="talk" id="s6">
+  <h2>6. Act-режим: модели, миграции, сидинг <span class="range">00:45 – 01:08</span></h2>
+  <ul>
+    <li>Переключение в Act: «реализуй план» — агент пишет <b>SQLAlchemy-модели</b>, генерирует <b>alembic-миграцию</b> и создаёт 12 таблиц. Примечание: «по-хорошему он должен был сам alembic-команду вызвать» — здесь пришлось подтолкнуть.</li>
+    <li>БД наполнена <b>10 товарами по тематике «хоккейная форма», без изображений</b>. Лайфхак спикера: для реальных проектов он подавал агенту фотографии товаров — тот брал описания «с Википедии».</li>
+    <li>Практические советы: правила и ТЗ держать в md-файлах; генерировать блоками и вчитываться в код; отдельные агенты на ревью/тесты (с учётом того, что агент может «подгонять тесты под код»).</li>
+  </ul>
+  <figure class="frame"><img src="frames/t02700.jpg" alt="Генерация моделей"><figcaption>45:00 — Act-режим: агент пишет ORM-модели и миграцию.</figcaption></figure>
+  <figure class="frame"><img src="frames/t03150.jpg" alt="Файл миграции"><figcaption>52:30 — сгенерированный файл alembic-миграции.</figcaption></figure>
+  <figure class="frame"><img src="frames/t03970.jpg" alt="Наполнение БД"><figcaption>66:10 — созданные таблицы и сидинг товарами.</figcaption></figure>
+</section>
+
+<section class="talk" id="s7">
+  <h2>7. FastAPI-бэкенд и React-фронтенд <span class="range">01:08 – 01:21</span></h2>
+  <ul>
+    <li>Формулировка задачи на фронтенд: «магазин с формой регистрации пользователя, корзиной и каталогом товаров» + «карты товаров, только побыстрее». Можно было подключить frontend-скилл — в демо обошлись без него.</li>
+    <li>Агент генерирует <b>FastAPI-бэкенд (7 роутеров)</b> и <b>React/Vite/TypeScript-фронтенд</b> — каталог с категориями, корзина, регистрация; сайт поднят на localhost.</li>
+    <li>Дальше интересное: агент <b>перечитывает собственный код</b>, находит несоответствия (спикер отметил блок, где тот «начинает его пересматривать») и дорабатывает.</li>
+    <li>Совет: можно закидывать в интерфейс дизайн из Figma или просто картинку — агент воспроизведёт её в коде.</li>
+  </ul>
+  <figure class="frame"><img src="frames/t04170.jpg" alt="Задача на фронтенд"><figcaption>69:30 — постановка задачи на фронтенд-часть магазина.</figcaption></figure>
+  <figure class="frame"><img src="frames/t04470.jpg" alt="Бэкенд-роутеры"><figcaption>74:30 — сгенерированный FastAPI-бэкенд: 7 роутеров.</figcaption></figure>
+  <figure class="frame"><img src="frames/t04670.jpg" alt="Саморевью агента"><figcaption>77:50 — агент перечитывает свой код и находит недочёты.</figcaption></figure>
+</section>
+
+<section class="talk" id="s8">
+  <h2>8. Запуск в браузере и недочёты <span class="range">01:21 – 01:27</span></h2>
+  <ul>
+    <li>Магазин открыт в браузере: каталог с категориями, корзина, форма регистрации работают — «в течение часа мы это сделали, примерно час и получился».</li>
+    <li>Честно обозначены недочёты: <b>есть регистрация, но нет входа</b>; нет управления количеством товара («бесконечный товар»); нет изображений (их не заказывали).</li>
+    <li>Но и приятное: пароли <b>захэшированы</b> — «он сообразил, что так делать не надо» (хранить в открытом виде).</li>
+  </ul>
+  <figure class="frame"><img src="frames/t04894.jpg" alt="Сайт в браузере"><figcaption>81:34 — готовый магазин в браузере: каталог хоккейной формы.</figcaption></figure>
+  <figure class="frame"><img src="frames/t05023.jpg" alt="Каталог и корзина"><figcaption>83:43 — проверка корзины и регистрации на живом сайте.</figcaption></figure>
+</section>
+
+<section class="talk" id="s9">
+  <h2>9. Финал: стоимость, верификация, канал <span class="range">01:27 – 01:31</span></h2>
+  <ul>
+    <li><b>Стоимость демо — 0 ₽:</b> использована бесплатная модель через OpenRouter, израсходовано ~150K токенов.</li>
+    <li>Лайфхак по <b>верификации Claude</b>: как пройти — пока не знают, но знают «как не попасться»: Google Chrome больше использовать нельзя — <b>Firefox</b> (Safari тоже не подходит). Обещан отдельный гайд от разработчика спикера.</li>
+    <li>QR/ссылка на Telegram-канал спикера; код проекта будет передан через организаторов. Презентации «нет — тут больше нечего показывать, в основном практика».</li>
+  </ul>
+  <div class="qa"><b>Главный вывод вебинара:</b> нейронка — усилитель и экспертизы, и безграмотности. Качество результата определяется прописанными правилами (AGENTS.md, skills), внимательным планированием в Plan-режиме и контролем человеком — вчитываться в код нужно всё равно.</div>
+  <figure class="frame"><img src="frames/t05231.jpg" alt="Финал"><figcaption>87:11 — финальные вопросы и Telegram-канал.</figcaption></figure>
+  <figure class="frame"><img src="frames/t05449.jpg" alt="Завершение"><figcaption>90:49 — «до новых встреч»: закрытие вебинара.</figcaption></figure>
+</section>
+
+<footer>
+  <p><b>Итог.</b> За ~1 час Cline в VS Code собрал рабочий интернет-магазин хоккейной формы: SQLite + SQLAlchemy + alembic (12 таблиц), FastAPI-бэкенд на 7 роутеров, React/Vite/TypeScript-фронтенд с каталогом, корзиной и регистрацией — на бесплатной модели, ~150K токенов, 0 ₽. Рецепт спикера: AGENTS.md со стеком и запретами, skills из папки .cline/skills, MCP-сервер Context7 для актуальной документации, план вычистить в Plan-режиме до запуска Act, генерировать блоками и вчитываться.</p>
+  <p>Источник: <a href="https://www.youtube.com/watch?v=qZgCfXTKokU" style="color:var(--acc)">youtube.com/watch?v=qZgCfXTKokU</a> (ReBrain, 06.11.2026) · ASR: SmartTranscriber / GigaAM-v3 · саммари: SWE-2 + ручная редакция · <a href="./yt_qZgCfXTKokU_transcript.txt" style="color:var(--acc)">полный транскрипт</a></p>
+</footer>
+
+</div>
+<a onclick="navigator.clipboard.writeText('https://isannn.github.io/summaries/yt_cline_shop/');this.textContent='&#10003; Ссылка скопирована';setTimeout(()=>this.textContent='&#128279; Поделиться',2000)" style="position:fixed;top:14px;right:14px;background:#161b22;border:1px solid #30363d;border-radius:20px;padding:7px 16px;font-size:13px;color:#58a6ff;cursor:pointer;user-select:none;z-index:99">&#128279; Поделиться</a>
+</body>
+</html>
